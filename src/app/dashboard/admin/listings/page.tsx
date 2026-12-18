@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface ListingRow {
   id: string;
@@ -35,8 +36,8 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response = await api.get("/admin/listings");
-      setListings(response.data);
+      const response = await getAdminData("/listings");
+      setListings(response.data.listings);
     } catch (err: any) {
       setError(err.message || "Failed to load listings");
     } finally {

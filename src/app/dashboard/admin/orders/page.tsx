@@ -1,20 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { api } from "@/lib/api-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface OrderRow {
   id: string;
-  buyerId: string;
   buyerName: string;
-  sellerId: string;
   sellerName: string;
-  listingId: string;
   listingTitle: string;
   amount: number;
   status: string;
@@ -22,12 +19,25 @@ interface OrderRow {
   createdAt: string;
 }
 
+function renderOrderActions(order: OrderRow, handleRefund: (id: string, title: string) => void): React.ReactNode {
+  return (
+    <div className="flex items-center gap-2">
+      {order.paymentStatus === "paid" ? (
+        <Button size="sm" variant="outline" onClick={() => handleRefund(order.id, order.listingTitle)}>
+          Refund
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 export default function OrdersPage() {
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [pendingOrder, setPendingOrder] = useState<{ id: string; title: string } | null>(null);
+  const [pendingOrderId, setPendingOrder] = useState<string | null>(null);
+  const [pendingOrderTitle, setPendingOrderTitle] = useState<string | null>(null);
 
   useEffect(() => {
     fetchOrders();
@@ -35,7 +45,7 @@ export default function OrdersPage() {
 
   async function fetchOrders() {
     try {
-      const response = await getAdminData("/orders");
+      const response: any = await api.get("/admin/orders");
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load orders");
@@ -45,20 +55,26 @@ export default function OrdersPage() {
   }
 
   async function handleRefund(orderId: string, orderTitle: string) {
-    setPendingOrder({ id: orderId, title: orderTitle });
+    setPendingOrder(orderId);
+    setPendingOrderTitle(orderTitle);
     setConfirmOpen(true);
   }
 
   async function executeRefund() {
-    if (!pendingOrder) return;
+    if (!pendingOrderId) return;
     try {
-      await api.patch(`/admin/orders/${pendingOrder.id}/refund`, { reason: "Admin refund request" });
-      setOrders(orders.map(o => o.id === pendingOrder.id ? { ...o, status: "refunded", paymentStatus: "refunded" } : o));
+      await api.patch(`/admin/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      setOrders((orders) =>
+        orders.map((o) =>
+          o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o
+        )
+      );
     } catch (err: any) {
       setError(err.message || "Refund failed");
     } finally {
       setConfirmOpen(false);
       setPendingOrder(null);
+      setPendingOrderTitle(null);
     }
   }
 
@@ -99,11 +115,11 @@ export default function OrdersPage() {
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Buyer</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Listing</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500 text-right">Amount</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order Status</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Payment Status</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -121,21 +137,10 @@ export default function OrdersPage() {
                   <td className="px-4 py-3 text-sm text-gray-600">{order.sellerName}</td>
                   <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingTitle}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={order.status} />
-                  </td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={order.paymentStatus} />
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <div className="flex items-center gap-2">
-                      {order.paymentStatus === "paid" && (
-                        <Button size="sm" variant="outline" onClick={() => handleRefund(order.id, order.listingTitle)}>
-                          Refund
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+                  <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
+                  <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-right">{renderOrderActions(order, handleRefund)}</td>
                 </tr>
               ))
             )}
@@ -147,12 +152,9 @@ export default function OrdersPage() {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={executeRefund}
-      >
-        Refund Order
-        <p className="text-sm text-gray-600">
-          Are you sure you want to refund order "{pendingOrder?.title}"? This will refund the payment to the buyer.
-        </p>
-      </ConfirmDialog>
+        title="Refund Order"
+        description={`Are you sure you want to refund order "${pendingOrderTitle}"? This will refund the payment to the buyer.`}
+      />
     </div>
   );
 }

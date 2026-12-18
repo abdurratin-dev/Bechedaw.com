@@ -7,6 +7,7 @@ import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { getAdminData } from "@/lib/actions/api/admin/api";
+import { api } from "@/lib/api-client";
 
 interface CategoryRow {
   id: string;

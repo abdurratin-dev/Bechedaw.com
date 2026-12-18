@@ -20,7 +20,7 @@ export function ConfirmDialog({
   title?: string;
   description?: string;
   confirmLabel?: string;
-  confirmVariant?: "destructive" | "default" | "outline";
+  confirmVariant?: "destructive" | "default" | "outline" | "danger";
   children?: React.ReactNode;
 }) {
   if (!open) return null;
@@ -30,14 +30,17 @@ export function ConfirmDialog({
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
       <div className="relative w-full max-w-md p-6 bg-white rounded-xl shadow-xl">
         <div className="flex flex-col space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center text-red-600">
-              <Trash2 />
+          {title ? (
+            <div className="flex items-center gap-3">
+              <div className="h-8 w-8 rounded-full bg-red-100 flex items-center justify-center text-red-600">
+                <Trash2 />
+              </div>
+              <h2 className="text-lg font-bold text-gray-900">{title}</h2>
             </div>
-            <h2 className="text-lg font-bold text-gray-900">{title}</h2>
-          </div>
-          <p className="text-sm text-gray-600">{description}</p>
-          {children && <div className="mt-4">{children}</div>}
+          ) : null}
+          {children ?? description ? (
+            <p className="text-sm text-gray-600">{children ?? description}</p>
+          ) : null}
           <div className="flex justify-end gap-3">
             <Button
               variant="outline"
@@ -46,7 +49,10 @@ export function ConfirmDialog({
             >
               Cancel
             </Button>
-            <Button variant={confirmVariant} onClick={() => { onConfirm(); onClose(); }}>
+            <Button
+              variant={confirmVariant === "danger" ? "destructive" : confirmVariant}
+              onClick={() => { onConfirm(); onClose(); }}
+            >
               {confirmLabel}
             </Button>
           </div>

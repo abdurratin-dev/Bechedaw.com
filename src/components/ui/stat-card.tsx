@@ -1,5 +1,4 @@
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 
 export function StatCard({
   title,
@@ -7,14 +6,12 @@ export function StatCard({
   subtitle,
   trend,
   icon,
-  children,
 }: {
   title: string;
   value: string | number;
   subtitle?: string;
   trend?: { label: string; value: number; positive: boolean };
   icon?: React.ReactNode;
-  children?: React.ReactNode;
 }) {
   return (
     <Card className="bg-white border border-gray-200 rounded-xl shadow-sm">
@@ -32,7 +29,6 @@ export function StatCard({
             {trend.positive ? "▲" : "▼"} {trend.value}% {trend.label}
           </div>
         )}
-        {children}
       </CardContent>
     </Card>
   );

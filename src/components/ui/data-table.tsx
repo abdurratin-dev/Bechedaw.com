@@ -58,11 +58,7 @@ export function DataTable<T extends Record<string, any>>({
         </TableHeader>
         <TableBody>
           {sortedData.map((row) => (
-            <TableRow
-              key={row[rowKey]}
-              onClick={() => onRowClick?.(row)}
-              className="cursor-pointer hover:bg-gray-50"
-            >
+            <TableRow key={row[rowKey]} onClick={() => onRowClick?.(row)} className="cursor-pointer hover:bg-gray-50">
               {columns.map((col) => (
                 <TableCell key={col.key}>{col.cell(row)}</TableCell>
               ))}

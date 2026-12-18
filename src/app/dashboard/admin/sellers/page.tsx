@@ -1,22 +1,51 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { api } from "@/lib/api-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface SellerRow {
   id: string;
   name: string;
   email: string;
+  businessName?: string;
   sellerStatus: string;
   isBanned: boolean;
-  businessName?: string;
-  businessDescription?: string;
   createdAt: string;
+}
+
+function renderSellerActions(
+  seller: SellerRow,
+  handleAction: (id: string, name: string, act: "approve" | "reject" | "suspend" | "reinstate") => void
+): React.ReactNode {
+  return (
+    <div className="flex items-center gap-2">
+      {seller.sellerStatus === "pending" ? (
+        <div>
+          <Button size="sm" onClick={() => handleAction(seller.id, seller.name, "approve")}>
+            Approve
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reject")}>
+            Reject
+          </Button>
+        </div>
+      ) : null}
+      {seller.sellerStatus === "approved" && !seller.isBanned ? (
+        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "suspend")}>
+          Suspend
+        </Button>
+      ) : null}
+      {seller.sellerStatus === "approved" && seller.isBanned ? (
+        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reinstate")}>
+          Reinstate
+        </Button>
+      ) : null}
+    </div>
+  );
 }
 
 export default function SellersPage() {
@@ -24,7 +53,8 @@ export default function SellersPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [pendingSeller, setPendingSeller] = useState<{ id: string; name: string } | null>(null);
+  const [pendingSellerId, setPendingSellerId] = useState<string | null>(null);
+  const [pendingSellerName, setPendingSellerName] = useState<string | null>(null);
   const [action, setAction] = useState<"approve" | "reject" | "suspend" | "reinstate" | null>(null);
 
   useEffect(() => {
@@ -33,7 +63,7 @@ export default function SellersPage() {
 
   async function fetchSellers() {
     try {
-      const response = await getAdminData("/sellers");
+      const response: any = await api.get("/admin/sellers");
       setSellers(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load sellers");
@@ -43,29 +73,35 @@ export default function SellersPage() {
   }
 
   async function handleAction(sellerId: string, sellerName: string, act: "approve" | "reject" | "suspend" | "reinstate") {
-    setPendingSeller({ id: sellerId, name: sellerName });
+    setPendingSellerId(sellerId);
+    setPendingSellerName(sellerName);
     setAction(act);
     setConfirmOpen(true);
   }
 
   async function executeAction() {
-    if (!pendingSeller) return;
+    if (!pendingSellerId) return;
     try {
       if (action === "approve") {
-        await api.patch(`/admin/seller-applications/${pendingSeller.id}/approve`);
-        setSellers(sellers.map(s => s.id === pendingSeller.id ? { ...s, sellerStatus: "approved" } : s));
+        await api.patch(`/admin/seller-applications/${pendingSellerId}/approve`);
+        setSellers((sellers) =>
+          sellers.map((s) => (s.id === pendingSellerId ? { ...s, sellerStatus: "approved" } : s))
+        );
       } else if (action === "reject") {
-        await api.patch(`/admin/seller-applications/${pendingSeller.id}/reject`);
-        setSellers(sellers.filter(s => s.id !== pendingSeller.id));
+        await api.patch(`/admin/seller-applications/${pendingSellerId}/reject`);
+        setSellers((sellers) => sellers.filter((s) => s.id !== pendingSellerId));
       } else if (action === "suspend" || action === "reinstate") {
-        await api.patch(`/admin/sellers/${pendingSeller.id}/suspend`, { action });
-        setSellers(sellers.map(s => s.id === pendingSeller.id ? { ...s, isBanned: action === "suspend" } : s));
+        await api.patch(`/admin/sellers/${pendingSellerId}/suspend`, { action });
+        setSellers((sellers) =>
+          sellers.map((s) => (s.id === pendingSellerId ? { ...s, isBanned: action === "suspend" } : s))
+        );
       }
     } catch (err: any) {
       setError(err.message || "Action failed");
     } finally {
       setConfirmOpen(false);
-      setPendingSeller(null);
+      setPendingSellerId(null);
+      setPendingSellerName(null);
       setAction(null);
     }
   }
@@ -134,39 +170,8 @@ export default function SellersPage() {
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-600">{seller.email}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{seller.businessName || "-"}</td>
-                  <td className="px-4 py-3 text-sm">
-                    {seller.isBanned ? (
-                      <StatusBadge status="rejected" />
-                    ) : seller.sellerStatus === "pending" ? (
-                      <StatusBadge status="pending" />
-                    ) : (
-                      <StatusBadge status="approved" />
-                    )}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <div className="flex items-center gap-2">
-                      {seller.sellerStatus === "pending" && (
-                        <>
-                          <Button size="sm" onClick={() => handleAction(seller.id, seller.name, "approve")}>
-                            Approve
-                          </Button>
-                          <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reject")}>
-                            Reject
-                          </Button>
-                        </>
-                      )}
-                      {seller.sellerStatus === "approved" && !seller.isBanned && (
-                        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "suspend")}>
-                          Suspend
-                        </Button>
-                      )}
-                      {seller.sellerStatus === "approved" && seller.isBanned && (
-                        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reinstate")}>
-                          Reinstate
-                        </Button>
-                      )}
-                    </div>
-                  </td>
+                  <td className="px-4 py-3 text-sm"><StatusBadge status={seller.sellerStatus} /></td>
+                  <td className="px-4 py-3 text-right">{renderSellerActions(seller, handleAction)}</td>
                 </tr>
               ))
             )}
@@ -178,24 +183,24 @@ export default function SellersPage() {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={executeAction}
-      >
-        {action === "approve"
-          ? "Approve Seller Application"
-          : action === "reject"
-            ? "Reject Seller Application"
-            : action === "suspend"
-              ? "Suspend Seller"
-              : "Reinstate Seller"}
-        <p className="text-sm text-gray-600">
-          {action === "approve"
-            ? `Are you sure you want to approve ${pendingSeller?.name} as a seller?`
-            : action === "reject"
-              ? `Are you sure you want to reject ${pendingSeller?.name}'s seller application?`
-              : action === "suspend"
-                ? `Are you sure you want to suspend ${pendingSeller?.name}?`
-                : `Are you sure you want to reinstate ${pendingSeller?.name}?`}
-        </p>
-      </ConfirmDialog>
+        title={getDialogTitle(action)}
+        description={getDialogDescription(action, pendingSellerName)}
+        confirmVariant={action === "reject" ? "danger" : "default"}
+      />
     </div>
   );
+}
+
+function getDialogTitle(action: string | null): string {
+  if (action === "approve") return "Approve Seller Application";
+  if (action === "reject") return "Reject Seller Application";
+  if (action === "suspend") return "Suspend Seller";
+  return "Reinstate Seller";
+}
+
+function getDialogDescription(action: string | null, sellerName: string | null): string {
+  if (action === "approve") return `Are you sure you want to approve ${sellerName} as a seller?`;
+  if (action === "reject") return `Are you sure you want to reject ${sellerName}'s seller application?`;
+  if (action === "suspend") return `Are you sure you want to suspend ${sellerName}?`;
+  return `Are you sure you want to reinstate ${sellerName}?`;
 }

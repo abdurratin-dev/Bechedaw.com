@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { api } from "@/lib/api-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -9,12 +10,8 @@ import { Button } from "@/components/ui/button";
 
 interface ReviewRow {
   id: string;
-  orderId: string;
-  reviewerId: string;
   reviewerName: string;
-  sellerId: string;
   sellerName: string;
-  listingId: string;
   listingTitle: string;
   rating: number;
   comment: string;
@@ -26,7 +23,8 @@ export default function ReviewsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [pendingReview, setPendingReview] = useState<{ id: string; title: string } | null>(null);
+  const [pendingReviewId, setPendingReviewId] = useState<string | null>(null);
+  const [pendingReviewTitle, setPendingReviewTitle] = useState<string | null>(null);
 
   useEffect(() => {
     fetchReviews();
@@ -34,7 +32,7 @@ export default function ReviewsPage() {
 
   async function fetchReviews() {
     try {
-      const response = await api.get("/admin/reviews");
+      const response: any = await api.get("/admin/reviews");
       setReviews(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load reviews");
@@ -44,20 +42,22 @@ export default function ReviewsPage() {
   }
 
   async function handleRemove(reviewId: string, reviewTitle: string) {
-    setPendingReview({ id: reviewId, title: reviewTitle });
+    setPendingReviewId(reviewId);
+    setPendingReviewTitle(reviewTitle);
     setConfirmOpen(true);
   }
 
   async function executeRemove() {
-    if (!pendingReview) return;
+    if (!pendingReviewId) return;
     try {
-      await api.delete(`/admin/reviews/${pendingReview.id}`);
-      setReviews(reviews.filter(r => r.id !== pendingReview.id));
+      await api.delete(`/admin/reviews/${pendingReviewId}`);
+      setReviews((reviews) => reviews.filter((r) => r.id !== pendingReviewId));
     } catch (err: any) {
       setError(err.message || "Failed to remove review");
     } finally {
       setConfirmOpen(false);
-      setPendingReview(null);
+      setPendingReviewId(null);
+      setPendingReviewTitle(null);
     }
   }
 
@@ -118,18 +118,19 @@ export default function ReviewsPage() {
                   <td className="px-4 py-3 text-sm">
                     <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((star) => (
-                        <span key={star} className={`text-xs ${star <= review.rating ? "text-yellow-400" : "text-gray-300"}`}>
+                        <span
+                          key={star}
+                          className={`text-xs ${star <= review.rating ? "text-yellow-400" : "text-gray-300"}`}
+                        >
                           ★
                         </span>
                       ))}
                     </div>
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-600">{review.sellerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{review.listingTitle}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{review.listingTitle}</td>
                   <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[200px]">{review.comment}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
-                    {new Date(review.createdAt).toLocaleDateString()}
-                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(review.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-3 text-right">
                     <Button size="sm" variant="outline" onClick={() => handleRemove(review.id, review.listingTitle)}>
                       Remove
@@ -146,12 +147,9 @@ export default function ReviewsPage() {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={executeRemove}
-      >
-        Remove Review
-        <p className="text-sm text-gray-600">
-          Are you sure you want to remove the review for "{pendingReview?.title}"? This action cannot be undone.
-        </p>
-      </ConfirmDialog>
+        title="Remove Review"
+        description={`Are you sure you want to remove the review for "${pendingReviewTitle}"? This action cannot be undone.`}
+      />
     </div>
   );
 }

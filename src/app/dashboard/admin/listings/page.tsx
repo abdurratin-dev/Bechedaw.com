@@ -1,25 +1,54 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { api } from "@/lib/api-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface ListingRow {
   id: string;
   title: string;
   sellerId: string;
-  sellerName: string;
   categoryId: string;
   categoryName: string;
   price: number;
   condition: string;
   status: string;
   isFeatured: boolean;
+  views: number;
   createdAt: string;
+}
+
+function renderActions(
+  listing: ListingRow,
+  handleAction: (id: string, title: string, act: "approve" | "reject" | "feature" | "unfeature") => void
+): React.ReactNode {
+  return (
+    <div className="flex items-center gap-2">
+      {listing.status === "pending" ? (
+        <div>
+          <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "approve")}>
+            Approve
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "reject")}>
+            Reject
+          </Button>
+        </div>
+      ) : null}
+      {listing.isFeatured ? (
+        <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "unfeature")}>
+          Unfeature
+        </Button>
+      ) : (
+        <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "feature")}>
+          Feature
+        </Button>
+      )}
+    </div>
+  );
 }
 
 export default function ListingsPage() {
@@ -36,8 +65,8 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response = await getAdminData("/listings");
-      setListings(response.data.listings);
+      const response: any = await api.get("/admin/listings");
+      setListings(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load listings");
     } finally {
@@ -54,13 +83,22 @@ export default function ListingsPage() {
   async function executeAction() {
     if (!pendingListing) return;
     try {
-      if (action === "approve" || action === "reject") {
-        await api.patch(`/admin/listings/${pendingListing.id}/moderation`, { decision: action });
-        setListings(listings.map(l => l.id === pendingListing.id ? { ...l, status: action === "approve" ? "approved" : "rejected" } : l));
-      } else if (action === "feature" || action === "unfeature") {
-        await api.patch(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: action === "feature" });
-        setListings(listings.map(l => l.id === pendingListing.id ? { ...l, isFeatured: action === "feature" } : l));
+      if (action === "approve") {
+        await api.patch(`/admin/listings/${pendingListing.id}/moderation`, { decision: "approve" });
+      } else if (action === "reject") {
+        await api.patch(`/admin/listings/${pendingListing.id}/moderation`, { decision: "reject" });
+      } else if (action === "feature") {
+        await api.patch(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: true });
+      } else if (action === "unfeature") {
+        await api.patch(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: false });
       }
+      setListings((listings) =>
+        listings.map((l) =>
+          l.id === pendingListing.id
+            ? { ...l, status: action === "approve" ? "approved" : "rejected" }
+            : l
+        )
+      );
     } catch (err: any) {
       setError(err.message || "Action failed");
     } finally {
@@ -106,11 +144,11 @@ export default function ListingsPage() {
             <tr>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Image</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Title</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Category</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500 text-right">Price</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Price</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Condition</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Views</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Created</th>
               <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
             </tr>
@@ -131,40 +169,18 @@ export default function ListingsPage() {
                     </div>
                   </td>
                   <td className="px-4 py-3 text-sm font-medium text-gray-900">{listing.title}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{listing.sellerName}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{listing.categoryName}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${listing.price}</td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={listing.condition} />
-                  </td>
+                  <td className="px-4 py-3 text-sm">{listing.condition}</td>
                   <td className="px-4 py-3 text-sm">
                     <StatusBadge status={listing.status} />
                   </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{listing.views}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">
                     {new Date(listing.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <div className="flex items-center gap-2">
-                      {listing.status === "pending" && (
-                        <>
-                          <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "approve")}>
-                            Approve
-                          </Button>
-                          <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "reject")}>
-                            Reject
-                          </Button>
-                        </>
-                      )}
-                      {listing.isFeatured ? (
-                        <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "unfeature")}>
-                          Unfeature
-                        </Button>
-                      ) : (
-                        <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "feature")}>
-                          Feature
-                        </Button>
-                      )}
-                    </div>
+                    {renderActions(listing, handleAction)}
                   </td>
                 </tr>
               ))
@@ -177,24 +193,32 @@ export default function ListingsPage() {
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
         onConfirm={executeAction}
-      >
-        {action === "approve"
-          ? "Approve Listing"
-          : action === "reject"
-            ? "Reject Listing"
-            : action === "feature"
-              ? "Feature Listing"
-              : "Unfeature Listing"}
-        <p className="text-sm text-gray-600">
-          {action === "approve"
-            ? `Are you sure you want to approve "${pendingListing?.title}"?`
-            : action === "reject"
-              ? `Are you sure you want to reject "${pendingListing?.title}"?`
-              : action === "feature"
-                ? `Are you sure you want to feature "${pendingListing?.title}"?`
-                : `Are you sure you want to unfeature "${pendingListing?.title}"?`}
-        </p>
-      </ConfirmDialog>
+        title={getConfirmDialogTitle(action)}
+        description={getConfirmDialogDescription(action)}
+        confirmLabel={getConfirmLabel(action)}
+        confirmVariant={action === "reject" ? "danger" : "default"}
+      />
     </div>
   );
+}
+
+function getConfirmDialogTitle(action: string | null): string {
+  if (action === "approve") return "Approve Listing";
+  if (action === "reject") return "Reject Listing";
+  if (action === "feature") return "Feature Listing";
+  return "Unfeature Listing";
+}
+
+function getConfirmDialogDescription(action: string | null): string {
+  if (action === "approve") return "Are you sure you want to approve this listing?";
+  if (action === "reject") return "Are you sure you want to reject this listing?";
+  if (action === "feature") return "Are you sure you want to feature this listing?";
+  return "Are you sure you want to unfeature this listing?";
+}
+
+function getConfirmLabel(action: string | null): string {
+  if (action === "approve") return "Approve";
+  if (action === "reject") return "Reject";
+  if (action === "feature") return "Feature";
+  return "Unfeature";
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { api } from "@/lib/api-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -28,7 +29,7 @@ export default function TransactionsPage() {
 
   async function fetchTransactions() {
     try {
-      const response = await api.get("/admin/transactions");
+      const response: any = await api.get("/admin/transactions");
       setTransactions(response.data);
       setRevenue(response.revenue || { totalPaid: 0, currency: "BDT" });
     } catch (err: any) {
@@ -62,7 +63,7 @@ export default function TransactionsPage() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <p className="text-sm font-medium text-gray-900">Total Paid Revenue</p>
-            <p className="text-2xl font-bold text-gray-900">{revenue.totalPaid.toLocaleString()}</p>
+            <p className="text-2xl font-bold text-gray-900">${revenue.totalPaid.toLocaleString()}</p>
             <p className="text-xs text-gray-500 mt-1">Currency: {revenue.currency}</p>
           </div>
         </div>
@@ -76,7 +77,7 @@ export default function TransactionsPage() {
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Buyer</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500 text-right">Amount</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Method</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
               <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
@@ -98,12 +99,8 @@ export default function TransactionsPage() {
                   <td className="px-4 py-3 text-sm text-gray-600">{tx.sellerName}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${tx.amount}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{tx.method}</td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={tx.status} />
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
-                    {new Date(tx.createdAt).toLocaleDateString()}
-                  </td>
+                  <td className="px-4 py-3 text-sm"><StatusBadge status={tx.status} /></td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(tx.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))
             )}

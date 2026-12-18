@@ -10,7 +10,8 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-
+  const {data : session , error : err} = authClient.useSession()
+  const user = session?.user
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -27,7 +28,7 @@ export default function LoginPage() {
         return;
       }
 
-      router.push("/dashboard/user");
+      router.push(`/dashboard/${user?.role}`);
       router.refresh();
     } catch {
       setError("Login failed. Please try again.");

@@ -10,6 +10,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { Button } from "../ui/button";
 import { authClient } from "@/lib/auth-client";
+import Link from "next/link";
 
 export function MainNavbarPopover() {
     const {data : session, error} = authClient.useSession()
@@ -34,9 +35,12 @@ export function MainNavbarPopover() {
         <PopoverContent align="start">
           <PopoverHeader>
             <PopoverTitle>Dimensions</PopoverTitle>
-            <PopoverDescription>
-              Set the dimensions for the layer.
-            </PopoverDescription>
+            <Link href={`/dashboard/${user?.role}`}>Dashboard</Link>
+            <button className="bg-amber-700 text-white my-2 p-1" onClick={()=>{
+              authClient.signOut()
+            }}>
+              Signout
+            </button>
           </PopoverHeader>
         </PopoverContent>
       </Popover>

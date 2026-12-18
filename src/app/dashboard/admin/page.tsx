@@ -15,7 +15,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { getApi } from "@/lib/actions/server";
-import { getOverviwData } from "@/lib/actions/api/admin/api";
+import { getAdminData } from "@/lib/actions/api/admin/api";
 
 const COLORS = ["#1A7A6D", "#146B5F", "#0E5B4C", "#0D4C41"];
 
@@ -27,7 +27,7 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     async function fetchData() {
       try {
-        const response = await getOverviwData("/analytics/admin");
+        const response = await getAdminData("/analytics/admin");
         console.log(response);
         setData(response.data);
       } catch (err: any) {

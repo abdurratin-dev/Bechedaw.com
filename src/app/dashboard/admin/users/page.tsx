@@ -6,8 +6,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getUserData } from "@/lib/actions/api/admin/api";
-import { data } from "motion/react-client";
+import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface UserRow {
   id: string;
@@ -33,7 +32,7 @@ export default function UsersPage() {
 
   async function fetchUsers() {
     try {
-      const response = await getUserData("/users");
+      const response = await getAdminDataData("/users");
       setUsers(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load users");

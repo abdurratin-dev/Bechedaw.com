@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface OrderRow {
   id: string;
@@ -34,7 +35,7 @@ export default function OrdersPage() {
 
   async function fetchOrders() {
     try {
-      const response = await api.get("/admin/orders");
+      const response = await getAdminData("/orders");
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load orders");

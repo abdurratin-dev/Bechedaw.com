@@ -6,6 +6,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { getAdminData } from "@/lib/actions/api/admin/api";
 
 interface CategoryRow {
   id: string;
@@ -30,7 +31,7 @@ export default function CategoriesPage() {
 
   async function fetchCategories() {
     try {
-      const response = await api.get("/admin/categories?includeInactive=true");
+      const response = await getAdminData("/category?includeInactive=true");
       setCategories(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load categories");

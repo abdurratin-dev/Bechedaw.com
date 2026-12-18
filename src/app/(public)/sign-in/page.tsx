@@ -17,7 +17,7 @@ export default function LoginPage() {
     setError("");
 
     try {
-      const response = await (authClient.signIn as any).emailAndPassword({
+      const response = await authClient.signIn.email({
         email,
         password,
       });

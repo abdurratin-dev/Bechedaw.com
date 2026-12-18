@@ -38,7 +38,11 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
     },
   },
-  plugins: [jwt()],
+  plugins: [jwt({
+      jwt: {
+        secret: process.env.JWT_SECRET,
+      },
+    })],
   session: {
     cookieCache: {
       enabled: true,

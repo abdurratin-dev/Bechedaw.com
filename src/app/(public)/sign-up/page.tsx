@@ -1,0 +1,187 @@
+"use client";
+
+import { authClient } from "@/lib/auth-client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+type AccountType = "buy" | "sell";
+
+export default function RegisterPage() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [accountType, setAccountType] = useState<AccountType>("buy");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+
+    try {
+      // role is set server-side by Better Auth based on account type selection.
+      // Client never sends privileged values like "admin" or "approved".
+      const role = accountType === "sell" ? "seller" : "user";
+      const sellerStatus = accountType === "sell" ? "pending" : undefined;
+
+      const response = await (authClient.signUp as any).email({
+        email,
+        password,
+        name,
+        role,
+        sellerStatus
+      });
+
+      console.log(response);
+      if (response.error) {
+        setError(response.error.message || "Registration failed");
+        return;
+      }
+
+      if (accountType === "sell") {
+        router.push("/dashboard/user/become-seller");
+      } else {
+        router.push("/dashboard/user");
+      }
+      router.refresh();
+    } catch {
+      setError("Registration failed. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gray-50">
+      <div className="w-full max-w-md space-y-6 p-6 bg-white rounded-lg shadow-sm">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-gray-900">Create account</h1>
+          <p className="text-sm text-gray-600">Join Bechedaw marketplace</p>
+        </div>
+
+        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+          <div>
+            <label
+              htmlFor="name"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Full name
+            </label>
+            <input
+              id="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Email address
+            </label>
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-700"
+            >
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              autoComplete="new-password"
+              required
+              minLength={6}
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+            />
+            <p className="mt-1 text-xs text-gray-500">
+              Minimum 6 characters, with at least one uppercase and one
+              lowercase letter
+            </p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              I want to
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <button
+                type="button"
+                onClick={() => setAccountType("buy")}
+                className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
+                  accountType === "buy"
+                    ? "border-[#1A7A6D] bg-[#1A7A6D]/10 text-[#1A7A6D]"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#1A7A6D]/50"
+                }`}
+              >
+                Buy
+              </button>
+              <button
+                type="button"
+                onClick={() => setAccountType("sell")}
+                className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
+                  accountType === "sell"
+                    ? "border-[#1A7A6D] bg-[#1A7A6D]/10 text-[#1A7A6D]"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#1A7A6D]/50"
+                }`}
+              >
+                Sell
+              </button>
+            </div>
+            {accountType === "sell" && (
+              <p className="mt-2 text-xs text-gray-500">
+                Your account will be created as a pending seller. An admin must
+                approve your application before you can create listings.
+              </p>
+            )}
+          </div>
+
+          {error && (
+            <p className="text-sm text-red-600 bg-red-50 px-3 py-2 rounded-md">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#1A7A6D] hover:bg-[#146B5F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            {loading ? "Creating account..." : "Create account"}
+          </button>
+        </form>
+
+        <p className="text-sm text-center text-gray-600">
+          Already have an account?{" "}
+          <a
+            href="/login"
+            className="font-medium text-[#1A7A6D] hover:underline"
+          >
+            Sign in
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+}

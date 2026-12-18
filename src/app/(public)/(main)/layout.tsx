@@ -1,0 +1,11 @@
+import Navbar from "@/components/layout/navbar";
+
+export default function PublicLayout({ children } : LayoutProps< "/">) {
+    
+    return (
+        <main>
+            <Navbar />
+            {children}
+        </main>
+    )
+}

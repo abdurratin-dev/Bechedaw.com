@@ -1,0 +1,54 @@
+"use client";
+
+interface OrderTimelineStep {
+  status: string;
+  label: string;
+  completed: boolean;
+  date?: string;
+}
+
+interface OrderTimelineProps {
+  steps: OrderTimelineStep[];
+}
+
+export function OrderTimeline({ steps }: OrderTimelineProps) {
+  return (
+    <div className="relative space-y-6">
+      {steps.map((step, index) => (
+        <div key={step.status} className="relative flex items-start gap-4">
+          {/* Timeline connector line */}
+          {index < steps.length - 1 && (
+            <div className="absolute top-8 bottom-8 left-3 w-0.5">
+              {step.completed ? (
+                <div className="h-full bg-[#1A7A6D]" />
+              ) : (
+                <div className="h-full bg-gray-200" />
+              )}
+            </div>
+          )}
+
+          {/* Timeline marker */}
+          <div className={`z-10 flex items-center justify-center ${
+            step.completed
+              ? "w-8 h-8 rounded-full bg-[#1A7A6D] text-white shadow-sm"
+              : "w-8 h-8 rounded-full border-2 border-gray-200 bg-white text-gray-400"
+          }`}>
+            {step.completed ? "✓" : String.fromCharCode(65 + index)}
+          </div>
+
+          {/* Step content */}
+          <div className="flex-1">
+            <p className={`text-sm font-medium ${
+              step.completed ? "text-gray-900" : "text-gray-500"
+            }`}>{step.label}</p>
+            {step.date && (
+              <p className="text-xs text-gray-400 mt-0.5">
+                {new Date(step.date).toLocaleString()}
+              </p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

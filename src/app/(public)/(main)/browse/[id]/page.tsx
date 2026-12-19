@@ -30,7 +30,7 @@ interface Listing {
   createdAt: string;
 }
 
-export default function ListingDetailPage({ params }) {
+export default function ListingDetailPage({ params }: { params: { id: string } }) {
   const router = useRouter();
   const [listingId, setListingId] = useState("");
   const [listing, setListing] = useState<Listing | null>(null);

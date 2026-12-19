@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import { getSellerData, updateSellerData } from "@/lib/actions/api/seller/api";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -11,11 +11,10 @@ interface SellerProfile {
   id: string;
   name: string;
   email: string;
-  phone?: string;
-  address?: string;
   businessName?: string;
   businessDescription?: string;
   image?: string;
+  sellerStatus: string;
   createdAt: string;
 }
 
@@ -53,10 +52,9 @@ export default function ProfilePage() {
       await updateSellerData("/seller/profile", {
         name: profile.name,
         email: profile.email,
-        phone: profile.phone,
-        address: profile.address,
         businessName: profile.businessName,
         businessDescription: profile.businessDescription,
+        image: profile.image,
       });
     } catch (err: any) {
       setError(err.message || "Failed to update profile");
@@ -115,27 +113,6 @@ export default function ProfilePage() {
               value={profile.email}
               onChange={(e) => updateField("email", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-            />
-          </div>
-
-          <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Phone Number</label>
-            <input
-              type="tel"
-              placeholder="Phone number"
-              value={profile.phone || ""}
-              onChange={(e) => updateField("phone", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-            />
-          </div>
-
-          <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Address</label>
-            <textarea
-              placeholder="Address"
-              value={profile.address || ""}
-              onChange={(e) => updateField("address", e.target.value)}
-              className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
             />
           </div>
 

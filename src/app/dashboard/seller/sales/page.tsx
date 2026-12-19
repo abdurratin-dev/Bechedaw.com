@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import { getSellerData, updateSellerData } from "@/lib/actions/api/seller/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -50,7 +50,7 @@ export default function SalesPage() {
   async function executeRefund() {
     if (!pendingOrderId) return;
     try {
-      await updateSellerData(`/seller/sales/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      await updateSellerData(`/seller/sales/${pendingOrderId}/status`, { status: "refunded" });
       setOrders((orders) =>
         orders.map((o) =>
           o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o
@@ -126,11 +126,11 @@ export default function SalesPage() {
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
-                      {order.paymentStatus === "paid" ? (
+                      {order.paymentStatus === "paid" && (
                         <Button size="sm" variant="outline" onClick={() => handleRefund(order.id, order.listingTitle)}>
                           Refund
                         </Button>
-                      ) : null}
+                      )}
                     </div>
                   </td>
                 </tr>

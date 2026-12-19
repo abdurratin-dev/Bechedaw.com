@@ -34,7 +34,7 @@ export function StatusBadge({
 
   return (
     <span className={cn(base, variants[variant], statusStyles[status as string])}>
-      {status.charAt(0).toUpperCase() + status.slice(1)}
+      {status?.charAt(0).toUpperCase() + status?.slice(1)}
     </span>
   );
 }

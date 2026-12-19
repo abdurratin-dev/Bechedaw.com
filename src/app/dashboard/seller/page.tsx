@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import { getSellerData } from "@/lib/actions/api/seller/api";
 import { StatCard } from "@/components/ui/stat-card";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -20,6 +20,7 @@ export default function SellerDashboardPage() {
   async function fetchData() {
     try {
       const response: any = await getSellerData("/seller/overview");
+      // console.log(response.data);
       setData(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load dashboard data");
@@ -58,16 +59,16 @@ export default function SellerDashboardPage() {
   }
 
   const { totals, monthlyOrders, monthlyRevenue, listingStatusDistribution } = data;
-
+  console.log(data);
   return (
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard title="Total Listings" value={totals.listings?.active || 0} subtitle={`${totals.listings?.pending || 0} pending`} />
-        <StatCard title="Active Listings" value={totals.listings?.active || 0} subtitle="Active listings" />
-        <StatCard title="Pending Listings" value={totals.listings?.pending || 0} subtitle="Pending approval" />
-        <StatCard title="Sold Listings" value={totals.listings?.sold || 0} subtitle="Sold listings" />
-        <StatCard title="Orders Received" value={totals.orders || 0} subtitle="Orders received" />
-        <StatCard title="Total Revenue" value={totals.revenue || 0} subtitle="Total revenue" />
+        <StatCard title="Total Listings" value={totals.totalListings || 0} subtitle={`${totals.pendingListings || 0} pending`} />
+        <StatCard title="Active Listings" value={totals.activeListings || 0} subtitle="Active listings" />
+        <StatCard title="Pending Listings" value={totals.pendingListings || 0} subtitle="Pending approval" />
+        <StatCard title="Sold Listings" value={totals.soldListings || 0} subtitle="Sold listings" />
+        <StatCard title="Orders Received" value={totals.totalOrdersReceived || 0} subtitle="Orders received" />
+        <StatCard title="Total Revenue" value={totals.totalSalesRevenue || 0} subtitle="Total revenue" />
         <StatCard title="Pending Shipments" value={totals.pendingShipments || 0} subtitle="Pending shipments" />
       </div>
 

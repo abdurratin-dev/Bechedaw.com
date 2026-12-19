@@ -26,14 +26,24 @@ export function ImageUploader({
     const newFiles: string[] = [];
     for (let i = 0; i < fileList.length; i++) {
       const file = fileList[i];
+      if (!file) return
       if (!file.type.match(accept)) continue;
       if (files.length + newFiles.length >= maxFiles) break;
-
-      const dataUrl = await fileToDataUrl(file);
-      newFiles.push(dataUrl);
+      const data = new FormData();
+      data.append('image', file);
+      const imgbbApi = `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`
+      const response = await fetch(imgbbApi,{
+        method : 'POST',
+        body : data
+      })
+      const uploadImg = await response.json()
+      console.log(uploadImg);
+      // const dataUrl = await fileToDataUrl(file);
+      newFiles.push(uploadImg.data.display_url);
     }
 
     const updated = [...files, ...newFiles];
+    console.log(updated);
     setFiles(updated);
     onChange(updated);
     e.target.value = "";

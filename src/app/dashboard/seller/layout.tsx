@@ -4,7 +4,7 @@ import { useState } from "react";
 import { SellerSidebar } from "@/components/layout/seller-sidebar";
 import { SellerHeader } from "@/components/layout/seller-header";
 
-export default function SellerLayout({
+export default function SellerDashboardLayout({
   children,
 }: {
   children: React.ReactNode;

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import { getSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -47,7 +47,7 @@ export default function EditListingPage() {
     }
   }
 
-  async function updateListing(field: keyof Listing, value: string | number) {
+  async function updateField(field: keyof Listing, value: string | number) {
     if (!listing) return;
     setListing({ ...listing, [field]: value });
   }
@@ -119,7 +119,7 @@ export default function EditListingPage() {
             <input
               type="text"
               value={listing.title}
-              onChange={(e) => updateListing("title", e.target.value)}
+              onChange={(e) => updateField("title", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />
@@ -129,7 +129,7 @@ export default function EditListingPage() {
             <label className="text-sm font-medium text-gray-900">Description</label>
             <textarea
               value={listing.description}
-              onChange={(e) => updateListing("description", e.target.value)}
+              onChange={(e) => updateField("description", e.target.value)}
               className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />
@@ -139,7 +139,7 @@ export default function EditListingPage() {
             <label className="text-sm font-medium text-gray-900">Category</label>
             <select
               value={listing.categoryId}
-              onChange={(e) => updateListing("categoryId", e.target.value)}
+              onChange={(e) => updateField("categoryId", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             >
@@ -157,7 +157,7 @@ export default function EditListingPage() {
             <label className="text-sm font-medium text-gray-900">Condition</label>
             <select
               value={listing.condition}
-              onChange={(e) => updateListing("condition", e.target.value)}
+              onChange={(e) => updateField("condition", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             >
@@ -173,7 +173,7 @@ export default function EditListingPage() {
             <input
               type="number"
               value={String(listing.price)}
-              onChange={(e) => updateListing("price", parseFloat(e.target.value) || 0)}
+              onChange={(e) => updateField("price", parseFloat(e.target.value) || 0)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />
@@ -184,7 +184,7 @@ export default function EditListingPage() {
             <input
               type="text"
               value={listing.location}
-              onChange={(e) => updateListing("location", e.target.value)}
+              onChange={(e) => updateField("location", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />

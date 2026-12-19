@@ -141,7 +141,7 @@ export default function BecomeSellerPage() {
                 </div>
                 <div className="flex justify-between text-xs text-gray-500">
                   <span>Min 20 characters</span>
-                  <span>{1000 - (register("businessDescription").ref.value?.length || 0)} chars left</span>
+                  <span>{1000 - (typeof (register("businessDescription") as any)?.current?.value?.length === "number" ? (register("businessDescription") as any)?.current?.value?.length || 0 : 0)} chars left</span>
                 </div>
                 {errors.businessDescription && (
                   <p className="text-sm text-red-600 flex items-center gap-1 mt-1">

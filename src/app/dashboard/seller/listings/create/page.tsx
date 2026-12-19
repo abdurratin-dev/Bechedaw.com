@@ -2,14 +2,19 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import { createSellerData } from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ListingRow } from "../page";
 
-export default function CreateListingPage() {
-  const [title, setTitle] = useState("");
+export default function CreateListingPage({
+  listings,
+}: {
+  listings: ListingRow;
+}) {
+  const [title, setTitle] = useState("gdd");
   const [description, setDescription] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [condition, setCondition] = useState("");
@@ -29,13 +34,14 @@ export default function CreateListingPage() {
   const categories = [
     { id: "electronics", name: "Electronics" },
     { id: "furniture", name: "Furniture" },
-    { value: "vehicles", label: "Vehicles" },
-    { value: "books", label: "Books" },
-    { value: "fashion", label: "Fashion" },
-    { value: "home-appliances", label: "Home Appliances" },
+    { id: "vehicles", name: "Vehicles" },
+    { id: "books", name: "Books" },
+    { id: "fashion", name: "Fashion" },
+    { id: "home-appliances", name: "Home Appliances" },
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
+    const router = useRouter();
     e.preventDefault();
     setLoading(true);
     setError("");
@@ -50,12 +56,11 @@ export default function CreateListingPage() {
         location,
         images,
       });
-
-      window.location.href = "/dashboard/seller/listings";
     } catch (err: any) {
       setError(err.message || "Failed to create listing");
     } finally {
       setLoading(false);
+      router.push("/dashboard/seller/listings");
     }
   };
 
@@ -71,15 +76,19 @@ export default function CreateListingPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load listing form" description={error || "An error occurred."} />
+        <EmptyState
+          title="Failed to load listing form"
+          description={error || "An error occurred."}
+        />
       </div>
     );
   }
-
   return (
     <div className="flex flex-col gap-6 max-w-3xl mx-auto">
       <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Create Listing</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-6">
+          {listings ? "Edit Listing" : "Create Listing"}
+        </h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-3">
@@ -88,14 +97,18 @@ export default function CreateListingPage() {
               type="text"
               placeholder="Product title"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                setTitle(e.target.value);
+              }}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Description</label>
+            <label className="text-sm font-medium text-gray-900">
+              Description
+            </label>
             <textarea
               placeholder="Describe your product..."
               value={description}
@@ -106,7 +119,9 @@ export default function CreateListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Category</label>
+            <label className="text-sm font-medium text-gray-900">
+              Category
+            </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
@@ -115,13 +130,17 @@ export default function CreateListingPage() {
             >
               <option value="">Select category</option>
               {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
+                <option key={cat.id} value={cat.id}>
+                  {cat.name}
+                </option>
               ))}
             </select>
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Condition</label>
+            <label className="text-sm font-medium text-gray-900">
+              Condition
+            </label>
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
@@ -130,7 +149,9 @@ export default function CreateListingPage() {
             >
               <option value="">Select condition</option>
               {conditions.map((c) => (
-                <option key={c.value} value={c.value}>{c.label}</option>
+                <option key={c.value} value={c.value}>
+                  {c.label}
+                </option>
               ))}
             </select>
           </div>
@@ -148,7 +169,9 @@ export default function CreateListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Location</label>
+            <label className="text-sm font-medium text-gray-900">
+              Location
+            </label>
             <input
               type="text"
               placeholder="City, area"
@@ -160,7 +183,9 @@ export default function CreateListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Product Images</label>
+            <label className="text-sm font-medium text-gray-900">
+              Product Images
+            </label>
             <ImageUploader
               value={images}
               maxFiles={8}

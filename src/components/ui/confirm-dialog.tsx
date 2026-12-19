@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Trash2 } from "lucide-react";
+import CreateListingPage from "@/app/dashboard/seller/listings/create/page";
+import { ListingRow } from "@/app/dashboard/seller/listings/page";
 
 export function ConfirmDialog({
   open,
@@ -24,7 +26,11 @@ export function ConfirmDialog({
   children?: React.ReactNode;
 }) {
   if (!open) return null;
-
+  // if (confirmLabel === "Edit"){
+  //   return <div className="w-full">
+  //   <CreateListingPage listings={listing}/>
+  //   </div>
+  // }
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center">
       <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />

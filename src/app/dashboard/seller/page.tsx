@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { StatCard } from "@/components/ui/stat-card";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -19,7 +19,7 @@ export default function SellerDashboardPage() {
 
   async function fetchData() {
     try {
-      const response: any = await api.get("/seller/overview");
+      const response: any = await getSellerData("/seller/overview");
       setData(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load dashboard data");

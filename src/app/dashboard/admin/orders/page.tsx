@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -45,7 +45,7 @@ export default function OrdersPage() {
 
   async function fetchOrders() {
     try {
-      const response: any = await api.get("/admin/orders");
+      const response: any = await getAdminData("/admin/orders");
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load orders");
@@ -63,7 +63,7 @@ export default function OrdersPage() {
   async function executeRefund() {
     if (!pendingOrderId) return;
     try {
-      await api.patch(`/admin/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      await patchAdminData(`/admin/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
       setOrders((orders) =>
         orders.map((o) =>
           o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o

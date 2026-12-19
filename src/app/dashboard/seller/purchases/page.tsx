@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -27,7 +27,7 @@ export default function PurchasesPage() {
 
   async function fetchPurchases() {
     try {
-      const response: any = await api.get("/seller/purchases");
+      const response: any = await getSellerData("/seller/purchases");
       setPurchases(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load purchases");

@@ -41,7 +41,7 @@ export default function RegisterPage() {
       }
 
       if (accountType === "sell") {
-        router.push("/dashboard/user/become-seller");
+        router.push("/become-seller");
       } else {
         router.push("/dashboard/user");
       }

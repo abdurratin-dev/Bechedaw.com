@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -29,7 +29,7 @@ export default function TransactionsPage() {
 
   async function fetchTransactions() {
     try {
-      const response: any = await api.get("/admin/transactions");
+      const response: any = await getAdminData("/admin/transactions");
       setTransactions(response.data);
       setRevenue(response.revenue || { totalPaid: 0, currency: "BDT" });
     } catch (err: any) {

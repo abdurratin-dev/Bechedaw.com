@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 
 interface SellerRow {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   businessName?: string;
@@ -26,21 +26,21 @@ function renderSellerActions(
     <div className="flex items-center gap-2">
       {seller.sellerStatus === "pending" ? (
         <div>
-          <Button size="sm" onClick={() => handleAction(seller.id, seller.name, "approve")}>
+          <Button size="sm" onClick={() => handleAction(seller._id, seller.name, "approve")}>
             Approve
           </Button>
-          <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reject")}>
+          <Button size="sm" variant="outline" onClick={() => handleAction(seller._id, seller.name, "reject")}>
             Reject
           </Button>
         </div>
       ) : null}
       {seller.sellerStatus === "approved" && !seller.isBanned ? (
-        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "suspend")}>
+        <Button size="sm" variant="outline" onClick={() => handleAction(seller._id, seller.name, "suspend")}>
           Suspend
         </Button>
       ) : null}
       {seller.sellerStatus === "approved" && seller.isBanned ? (
-        <Button size="sm" variant="outline" onClick={() => handleAction(seller.id, seller.name, "reinstate")}>
+        <Button size="sm" variant="outline" onClick={() => handleAction(seller._id, seller.name, "reinstate")}>
           Reinstate
         </Button>
       ) : null}
@@ -63,7 +63,7 @@ export default function SellersPage() {
 
   async function fetchSellers() {
     try {
-      const response: any = await api.get("/admin/sellers");
+      const response: any = await getAdminData("/sellers");
       setSellers(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load sellers");
@@ -73,6 +73,7 @@ export default function SellersPage() {
   }
 
   async function handleAction(sellerId: string, sellerName: string, act: "approve" | "reject" | "suspend" | "reinstate") {
+    console.log(sellerId);
     setPendingSellerId(sellerId);
     setPendingSellerName(sellerName);
     setAction(act);
@@ -83,17 +84,19 @@ export default function SellersPage() {
     if (!pendingSellerId) return;
     try {
       if (action === "approve") {
-        await api.patch(`/admin/seller-applications/${pendingSellerId}/approve`);
+        const res = await patchAdminData(`/sellers/seller-applications/${pendingSellerId}/approve`, {});
+        console.log(res);
         setSellers((sellers) =>
-          sellers.map((s) => (s.id === pendingSellerId ? { ...s, sellerStatus: "approved" } : s))
+          sellers.map((s) => (s._id === pendingSellerId ? { ...s, sellerStatus: "approved" } : s))
         );
       } else if (action === "reject") {
-        await api.patch(`/admin/seller-applications/${pendingSellerId}/reject`);
-        setSellers((sellers) => sellers.filter((s) => s.id !== pendingSellerId));
+        await patchAdminData(`/sellers/seller-applications/${pendingSellerId}/reject`, {});
+        setSellers((sellers) => sellers.filter((s) => s._id !== pendingSellerId));
       } else if (action === "suspend" || action === "reinstate") {
-        await api.patch(`/admin/sellers/${pendingSellerId}/suspend`, { action });
+        const suspend = await patchAdminData(`/sellers/${pendingSellerId}/suspend`, { action });
+        console.log(suspend);
         setSellers((sellers) =>
-          sellers.map((s) => (s.id === pendingSellerId ? { ...s, isBanned: action === "suspend" } : s))
+          sellers.map((s) => (s._id === pendingSellerId ? { ...s, isBanned: action === "suspend" } : s))
         );
       }
     } catch (err: any) {
@@ -156,7 +159,7 @@ export default function SellersPage() {
               </tr>
             ) : (
               sellers.map((seller) => (
-                <tr key={seller.id} className="hover:bg-gray-50">
+                <tr key={seller._id} className="hover:bg-gray-50">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium">

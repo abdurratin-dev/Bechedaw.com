@@ -6,8 +6,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData } from "@/lib/actions/api/admin/api";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 
 interface CategoryRow {
   id: string;
@@ -51,13 +50,13 @@ export default function CategoriesPage() {
     if (!pendingCategory) return;
     try {
       if (action === "activate") {
-        await api.patch(`/admin/categories/${pendingCategory.id}`, { isActive: true });
+        await patchAdminData(`/admin/categories/${pendingCategory.id}`, { isActive: true });
         setCategories(cats => cats.map(c => c.id === pendingCategory.id ? { ...c, isActive: true } : c));
       } else if (action === "deactivate") {
-        await api.patch(`/admin/categories/${pendingCategory.id}`, { isActive: false });
+        await patchAdminData(`/admin/categories/${pendingCategory.id}`, { isActive: false });
         setCategories(cats => cats.map(c => c.id === pendingCategory.id ? { ...c, isActive: false } : c));
       } else if (action === "delete") {
-        await api.delete(`/admin/categories/${pendingCategory.id}`);
+        await deleteAdminData(`/admin/categories/${pendingCategory.id}`);
         setCategories(cats => cats.filter(c => c.id !== pendingCategory.id));
       }
     } catch (err: any) {

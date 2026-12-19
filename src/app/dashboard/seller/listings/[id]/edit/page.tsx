@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -37,7 +37,7 @@ export default function EditListingPage() {
 
   async function fetchListing() {
     try {
-      const response: any = await api.get(`/api/seller/listings/${listingId}`);
+      const response: any = await getSellerData(`/seller/listings/${listingId}`);
       setListing(response.data);
       setImages(response.data.images || []);
     } catch (err: any) {
@@ -56,7 +56,7 @@ export default function EditListingPage() {
     e.preventDefault();
     if (!listing) return;
     try {
-      await api.patch(`/api/seller/listings/${listing.id}`, {
+      await updateSellerData(`/seller/listings/${listing.id}`, {
         title: listing.title,
         description: listing.description,
         categoryId: listing.categoryId,
@@ -74,7 +74,7 @@ export default function EditListingPage() {
   async function handleDelete() {
     if (!listing) return;
     try {
-      await api.delete(`/api/seller/listings/${listing.id}`);
+      await deleteSellerData(`/seller/listings/${listing.id}`);
       router.push("/dashboard/seller/listings");
     } catch (err: any) {
       setError(err.message || "Failed to delete listing");

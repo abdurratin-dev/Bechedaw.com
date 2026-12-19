@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -32,7 +32,7 @@ export default function ReviewsPage() {
 
   async function fetchReviews() {
     try {
-      const response: any = await api.get("/admin/reviews");
+      const response: any = await getAdminData("/admin/reviews");
       setReviews(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load reviews");
@@ -50,7 +50,7 @@ export default function ReviewsPage() {
   async function executeRemove() {
     if (!pendingReviewId) return;
     try {
-      await api.delete(`/admin/reviews/${pendingReviewId}`);
+      await deleteAdminData(`/admin/reviews/${pendingReviewId}`);
       setReviews((reviews) => reviews.filter((r) => r.id !== pendingReviewId));
     } catch (err: any) {
       setError(err.message || "Failed to remove review");

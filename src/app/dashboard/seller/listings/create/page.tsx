@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -41,7 +41,7 @@ export default function CreateListingPage() {
     setError("");
 
     try {
-      const response = await api.post("/seller/listings", {
+      const response = await createSellerData("/seller/listings", {
         title,
         description,
         categoryId,

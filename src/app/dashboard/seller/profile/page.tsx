@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export default function ProfilePage() {
 
   async function fetchProfile() {
     try {
-      const response: any = await api.get("/seller/profile");
+      const response: any = await getSellerData("/seller/profile");
       setProfile(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load profile");
@@ -50,7 +50,7 @@ export default function ProfilePage() {
     if (!profile) return;
     setSaving(true);
     try {
-      await api.patch("/seller/profile", {
+      await updateSellerData("/seller/profile", {
         name: profile.name,
         email: profile.email,
         phone: profile.phone,

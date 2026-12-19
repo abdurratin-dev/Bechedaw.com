@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -26,7 +26,7 @@ export default function SellerStatusPage() {
 
   async function fetchApplication() {
     try {
-      const response: any = await api.get("/seller/profile");
+      const response: any = await getSellerData("/seller/profile");
       setApplication(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load application status");

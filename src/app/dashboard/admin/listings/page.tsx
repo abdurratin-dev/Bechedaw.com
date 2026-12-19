@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -65,7 +65,7 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response: any = await api.get("/admin/listings");
+      const response: any = await getAdminData("/admin/listings");
       setListings(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load listings");
@@ -84,13 +84,13 @@ export default function ListingsPage() {
     if (!pendingListing) return;
     try {
       if (action === "approve") {
-        await api.patch(`/admin/listings/${pendingListing.id}/moderation`, { decision: "approve" });
+        await patchAdminData(`/admin/listings/${pendingListing.id}/moderation`, { decision: "approve" });
       } else if (action === "reject") {
-        await api.patch(`/admin/listings/${pendingListing.id}/moderation`, { decision: "reject" });
+        await patchAdminData(`/admin/listings/${pendingListing.id}/moderation`, { decision: "reject" });
       } else if (action === "feature") {
-        await api.patch(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: true });
+        await patchAdminData(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: true });
       } else if (action === "unfeature") {
-        await api.patch(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: false });
+        await patchAdminData(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: false });
       }
       setListings((listings) =>
         listings.map((l) =>

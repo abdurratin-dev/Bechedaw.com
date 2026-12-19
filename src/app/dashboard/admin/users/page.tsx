@@ -6,11 +6,10 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData } from "@/lib/actions/api/admin/api";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 
 interface UserRow {
-  id: string;
+  _id: string;
   name: string;
   email: string;
   role: string;
@@ -50,8 +49,8 @@ export default function UsersPage() {
 
   async function handleUnban(userId: string) {
     try {
-      await api.patch(`/admin/users/${userId}/unban`);
-      setUsers(users.map(u => u.id === userId ? { ...u, isBanned: false } : u));
+      const unban = await patchAdminData(`/users/${userId}/unban`, {});
+      setUsers(users.map(u => u._id === userId ? { ...u, isBanned: false } : u));
     } catch (err: any) {
       setError(err.message || "Failed to unban user");
     }
@@ -67,11 +66,12 @@ export default function UsersPage() {
     if (!pendingUser) return;
     try {
       if (action === "ban") {
-        await api.patch(`/admin/users/${pendingUser.id}/ban`);
-        setUsers(users.map(u => u.id === pendingUser.id ? { ...u, isBanned: true } : u));
+        const ban = await patchAdminData(`/users/${pendingUser.id}/ban`, {});
+        setUsers(users.map(u => u._id === pendingUser.id ? { ...u, isBanned: true } : u));
       } else if (action === "promote") {
-        await api.patch(`/admin/users/${pendingUser.id}/promote-seller`);
-        setUsers(users.map(u => u.id === pendingUser.id ? { ...u, role: "seller", sellerStatus: "approved" } : u));
+        const promot = await patchAdminData(`/users/${pendingUser.id}/promote-seller`, {});
+        console.log(promot);
+        setUsers(users.map(u => u._id === pendingUser.id ? { ...u, role: "seller", sellerStatus: "approved" } : u));
       }
     } catch (err: any) {
       setError(err.message || "Action failed");
@@ -134,7 +134,7 @@ export default function UsersPage() {
               </tr>
             ) : (
               users.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-50">
+                <tr key={user._id} className="hover:bg-gray-50">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium">
@@ -162,17 +162,21 @@ export default function UsersPage() {
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
                       {user.isBanned ? (
-                        <Button size="sm" variant="outline" onClick={() => handleUnban(user.id)}>
+                        <Button size="sm" variant="outline" onClick={() => handleUnban(user._id)}>
                           Unban
                         </Button>
                       ) : (
-                        <Button size="sm" variant="outline" onClick={() => handleBan(user.id, user.name)}>
+                        <Button size="sm" variant="outline" onClick={() => handleBan(user._id, user.name)}>
                           Ban
                         </Button>
                       )}
-                      {user.role !== "admin" && (
-                        <Button size="sm" onClick={() => handlePromote(user.id, user.name)}>
+                      {user.role !== "admin" && user.sellerStatus !== "approved" ? (
+                        <Button size="sm" onClick={() => handlePromote(user._id, user.name)}>
                           Promote to Seller
+                        </Button>
+                      ) : user.role !== "admin" && (
+                        <Button size="sm" onClick={() => handlePromote(user._id, user.name)}>
+                          Promote to Admin
                         </Button>
                       )}
                     </div>

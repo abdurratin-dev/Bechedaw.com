@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { StatCard } from "@/components/ui/stat-card";
-import { api } from "@/lib/api-client";
+import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
@@ -18,7 +18,7 @@ export default function AdminDashboardPage() {
 
   async function fetchData() {
     try {
-      const response: any = await api.get("/analytics/admin");
+      const response: any = await getAdminData("/analytics/admin");
       setData(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load dashboard data");

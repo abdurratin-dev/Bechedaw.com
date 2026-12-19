@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { api } from "@/lib/api-client";
+import { getSellerData, createSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -32,7 +32,7 @@ export default function SalesPage() {
 
   async function fetchOrders() {
     try {
-      const response: any = await api.get("/seller/sales");
+      const response: any = await getSellerData("/seller/sales");
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load sales");
@@ -50,7 +50,7 @@ export default function SalesPage() {
   async function executeRefund() {
     if (!pendingOrderId) return;
     try {
-      await api.patch(`/seller/sales/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      await updateSellerData(`/seller/sales/${pendingOrderId}/refund`, { reason: "Admin refund request" });
       setOrders((orders) =>
         orders.map((o) =>
           o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o

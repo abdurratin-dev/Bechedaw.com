@@ -1,7 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
+import {
+  getAdminData,
+  postAdminData,
+  patchAdminData,
+  deleteAdminData,
+} from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -9,7 +14,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 
 interface ListingRow {
-  id: string;
+  _id: string;
   title: string;
   sellerId: string;
   categoryId: string;
@@ -24,26 +29,44 @@ interface ListingRow {
 
 function renderActions(
   listing: ListingRow,
-  handleAction: (id: string, title: string, act: "approve" | "reject" | "feature" | "unfeature") => void
+  handleAction: (
+    id: string,
+    title: string,
+    act: "approve" | "reject" | "feature" | "unfeature",
+  ) => void,
 ): React.ReactNode {
   return (
     <div className="flex items-center gap-2">
       {listing.status === "pending" ? (
         <div>
-          <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "approve")}>
+          <Button
+            size="sm"
+            onClick={() => handleAction(listing._id, listing.title, "approve")}
+          >
             Approve
           </Button>
-          <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "reject")}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => handleAction(listing._id, listing.title, "reject")}
+          >
             Reject
           </Button>
         </div>
       ) : null}
       {listing.isFeatured ? (
-        <Button size="sm" variant="outline" onClick={() => handleAction(listing.id, listing.title, "unfeature")}>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => handleAction(listing._id, listing.title, "unfeature")}
+        >
           Unfeature
         </Button>
       ) : (
-        <Button size="sm" onClick={() => handleAction(listing.id, listing.title, "feature")}>
+        <Button
+          size="sm"
+          onClick={() => handleAction(listing._id, listing.title, "feature")}
+        >
           Feature
         </Button>
       )}
@@ -56,8 +79,13 @@ export default function ListingsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [pendingListing, setPendingListing] = useState<{ id: string; title: string } | null>(null);
-  const [action, setAction] = useState<"approve" | "reject" | "feature" | "unfeature" | null>(null);
+  const [pendingListing, setPendingListing] = useState<{
+    id: string;
+    title: string;
+  } | null>(null);
+  const [action, setAction] = useState<
+    "approve" | "reject" | "feature" | "unfeature" | null
+  >(null);
 
   useEffect(() => {
     fetchListings();
@@ -65,8 +93,8 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response: any = await getAdminData("/admin/listings");
-      setListings(response.data);
+      const response: any = await getAdminData("/listings");
+      setListings(response.data.listings);
     } catch (err: any) {
       setError(err.message || "Failed to load listings");
     } finally {
@@ -74,7 +102,11 @@ export default function ListingsPage() {
     }
   }
 
-  async function handleAction(listingId: string, listingTitle: string, act: "approve" | "reject" | "feature" | "unfeature") {
+  async function handleAction(
+    listingId: string,
+    listingTitle: string,
+    act: "approve" | "reject" | "feature" | "unfeature",
+  ) {
     setPendingListing({ id: listingId, title: listingTitle });
     setAction(act);
     setConfirmOpen(true);
@@ -84,21 +116,41 @@ export default function ListingsPage() {
     if (!pendingListing) return;
     try {
       if (action === "approve") {
-        await patchAdminData(`/admin/listings/${pendingListing.id}/moderation`, { decision: "approve" });
+        await patchAdminData(`/listings/${pendingListing.id}/moderation`, {
+          decision: "approve",
+        });
       } else if (action === "reject") {
-        await patchAdminData(`/admin/listings/${pendingListing.id}/moderation`, { decision: "reject" });
+        await patchAdminData(`/listings/${pendingListing.id}/moderation`, {
+          decision: "reject",
+        });
       } else if (action === "feature") {
-        await patchAdminData(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: true });
+        await patchAdminData(`/listings/${pendingListing.id}/feature`, {
+          isFeatured: true,
+        });
       } else if (action === "unfeature") {
-        await patchAdminData(`/admin/listings/${pendingListing.id}/feature`, { isFeatured: false });
+        await patchAdminData(`/listings/${pendingListing.id}/feature`, {
+          isFeatured: false,
+        });
       }
-      setListings((listings) =>
-        listings.map((l) =>
-          l.id === pendingListing.id
-            ? { ...l, status: action === "approve" ? "approved" : "rejected" }
-            : l
-        )
-      );
+      if (action !== "feature" && action !== "unfeature") {
+        setListings((listings) =>
+          listings.map((l) =>
+            l._id === pendingListing.id
+              ? { ...l, status: action === "approve" ? "approved" : "rejected" }
+              : l,
+          ),
+        );
+      }
+
+      if (action === "feature" || action === "unfeature") {
+        setListings((listings) =>
+          listings.map((l) =>
+            l._id === pendingListing.id
+              ? { ...l, isFeatured: action === "feature" ? true : false }
+              : l,
+          ),
+        );
+      }
     } catch (err: any) {
       setError(err.message || "Action failed");
     } finally {
@@ -120,7 +172,10 @@ export default function ListingsPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load listings" description={error || "An error occurred."} />
+        <EmptyState
+          title="Failed to load listings"
+          description={error || "An error occurred."}
+        />
       </div>
     );
   }
@@ -142,15 +197,33 @@ export default function ListingsPage() {
         <table className="w-full text-sm">
           <thead className="border-b border-gray-200">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Image</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Title</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Category</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Price</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Condition</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Views</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Created</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Image
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Title
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Category
+              </th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">
+                Price
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Condition
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Status
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Views
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Created
+              </th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -162,20 +235,28 @@ export default function ListingsPage() {
               </tr>
             ) : (
               listings.map((listing) => (
-                <tr key={listing.id} className="hover:bg-gray-50">
+                <tr key={listing._id} className="hover:bg-gray-50">
                   <td className="px-4 py-3">
                     <div className="h-12 w-12 rounded-md bg-gray-100 flex items-center justify-center text-xs font-medium text-gray-500">
                       IMG
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{listing.title}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{listing.categoryName}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${listing.price}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
+                    {listing.title}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">
+                    {listing.categoryName}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">
+                    ${listing.price}
+                  </td>
                   <td className="px-4 py-3 text-sm">{listing.condition}</td>
                   <td className="px-4 py-3 text-sm">
                     <StatusBadge status={listing.status} />
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{listing.views}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600">
+                    {listing.views}
+                  </td>
                   <td className="px-4 py-3 text-sm text-gray-600">
                     {new Date(listing.createdAt).toLocaleDateString()}
                   </td>
@@ -210,9 +291,12 @@ function getConfirmDialogTitle(action: string | null): string {
 }
 
 function getConfirmDialogDescription(action: string | null): string {
-  if (action === "approve") return "Are you sure you want to approve this listing?";
-  if (action === "reject") return "Are you sure you want to reject this listing?";
-  if (action === "feature") return "Are you sure you want to feature this listing?";
+  if (action === "approve")
+    return "Are you sure you want to approve this listing?";
+  if (action === "reject")
+    return "Are you sure you want to reject this listing?";
+  if (action === "feature")
+    return "Are you sure you want to feature this listing?";
   return "Are you sure you want to unfeature this listing?";
 }
 

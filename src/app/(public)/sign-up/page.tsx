@@ -34,7 +34,6 @@ export default function RegisterPage() {
         sellerStatus
       });
 
-      console.log(response);
       if (response.error) {
         setError(response.error.message || "Registration failed");
         return;
@@ -43,7 +42,7 @@ export default function RegisterPage() {
       if (accountType === "sell") {
         router.push("/become-seller");
       } else {
-        router.push("/dashboard/user");
+        router.push("/");
       }
       router.refresh();
     } catch {

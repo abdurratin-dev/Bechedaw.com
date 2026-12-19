@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
 
 interface CategoryRow {
-  id: string;
+  _id: string;
   name: string;
   description?: string;
   image?: string;
@@ -31,7 +31,7 @@ export default function CategoriesPage() {
 
   async function fetchCategories() {
     try {
-      const response = await getAdminData("/category?includeInactive=true");
+      const response = await getAdminData("/category");
       setCategories(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load categories");
@@ -50,14 +50,15 @@ export default function CategoriesPage() {
     if (!pendingCategory) return;
     try {
       if (action === "activate") {
-        await patchAdminData(`/admin/categories/${pendingCategory.id}`, { isActive: true });
-        setCategories(cats => cats.map(c => c.id === pendingCategory.id ? { ...c, isActive: true } : c));
+        await patchAdminData(`/category/${pendingCategory.id}`, { isActive: true });
+        setCategories(cats => cats.map(c => c._id === pendingCategory.id ? { ...c, isActive: true } : c));
       } else if (action === "deactivate") {
-        await patchAdminData(`/admin/categories/${pendingCategory.id}`, { isActive: false });
-        setCategories(cats => cats.map(c => c.id === pendingCategory.id ? { ...c, isActive: false } : c));
+        const f = await patchAdminData(`/category/${pendingCategory.id}`, { isActive: false });
+        console.log(f);
+        setCategories(cats => cats.map(c => c._id === pendingCategory.id ? { ...c, isActive: false } : c));
       } else if (action === "delete") {
-        await deleteAdminData(`/admin/categories/${pendingCategory.id}`);
-        setCategories(cats => cats.filter(c => c.id !== pendingCategory.id));
+        await deleteAdminData(`/category/${pendingCategory.id}`);
+        setCategories(cats => cats.filter(c => c._id !== pendingCategory.id));
       }
     } catch (err: any) {
       setError(err.message || "Action failed");
@@ -126,15 +127,15 @@ export default function CategoriesPage() {
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
                       {cat.isActive ? (
-                        <Button size="sm" variant="outline" onClick={() => handleAction(cat.id, cat.name, "deactivate")}>
+                        <Button size="sm" variant="outline" onClick={() => handleAction(cat._id, cat.name, "deactivate")}>
                           Deactivate
                         </Button>
                       ) : (
-                        <Button size="sm" onClick={() => handleAction(cat.id, cat.name, "activate")}>
+                        <Button size="sm" onClick={() => handleAction(cat._id, cat.name, "activate")}>
                           Activate
                         </Button>
                       )}
-                      <Button size="sm" variant="outline" onClick={() => handleAction(cat.id, cat.name, "delete")}>
+                      <Button size="sm" variant="outline" onClick={() => handleAction(cat._id, cat.name, "delete")}>
                         Delete
                       </Button>
                     </div>

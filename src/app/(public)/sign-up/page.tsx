@@ -3,6 +3,7 @@
 import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type AccountType = "buy" | "sell";
 
@@ -173,12 +174,12 @@ export default function RegisterPage() {
 
         <p className="text-sm text-center text-gray-600">
           Already have an account?{" "}
-          <a
-            href="/login"
+          <Link
+            href="/sign-in"
             className="font-medium text-[#1A7A6D] hover:underline"
           >
             Sign in
-          </a>
+          </Link>
         </p>
       </div>
     </div>

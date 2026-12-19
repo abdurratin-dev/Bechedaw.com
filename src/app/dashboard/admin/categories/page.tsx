@@ -118,7 +118,7 @@ export default function CategoriesPage() {
               </tr>
             ) : (
               categories.map((cat) => (
-                <tr key={cat.id} className="hover:bg-gray-50">
+                <tr key={cat._id} className="hover:bg-gray-50">
                   <td className="px-4 py-3 text-sm font-medium text-gray-900">{cat.name}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{cat.description || "-"}</td>
                   <td className="px-4 py-3 text-sm">

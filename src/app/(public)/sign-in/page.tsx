@@ -3,6 +3,7 @@
 import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -94,9 +95,9 @@ export default function LoginPage() {
 
         <p className="text-sm text-center text-gray-600">
           Don&apos;t have an account?{" "}
-          <a href="/register" className="font-medium text-[#1A7A6D] hover:underline">
+          <Link href="/sign-up" className="font-medium text-[#1A7A6D] hover:underline">
             Sign up
-          </a>
+          </Link>
         </p>
       </div>
     </div>

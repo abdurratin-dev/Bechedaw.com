@@ -23,8 +23,6 @@ export default function OrdersPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
-  const [ buttonStatus , setButtonStatus ]= useState("all-Status")
-    const [ buttonPayment , setButtonPayment ]= useState("all-Payment")
   const [paymentFilter, setPaymentFilter] = useState("");
 
   useEffect(() => {
@@ -112,50 +110,6 @@ export default function OrdersPage() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
-        <div className="flex gap-2 sm:flex-1 overflow-x-auto">
-          {[
-            "all-Status",
-            "pending",
-            "confirmed",
-            "shipped",
-            "delivered",
-            "cancelled",
-            "refunded",
-          ].map((s) => (
-            <button
-              key={s}
-              onClick={() => {
-                if (s === "all-status" ) {
-                  setStatusFilter("")
-                  setButtonStatus("all-status")
-                  return
-                } 
-                setStatusFilter(s)
-              setButtonStatus(s)}}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${statusFilter === s ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : buttonStatus === s ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
-            >
-              {s.charAt(0).toUpperCase() + s.slice(1)}
-            </button>
-          ))}
-        </div>
-        <div className="flex gap-2 sm:flex-1 overflow-x-auto">
-          {["all-Payment","unpaid", "paid", "failed", "refunded"].map((p) => (
-            <button
-              key={p}
-              onClick={() => {
-                if(p === "all-Payment"){
-                  setPaymentFilter("")
-                  setButtonPayment("all-Payment")
-                  return
-                }
-                setPaymentFilter(p)
-              setButtonPayment(p)}}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${paymentFilter === p ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : buttonPayment === p ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" :"bg-gray-100 text-gray-600 border-gray-200"}`}
-            >
-              {p.charAt(0).toUpperCase() + p.slice(1)}
-            </button>
-          ))}
-        </div>
       </div>
 
       <div className="overflow-x-auto">

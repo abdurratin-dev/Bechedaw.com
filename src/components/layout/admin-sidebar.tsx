@@ -17,6 +17,7 @@ import {
   Menu,
   ChevronLeft,
 } from "lucide-react";
+import Link from "next/link";
 
 const navItems = [
   { name: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
@@ -44,12 +45,32 @@ export function AdminSidebar() {
     <>
       <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transition-all duration-300 ${collapsed ? "-translate-x-full" : "translate-x-0"} lg:static lg:translate-x-0`}>
         <div className="flex h-16 items-center justify-between px-4 bg-white border-b border-gray-200">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1A7A6D] text-white">
-              <span className="text-sm font-bold">B</span>
-            </div>
-            <span className="font-bold text-gray-900 hidden lg:inline">bechedaw</span>
-          </div>
+           <Link href="/" className="flex shrink-0 items-center gap-2">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A7A6D] text-white">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              strokeWidth={2}
+              stroke="currentColor"
+              className="h-5 w-5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993
+                   1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125
+                   1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1
+                   5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625
+                   10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5
+                   0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+              />
+            </svg>
+          </span>
+          <span className="text-xl font-bold tracking-tight text-[#1A7A6D]">
+            bechedaw<span className="text-[#1A7A6D]">.</span>com
+          </span>
+        </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
             className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md"

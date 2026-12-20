@@ -93,8 +93,9 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response: any = await getAdminData("/listings");
-      setListings(response.data.listings);
+      const response: any = await getAdminData("/listings/v1/admin");
+      console.log(response);
+      setListings(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load listings");
     } finally {
@@ -244,10 +245,13 @@ export default function ListingsPage() {
                   <td className="px-4 py-3 text-sm font-medium text-gray-900">
                     {listing.title}
                   </td>
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
+                    {listing.categoryId}
+                  </td>
                   <td className="px-4 py-3 text-sm text-gray-600">
                     {listing.categoryName}
                   </td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">
+                  <td className="px-4 py-3 text-sm text-left font-medium text-gray-900">
                     ${listing.price}
                   </td>
                   <td className="px-4 py-3 text-sm">{listing.condition}</td>

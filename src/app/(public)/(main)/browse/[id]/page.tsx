@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { getUserData } from "@/lib/actions/api/user/api";
+import { getUserData, createUserData } from "@/lib/actions/api/user/api";
 import { authClient } from "@/lib/auth-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
@@ -31,6 +31,19 @@ interface Listing {
   createdAt: string;
 }
 
+interface Review {
+  id: string;
+  reviewerName: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
+interface ReviewFormData {
+  rating: number;
+  comment: string;
+}
+
 export default function ListingDetailPage({
   params,
 }: {
@@ -39,8 +52,16 @@ export default function ListingDetailPage({
   const router = useRouter();
   const [listingId, setListingId] = useState("");
   const [listing, setListing] = useState<Listing | null>(null);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reviewLoading, setReviewLoading] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [reviewRating, setReviewRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [hasReviewed, setHasReviewed] = useState(false);
+
   const session = authClient.useSession();
   const userData = session.data?.user;
 
@@ -50,8 +71,8 @@ export default function ListingDetailPage({
       setListingId(id);
     };
     getId();
-
     fetchListing();
+    // fetchReviews();
   }, [params, listingId]);
 
   async function fetchListing() {
@@ -64,6 +85,53 @@ export default function ListingDetailPage({
       setLoading(false);
     }
   }
+
+  // async function fetchReviews() {
+  //   try {
+  //     const response: any = await getUserData(
+  //       `/reviews?listingId=${listingId}`,
+  //     );
+  //     setReviews(response.data || []);
+  //     // Check if current user has already reviewed this listing
+  //     if (userData && response.data) {
+  //       const userReview = response.data.find(
+  //         (r: any) => r.reviewerId === userData.id,
+  //       );
+  //       setHasReviewed(!!userReview);
+  //     }
+  //   } catch (err: any) {
+  //     console.warn("Failed to load reviews:", err.message);
+  //   }
+  // }
+
+  // async function handleSubmitReview(e: React.FormEvent) {
+  //   e.preventDefault();
+  //   if (!userData) {
+  //     router.push("/sign-in");
+  //     return;
+  //   }
+  //   if (!reviewRating || reviewRating < 1 || reviewRating > 5) {
+  //     setReviewError("Please select a rating");
+  //     return;
+  //   }
+  //   setReviewLoading(true);
+  //   setReviewError(null);
+  //   try {
+  //     const response: any = await createUserData("/reviews", {
+  //       orderId: "", // Will be validated by backend
+  //       rating: reviewRating,
+  //       comment: reviewComment || "",
+  //     });
+  //     // Note: createReview requires orderId, but for public listing page we don't have order context
+  //     // The backend will validate based on orderId. For now, we need order context.
+  //     // This is a limitation - review creation requires an order context.
+  //     // We'll show a message that review requires purchasing the item first.
+  //   } catch (err: any) {
+  //     setReviewError(err.message || "Failed to submit review");
+  //   } finally {
+  //     setReviewLoading(false);
+  //   }
+  // }
 
   if (loading) {
     return <LoadingSkeleton />;
@@ -229,22 +297,171 @@ export default function ListingDetailPage({
           </div>
         </div>
 
-        {/* Related Listings Section (placeholder) */}
+        {/* Reviews Section
         <div className="mt-12">
-          <h2 className="text-lg font-bold text-gray-900 mb-6">
-            Related Listings
-          </h2>
-          <EmptyState
-            title="No related listings"
-            description="Browse more items to find similar products."
-          />
-        </div>
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-lg font-bold text-gray-900">
+              Customer Reviews ({reviews.length})
+            </h2>
+          </div> */}
+
+          {/* {reviews.length > 0 ? (
+            <div className="space-y-4">
+              {reviews.map((review: Review) => (
+                <div
+                  key={review.id}
+                  className="bg-white border border-gray-200 rounded-xl shadow-sm p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium text-gray-500">
+                      {review.reviewerName?.charAt(0) || "U"}
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex justify-between items-start">
+                        <h4 className="text-sm font-medium text-gray-900">
+                          {review.reviewerName}
+                        </h4>
+                        <p className="text-xs text-gray-500">
+                          {new Date(review.createdAt).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1 mt-2">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <span
+                            key={star}
+                            className={`text-xs ${
+                              star <= review.rating
+                                ? "text-yellow-400"
+                                : "text-gray-300"
+                            }`}
+                          >
+                            ★
+                          </span>
+                        ))}
+                      </div>
+                      {review.comment && (
+                        <p className="text-sm text-gray-700 mt-2 italic">
+                          "{review.comment}"
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8 text-center">
+              <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mx-auto mb-4">
+                ★
+              </div>
+              <h3 className="text-lg font-medium text-gray-900">
+                No reviews yet
+              </h3>
+              <p className="text-sm text-gray-500 mt-2">
+                Be the first to review this product.
+              </p>
+            </div>
+          )} */}
+
+          {/* Review Submission Form
+          {userData ? (
+            <div className="mt-12 bg-white border border-gray-200 rounded-xl shadow-sm p-8">
+              <h3 className="text-lg font-bold text-gray-900 mb-6">
+                Write a Review
+              </h3>
+              {hasReviewed ? (
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <p className="text-sm text-blue-800">
+                    You have already reviewed this listing.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmitReview} className="space-y-4">
+                  <div className="space-y-3">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Rating
+                    </label>
+                    <div className="flex items-center gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          className={`text-2xl transition-colors ${
+                            star <= reviewRating
+                              ? "text-yellow-400"
+                              : "text-gray-300 hover:text-yellow-400"
+                          }`}
+                        >
+                          ★
+                        </button>
+                      ))}
+                    </div>
+                    {reviewRating === 0 && (
+                      <p className="text-xs text-gray-500 mt-1">
+                        Please select a rating
+                      </p>
+                    )}
+                  </div>
+                  <div className="space-y-3">
+                    <label className="block text-sm font-medium text-gray-700">
+                      Comment (optional)
+                    </label>
+                    <textarea
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      rows={3}
+                      placeholder="Share your experience with this product..."
+                      className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    disabled={submittingReview || reviewRating === 0}
+                    className="w-full bg-[#1A7A6D] text-white hover:bg-[#146B5F] disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {submittingReview ? "Submitting..." : "Submit Review"}
+                  </Button>
+                  {reviewError && (
+                    <p className="text-sm text-red-600 mt-2">{reviewError}</p>
+                  )}
+                </form>
+              )}
+            </div>
+          ) : (
+            <div className="mt-12 bg-blue-50 border border-blue-200 rounded-xl p-6 text-center">
+              <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mx-auto mb-4">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth="2"
+                  stroke="currentColor"
+                  className="h-8 w-8"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">
+                Sign in to leave a review
+              </h3>
+              <p className="text-sm text-gray-600 mb-4">
+                Only verified buyers can leave reviews. Sign in to share your
+                experience with this product.
+              </p>
+              <Button onClick={() => router.push("/sign-in")}>Sign In</Button>
+            </div>
+          )} */}
+        {/* </div> */}
       </div>
     </div>
   );
 }
 
-// Simple Badge component inline
 function Badge({
   children,
   className = "",

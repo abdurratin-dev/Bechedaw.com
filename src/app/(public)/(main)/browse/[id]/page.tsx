@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getUserData } from "@/lib/actions/api/user/api";
+import { authClient } from "@/lib/auth-client";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -30,12 +31,18 @@ interface Listing {
   createdAt: string;
 }
 
-export default function ListingDetailPage({ params }: { params: { id: string } }) {
+export default function ListingDetailPage({
+  params,
+}: {
+  params: { id: string };
+}) {
   const router = useRouter();
   const [listingId, setListingId] = useState("");
   const [listing, setListing] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const session = authClient.useSession();
+  const userData = session.data?.user;
 
   useEffect(() => {
     const getId = async () => {
@@ -45,7 +52,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
     getId();
 
     fetchListing();
-  }, [params,listingId]);
+  }, [params, listingId]);
 
   async function fetchListing() {
     try {
@@ -60,9 +67,7 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
   }
 
   if (loading) {
-    return (
-      <LoadingSkeleton />
-    );
+    return <LoadingSkeleton />;
   }
 
   if (error) {
@@ -209,9 +214,18 @@ export default function ListingDetailPage({ params }: { params: { id: string } }
               </span>
             </div>
             <div>
-              <Link href='/' className="bg-black text-white p-1 px-2">
+              <button
+                className="bg-[#1A7A6D] text-white hover:bg-[#146B5F] px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                onClick={() => {
+                  if (!userData) {
+                    router.push("/sign-in");
+                    return;
+                  }
+                  router.push(`/order/create/${listing._id}`);
+                }}
+              >
                 Order now
-              </Link>
+              </button>
             </div>
           </div>
         </div>

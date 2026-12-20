@@ -9,10 +9,10 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 
 interface OrderRow {
-  id: string;
-  buyerName: string;
-  sellerName: string;
-  listingTitle: string;
+  _id: string;
+  buyerId: {_id: string, name: string, email: string};
+  sellerId: {_id: string, name: string, email: string};
+  listingId : {_id: string; title: string; images?: string[]};
   amount: number;
   status: string;
   paymentStatus: string;
@@ -23,7 +23,7 @@ function renderOrderActions(order: OrderRow, handleRefund: (id: string, title: s
   return (
     <div className="flex items-center gap-2">
       {order.paymentStatus === "paid" ? (
-        <Button size="sm" variant="outline" onClick={() => handleRefund(order.id, order.listingTitle)}>
+        <Button size="sm" variant="outline" onClick={() => handleRefund(order._id, order.listingId.title)}>
           Refund
         </Button>
       ) : null}
@@ -45,7 +45,7 @@ export default function OrdersPage() {
 
   async function fetchOrders() {
     try {
-      const response: any = await getAdminData("/admin/orders");
+      const response: any = await getAdminData("/orders/v1/admin");
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load orders");
@@ -53,6 +53,7 @@ export default function OrdersPage() {
       setLoading(false);
     }
   }
+
 
   async function handleRefund(orderId: string, orderTitle: string) {
     setPendingOrder(orderId);
@@ -66,7 +67,7 @@ export default function OrdersPage() {
       await patchAdminData(`/admin/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
       setOrders((orders) =>
         orders.map((o) =>
-          o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o
+          o._id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o
         )
       );
     } catch (err: any) {
@@ -131,11 +132,11 @@ export default function OrdersPage() {
               </tr>
             ) : (
               orders.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order.id}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.buyerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.sellerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingTitle}</td>
+                <tr key={order._id} className="hover:bg-gray-50">
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">ORD-{order._id.toUpperCase()}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{order.buyerId.name}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600">{order.sellerId.name}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingId.title}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>

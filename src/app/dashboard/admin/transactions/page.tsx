@@ -21,7 +21,7 @@ export default function TransactionsPage() {
   const [transactions, setTransactions] = useState<TransactionRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [revenue, setRevenue] = useState({ totalPaid: 0, currency: "BDT" });
+  const [revenue, setRevenue] = useState({ totalPaid: 0, currency: "USD" });
 
   useEffect(() => {
     fetchTransactions();
@@ -29,9 +29,10 @@ export default function TransactionsPage() {
 
   async function fetchTransactions() {
     try {
-      const response: any = await getAdminData("/admin/transactions");
+      const response: any = await getAdminData("/transactions/v1/admin");
+      console.log(response);
       setTransactions(response.data);
-      setRevenue(response.revenue || { totalPaid: 0, currency: "BDT" });
+      setRevenue(response.revenue || { totalPaid: 0, currency: "USD" });
     } catch (err: any) {
       setError(err.message || "Failed to load transactions");
     } finally {

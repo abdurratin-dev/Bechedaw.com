@@ -9,8 +9,8 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 
 interface OrderRow {
-  id: string;
-  listing: { id: string; title: string; images?: string[] };
+  _id: string;
+  listingId: { _id: string; title: string; images?: string[] };
   amount: number;
   status: string;
   paymentStatus: string;
@@ -23,6 +23,8 @@ export default function OrdersPage() {
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
+  const [ buttonStatus , setButtonStatus ]= useState("all-Status")
+    const [ buttonPayment , setButtonPayment ]= useState("all-Payment")
   const [paymentFilter, setPaymentFilter] = useState("");
 
   useEffect(() => {
@@ -44,18 +46,7 @@ export default function OrdersPage() {
     }
   }
 
-  async function handleMarkDelivered(orderId: string) {
-    try {
-      await updateUserData(`/orders/${orderId}/deliver`, {});
-      setOrders((orders) =>
-        orders.map((o) =>
-          o.id === orderId ? { ...o, status: "delivered", paymentStatus: "paid" } : o
-        )
-      );
-    } catch (err: any) {
-      setError(err.message || "Failed to mark order as delivered");
-    }
-  }
+  console.log(orders);
 
   if (loading) {
     return (
@@ -69,14 +60,38 @@ export default function OrdersPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load orders" description={error || "An error occurred."} />
+        <EmptyState
+          title="Failed to load orders"
+          description={error || "An error occurred."}
+        />
       </div>
     );
   }
 
-  const filteredOrders = orders.filter((o) => {
-    if (search && !o.listing.title.toLowerCase().includes(search.toLowerCase())) return false;
-    if (statusFilter && o.status !== statusFilter) return false;
+  const mapOrder = orders.map((o) => {
+    return {
+      _id: `ord-${o._id}`,
+      listingId: o.listingId,
+      amount: o.amount,
+      status: o.status,
+      paymentStatus: o.paymentStatus,
+      createdAt: o.createdAt,
+    };
+  });
+  const filteredOrders = mapOrder.filter((o) => {
+    if (
+      search &&
+      !o._id.toLowerCase().includes(search.toLowerCase())
+    )
+      return false;
+    if (
+      search &&
+      !o.listingId.title.toLowerCase().includes(search.toLowerCase())
+    )
+      return false;
+    if (statusFilter && o.status !== statusFilter) {
+      return false
+    };
     if (paymentFilter && o.paymentStatus !== paymentFilter) return false;
     return true;
   });
@@ -98,34 +113,44 @@ export default function OrdersPage() {
 
       <div className="flex flex-col sm:flex-row gap-4">
         <div className="flex gap-2 sm:flex-1 overflow-x-auto">
-          <button
-            onClick={() => setStatusFilter("")}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium border ${statusFilter ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
-          >
-            All Status
-          </button>
-          {["pending", "confirmed", "shipped", "delivered", "cancelled", "refunded"].map((s) => (
+          {[
+            "all-Status",
+            "pending",
+            "confirmed",
+            "shipped",
+            "delivered",
+            "cancelled",
+            "refunded",
+          ].map((s) => (
             <button
               key={s}
-              onClick={() => setStatusFilter(s)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${statusFilter === s ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
+              onClick={() => {
+                if (s === "all-status" ) {
+                  setStatusFilter("")
+                  setButtonStatus("all-status")
+                  return
+                } 
+                setStatusFilter(s)
+              setButtonStatus(s)}}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${statusFilter === s ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : buttonStatus === s ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
             >
               {s.charAt(0).toUpperCase() + s.slice(1)}
             </button>
           ))}
         </div>
         <div className="flex gap-2 sm:flex-1 overflow-x-auto">
-          <button
-            onClick={() => setPaymentFilter("")}
-            className={`px-3 py-1.5 rounded-full text-sm font-medium border ${paymentFilter ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
-          >
-            All Payment
-          </button>
-          {["unpaid", "paid", "failed", "refunded"].map((p) => (
+          {["all-Payment","unpaid", "paid", "failed", "refunded"].map((p) => (
             <button
               key={p}
-              onClick={() => setPaymentFilter(p)}
-              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${paymentFilter === p ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : "bg-gray-100 text-gray-600 border-gray-200"}`}
+              onClick={() => {
+                if(p === "all-Payment"){
+                  setPaymentFilter("")
+                  setButtonPayment("all-Payment")
+                  return
+                }
+                setPaymentFilter(p)
+              setButtonPayment(p)}}
+              className={`px-3 py-1.5 rounded-full text-sm font-medium border ${paymentFilter === p ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" : buttonPayment === p ? "bg-[#1A7A6D] text-white border-[#1A7A6D]" :"bg-gray-100 text-gray-600 border-gray-200"}`}
             >
               {p.charAt(0).toUpperCase() + p.slice(1)}
             </button>
@@ -137,13 +162,27 @@ export default function OrdersPage() {
         <table className="w-full text-sm">
           <thead className="border-b border-gray-200">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Payment</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Order ID
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Product
+              </th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">
+                Amount
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Order Status
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Payment
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Date
+              </th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -155,24 +194,36 @@ export default function OrdersPage() {
               </tr>
             ) : (
               filteredOrders.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order.id}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[200px]">{order.listing.title}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
-                  <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
-                  <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                <tr key={order._id} className="hover:bg-gray-50">
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order._id.toUpperCase()}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[200px]">
+                    {order.listingId?.title}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">
+                    ${order.amount}
+                  </td>
+                  <td className="px-4 py-3 text-sm">
+                    <StatusBadge status={order.status} />
+                  </td>
+                  <td className="px-4 py-3 text-sm">
+                    <StatusBadge status={order.paymentStatus} />
+                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">
+                    {new Date(order.createdAt).toLocaleDateString()}
+                  </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
-                      {order.status === "shipped" && order.paymentStatus === "paid" && (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() => handleMarkDelivered(order.id)}
-                        >
-                          Mark Delivered
-                        </Button>
-                      )}
+                      {order.status === "shipped" &&
+                        order.paymentStatus === "paid" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleMarkDelivered(order.id)}
+                          >
+                            Mark Delivered
+                          </Button>
+                        )}
                     </div>
                   </td>
                 </tr>

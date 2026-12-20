@@ -72,7 +72,6 @@ export default function OrderCreationPage({
   useEffect(() => {
     const getId = async () => {
       const { listingId } = await params;
-      console.log(listingId);
       setListingId(listingId);
     };
     getId();
@@ -132,10 +131,7 @@ export default function OrderCreationPage({
 
     try {
       const response: any = await createUserData("/orders", {
-        sellerid : listing?.sellerId,
-        buyerId : user?.id,
         listingId,
-        amount: total,
         shippingAddress: {
           fullName: formData.fullName.trim(),
           phone: formData.phone.trim(),
@@ -145,10 +141,10 @@ export default function OrderCreationPage({
         },
       });
 
-      console.log(response);
-      // if (response.success) {
-      //   router.push(`/dashboard/user/orders/${response.data._id}`);
-      // }
+      if (response.data.redirectUrl) {
+        console.log(response);
+        window.location.href=response.data.redirectUrl
+      }
     } catch (err: any) {
       setError(err.message || "Failed to create order");
     } finally {
@@ -296,20 +292,6 @@ export default function OrderCreationPage({
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Prefilled Info Notice */}
-                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 text-xs font-medium mt-0.5">
-                      i
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-sm text-blue-800">
-                        Your name and email are pre-filled from your account.
-                        You can update them if needed.
-                      </p>
-                    </div>
-                  </div>
-                </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">

@@ -57,7 +57,6 @@ export default function ListingDetailPage({
   async function fetchListing() {
     try {
       const response: any = await getUserData(`/listings/${listingId}`);
-      console.log(response);
       setListing(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load listing");

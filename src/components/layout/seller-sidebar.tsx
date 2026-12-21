@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Dispatch, SetStateAction } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import {
@@ -13,30 +13,26 @@ import {
   LogOut,
   Menu,
   ChevronLeft,
+  MessageCircle,
 } from "lucide-react";
 import Link from "next/link";
 
 const navItems = [
   { name: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
-  {
-    name: "My Listings",
-    href: "/dashboard/seller/listings",
-    icon: ShoppingBag,
-  },
-  {
-    name: "Create Listing",
-    href: "/dashboard/seller/listings/create",
-    icon: Plus,
-  },
+  { name: "My Listings", href: "/dashboard/seller/listings", icon: ShoppingBag },
+  { name: "Create Listing", href: "/dashboard/seller/listings/create", icon: Plus },
   { name: "My Sales", href: "/dashboard/seller/sales", icon: CreditCard },
-  {
-    name: "My Purchases",
-    href: "/dashboard/seller/purchases",
-    icon: ShoppingCart,
-  },
+  { name: "My Purchases", href: "/dashboard/seller/purchases", icon: ShoppingCart },
+  { name: "AI Chatbot", href: "/dashboard/seller/chat", icon: MessageCircle },
 ];
 
-export function SellerSidebar() {
+export function SellerSidebar({
+  isChatbotOpen,
+  setIsChatbotOpen,
+}: {
+  isChatbotOpen: boolean;
+  setIsChatbotOpen: Dispatch<SetStateAction<boolean>>;
+}) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -45,6 +41,10 @@ export function SellerSidebar() {
     await authClient.signOut();
     router.push("/");
     router.refresh();
+  };
+
+  const handleChatbotClick = () => {
+    setIsChatbotOpen((prev) => !prev);
   };
 
   return (
@@ -66,12 +66,7 @@ export function SellerSidebar() {
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993
-                             1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125
-                             1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1
-                             5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625
-                             10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5
-                             0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                  d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
                 />
               </svg>
             </span>
@@ -79,6 +74,12 @@ export function SellerSidebar() {
               bechedaw<span className="text-[#1A7A6D]">.</span>com
             </span>
           </Link>
+          <button
+            onClick={() => setCollapsed(!collapsed)}
+            className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
         </div>
 
         <nav className="flex-1 py-4 overflow-y-auto">
@@ -87,7 +88,13 @@ export function SellerSidebar() {
             return (
               <button
                 key={item.name}
-                onClick={() => router.push(item.href)}
+                onClick={() => {
+                  if (item.name === "AI Chatbot") {
+                    handleChatbotClick();
+                  } else {
+                    router.push(item.href);
+                  }
+                }}
                 className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#1A7A6D]/10 text-[#1A7A6D] border-r-2 border-[#1A7A6D]" : "text-gray-600 hover:bg-gray-100 hover:text-[#1A7A6D]"}`}
               >
                 <item.icon className="h-5 w-5" />
@@ -103,9 +110,7 @@ export function SellerSidebar() {
               S
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">
-                Seller
-              </p>
+              <p className="text-sm font-medium text-gray-900 truncate">Seller</p>
               <p className="text-xs text-gray-500 truncate">Seller Account</p>
             </div>
           </div>
@@ -119,12 +124,8 @@ export function SellerSidebar() {
         </div>
       </aside>
 
-      {/* Mobile overlay */}
       {collapsed && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50"
-          onClick={() => setCollapsed(false)}
-        />
+        <div className="fixed inset-0 z-40 bg-black/50" onClick={() => setCollapsed(false)} />
       )}
     </>
   );

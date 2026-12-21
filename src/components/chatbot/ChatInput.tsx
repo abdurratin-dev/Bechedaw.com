@@ -1,0 +1,46 @@
+"use client";
+
+import { Send } from "lucide-react";
+
+interface ChatInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  onSubmit: (value: string) => void;
+  disabled?: boolean;
+}
+
+export function ChatInput({
+  value,
+  onChange,
+  onSubmit,
+  disabled = false,
+}: ChatInputProps) {
+  return (
+    <div className="bg-white border-t border-gray-200 p-4">
+      <div className="flex items-center gap-2">
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              onSubmit(value);
+            }
+          }}
+          placeholder="Ask me anything..."
+          disabled={disabled}
+          className="flex-1 h-10 rounded-full border border-gray-300 px-4 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none disabled:bg-gray-50 placeholder:text-gray-400"
+        />
+        <button
+          onClick={() => onSubmit(value)}
+          disabled={disabled || !value.trim()}
+          className="w-10 h-10 rounded-full bg-[#1A7A6D] text-white hover:bg-[#146B5F] disabled:bg-gray-300 disabled:cursor-not-allowed transition-all flex items-center justify-center"
+          title="Send"
+        >
+          <Send size={18} />
+        </button>
+      </div>
+    </div>
+  );
+}

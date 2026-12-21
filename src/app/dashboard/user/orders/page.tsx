@@ -44,6 +44,21 @@ export default function OrdersPage() {
     }
   }
 
+  async function handleMarkDelivered(orderId: string) {
+    try {
+      await updateUserData(`/orders/${orderId}/deliver`, {});
+      setOrders((orders) =>
+        orders.map((o) =>
+          o._id === orderId
+            ? { ...o, status: "delivered", paymentStatus: "paid" }
+            : o
+        )
+      );
+    } catch (err: any) {
+      setError(err.message || "Failed to mark order as delivered");
+    }
+  }
+
   console.log(orders);
 
   if (loading) {
@@ -173,7 +188,7 @@ export default function OrdersPage() {
                           <Button
                             size="sm"
                             variant="outline"
-                            onClick={() => handleMarkDelivered(order.id)}
+                            onClick={() => handleMarkDelivered(order._id)}
                           >
                             Mark Delivered
                           </Button>

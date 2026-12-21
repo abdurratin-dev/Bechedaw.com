@@ -16,7 +16,7 @@ export function ChatInput({
   disabled = false,
 }: ChatInputProps) {
   return (
-    <div className="bg-white border-t border-gray-200 p-4">
+    <div className="absolute bottom-0 w-full rounded-b-2xl bg-white border-t border-gray-200 p-4">
       <div className="flex items-center gap-2">
         <input
           type="text"

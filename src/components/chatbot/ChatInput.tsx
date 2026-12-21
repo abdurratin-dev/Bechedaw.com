@@ -1,12 +1,14 @@
 "use client";
 
 import { Send } from "lucide-react";
+import { Spinner } from "../ui/spinner";
 
 interface ChatInputProps {
   value: string;
   onChange: (value: string) => void;
   onSubmit: (value: string) => void;
   disabled?: boolean;
+  isSending : boolean
 }
 
 export function ChatInput({
@@ -14,6 +16,7 @@ export function ChatInput({
   onChange,
   onSubmit,
   disabled = false,
+  isSending
 }: ChatInputProps) {
   return (
     <div className="absolute bottom-0 w-full rounded-b-2xl bg-white border-t border-gray-200 p-4">
@@ -35,10 +38,12 @@ export function ChatInput({
         <button
           onClick={() => onSubmit(value)}
           disabled={disabled || !value.trim()}
-          className="w-10 h-10 rounded-full bg-[#1A7A6D] text-white hover:bg-[#146B5F] disabled:bg-gray-300 disabled:cursor-not-allowed transition-all flex items-center justify-center"
+          className="w-10 h-10 rounded-full bg-[#1A7A6D] text-white hover:bg-[#146B5F] disabled:bg-gray-300 disabled:text-[#1A7A6D] disabled:cursor-not-allowed transition-all flex items-center justify-center"
           title="Send"
         >
+          {isSending ? <Spinner className="size-4" /> : 
           <Send size={18} />
+          }
         </button>
       </div>
     </div>

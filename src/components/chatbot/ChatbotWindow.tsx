@@ -45,7 +45,10 @@ export function ChatbotWindow({
   }, []);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
   }, [messages, isSending]);
 
   const handleSendMessage = async (text: string) => {
@@ -71,7 +74,9 @@ export function ChatbotWindow({
       const botResponse: ChatMessage = {
         id: Date.now().toString() + 1,
         role: "assistant",
-        content: response.data || "I'm sorry, I couldn't process your request. Please try again.",
+        content:
+          response.data ||
+          "I'm sorry, I couldn't process your request. Please try again.",
         timestamp: new Date().toISOString(),
       };
       setMessages((prev) => [...prev, botResponse]);
@@ -81,7 +86,9 @@ export function ChatbotWindow({
         {
           id: Date.now().toString(),
           role: "assistant",
-          content: err.message || "Failed to get response from assistant. Please try again.",
+          content:
+            err.message ||
+            "Failed to get response from assistant. Please try again.",
           timestamp: new Date().toISOString(),
         },
       ]);
@@ -98,18 +105,26 @@ export function ChatbotWindow({
         assistantName={assistantName}
         avatarColor={avatarColor}
       />
-      <div className=" overflow-y-auto p-4 bg-gray-50 h-full w-full">
+      <div
+        className="overflow-y-auto p-4 h-full w-full mb-19 
+             scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent 
+             hover:scrollbar-thumb-gray-400 transition-all"
+      >
         {messages.map((msg) => (
-          <ChatMessageComponent key={msg.id} message={msg} />
+          <ChatMessageComponent key={msg.id} message={msg} avatarColor={avatarColor}/>
         ))}
+
         {isSending && (
           <div className="flex items-center gap-2 p-2">
             <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center animate-pulse">
-              <Bot size={16} className="text-gray-600 animate-pulse" />
+              <Bot size={16} className="text-gray-600" />
             </div>
-            <span className="text-sm text-gray-600">Assistant is typing...</span>
+            <span className="text-sm text-gray-600">
+              Assistant is typing...
+            </span>
           </div>
         )}
+
         <div ref={messagesEndRef} />
       </div>
       <ChatInput
@@ -117,6 +132,7 @@ export function ChatbotWindow({
         onChange={setInputValue}
         onSubmit={handleSendMessage}
         disabled={isSending}
+        isSending={isSending}
       />
     </div>
   );

@@ -28,7 +28,7 @@ const navItems = [
   { name: "Orders", href: "/dashboard/admin/orders", icon: List },
   { name: "Transactions", href: "/dashboard/admin/transactions", icon: CreditCard },
   { name: "Reviews", href: "/dashboard/admin/reviews", icon: MessageCircle },
-  { name: "AI Chatbot", href: "/dashboard/admin/chat", icon: MessageCircle },
+  { name: "Chat", href: "/dashboard/admin/chat", icon: MessageCircle },
 ];
 
 export function AdminSidebar({

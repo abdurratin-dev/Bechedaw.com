@@ -20,7 +20,7 @@ export default function SellerDashboardPage() {
   async function fetchData() {
     try {
       const response: any = await getSellerData("/seller/overview");
-      // console.log(response.data);
+      console.log(response.data);
       setData(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load dashboard data");

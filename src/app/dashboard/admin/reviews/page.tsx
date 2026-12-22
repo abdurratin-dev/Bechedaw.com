@@ -32,7 +32,7 @@ export default function ReviewsPage() {
 
   async function fetchReviews() {
     try {
-      const response: any = await getAdminData("/admin/reviews");
+      const response: any = await getAdminData("/reviews/v1/admin");
       setReviews(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load reviews");

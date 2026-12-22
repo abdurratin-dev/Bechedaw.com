@@ -7,7 +7,7 @@ export default function ChatPage() {
   const [isChatOpen, setIsChatOpen] = useState(false);
 
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="h-full">
       <Chatbot role="admin" />
     </div>
   );

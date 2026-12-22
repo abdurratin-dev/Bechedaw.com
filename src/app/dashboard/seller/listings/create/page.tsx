@@ -14,7 +14,7 @@ export default function CreateListingPage({
 }: {
   listings: ListingRow;
 }) {
-  const [title, setTitle] = useState("gdd");
+  const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [categoryId, setCategoryId] = useState("");
   const [condition, setCondition] = useState("");

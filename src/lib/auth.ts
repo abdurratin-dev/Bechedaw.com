@@ -30,6 +30,16 @@ export const auth = betterAuth({
         defaultValue: false,
         required: false,
       },
+      phone : {
+        type : "string",
+        required : false,
+        defaultValue : "+880 "
+      },
+      address : {
+        type : "string",
+        required : false,
+        defaultValue : ""
+      }
     },
   },
   socialProviders: {

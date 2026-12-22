@@ -23,7 +23,7 @@ const navItems = [
   { name: "Create Listing", href: "/dashboard/seller/listings/create", icon: Plus },
   { name: "My Sales", href: "/dashboard/seller/sales", icon: CreditCard },
   { name: "My Purchases", href: "/dashboard/seller/purchases", icon: ShoppingCart },
-  { name: "AI Chatbot", href: "/dashboard/seller/chat", icon: MessageCircle },
+  { name: "Chat", href: "/dashboard/seller/chat", icon: MessageCircle },
 ];
 
 export function SellerSidebar({

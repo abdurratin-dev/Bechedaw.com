@@ -38,7 +38,6 @@ export function ImageUploader({
       })
       const uploadImg = await response.json()
       console.log(uploadImg);
-      // const dataUrl = await fileToDataUrl(file);
       newFiles.push(uploadImg.data.display_url);
     }
 
@@ -48,15 +47,6 @@ export function ImageUploader({
     onChange(updated);
     e.target.value = "";
   };
-
-  function fileToDataUrl(file: File): Promise<string> {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
 
   const removeFile = (index: number) => {
     const updated = files.filter((_, i) => i !== index);

@@ -42,7 +42,6 @@ export function ImageUploader({
     }
 
     const updated = [...files, ...newFiles];
-    console.log(updated);
     setFiles(updated);
     onChange(updated);
     e.target.value = "";

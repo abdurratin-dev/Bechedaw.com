@@ -23,6 +23,7 @@ export default function CreateListingPage({
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   const conditions = [
     { value: "new", label: "New" },
@@ -41,7 +42,6 @@ export default function CreateListingPage({
   ];
 
   const handleSubmit = async (e: React.FormEvent) => {
-    const router = useRouter();
     e.preventDefault();
     setLoading(true);
     setError("");

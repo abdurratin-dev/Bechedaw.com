@@ -41,6 +41,7 @@ export default function UsersPage() {
     }
   }
 
+
   async function handleBan(userId: string, userName: string) {
     setPendingUser({ id: userId, name: userName });
     setAction("ban");

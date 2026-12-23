@@ -7,6 +7,7 @@ import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
+import Link from "next/link";
 
 interface CategoryRow {
   _id: string;
@@ -91,11 +92,9 @@ export default function CategoriesPage() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-900">Manage Categories</h2>
         <div className="relative w-full md:w-64">
-          <input
-            type="text"
-            placeholder="Search name..."
-            className="w-full h-9 pl-10 pr-4 rounded-full border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-          />
+          <Link href={"/dashboard/admin/categories/create"}>
+          Create category
+          </Link>
         </div>
       </div>
 

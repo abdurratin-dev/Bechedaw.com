@@ -1,13 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createSellerData } from "@/lib/actions/api/seller/api";
+import { createSellerData, getSellerData } from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ListingRow } from "../page";
+
+export interface ICategory {
+  createdAt: string;
+  description: string;
+  image: string;
+  isActive: boolean;
+  name: string;
+  updatedAt: string;
+  __v: number;
+  _id: string;
+}
 
 export default function CreateListingPage({
   listings,
@@ -23,6 +34,7 @@ export default function CreateListingPage({
   const [images, setImages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [categories, setCategories] = useState<ICategory[]>([]);
   const router = useRouter();
 
   const conditions = [
@@ -32,14 +44,16 @@ export default function CreateListingPage({
     { value: "refurbished", label: "Refurbished" },
   ];
 
-  const categories = [
-    { id: "electronics", name: "Electronics" },
-    { id: "furniture", name: "Furniture" },
-    { id: "vehicles", name: "Vehicles" },
-    { id: "books", name: "Books" },
-    { id: "fashion", name: "Fashion" },
-    { id: "home-appliances", name: "Home Appliances" },
-  ];
+  useEffect(() => {
+    getCategory();
+    return
+  },[]);
+
+  const getCategory = async () => {
+    const response = await getSellerData("/category");
+    setCategories(response.data);
+    return;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,7 +144,7 @@ export default function CreateListingPage({
             >
               <option value="">Select category</option>
               {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>
+                <option key={cat._id} value={cat.name}>
                   {cat.name}
                 </option>
               ))}

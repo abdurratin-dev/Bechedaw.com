@@ -64,7 +64,8 @@ export default function OrdersPage() {
   async function executeRefund() {
     if (!pendingOrderId) return;
     try {
-      await patchAdminData(`/admin/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      const resonse=await patchAdminData(`/orders/${pendingOrderId}/refund`, { reason: "Admin refund request" });
+      console.log(resonse);
       setOrders((orders) =>
         orders.map((o) =>
           o._id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o

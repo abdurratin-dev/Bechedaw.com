@@ -6,7 +6,12 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import { getAdminData, postAdminData, patchAdminData, deleteAdminData } from "@/lib/actions/api/admin/api";
+import {
+  getAdminData,
+  postAdminData,
+  patchAdminData,
+  deleteAdminData,
+} from "@/lib/actions/api/admin/api";
 import Link from "next/link";
 
 interface CategoryRow {
@@ -23,8 +28,13 @@ export default function CategoriesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
-  const [pendingCategory, setPendingCategory] = useState<{ id: string; name: string } | null>(null);
-  const [action, setAction] = useState<"activate" | "deactivate" | "delete" | null>(null);
+  const [pendingCategory, setPendingCategory] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
+  const [action, setAction] = useState<
+    "activate" | "deactivate" | "delete" | null
+  >(null);
 
   useEffect(() => {
     fetchCategories();
@@ -32,7 +42,7 @@ export default function CategoriesPage() {
 
   async function fetchCategories() {
     try {
-      const response = await getAdminData("/category");
+      const response = await getAdminData("/category/v1/admin");
       setCategories(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load categories");
@@ -41,7 +51,11 @@ export default function CategoriesPage() {
     }
   }
 
-  async function handleAction(categoryId: string, categoryName: string, act: "activate" | "deactivate" | "delete") {
+  async function handleAction(
+    categoryId: string,
+    categoryName: string,
+    act: "activate" | "deactivate" | "delete",
+  ) {
     setPendingCategory({ id: categoryId, name: categoryName });
     setAction(act);
     setConfirmOpen(true);
@@ -51,15 +65,29 @@ export default function CategoriesPage() {
     if (!pendingCategory) return;
     try {
       if (action === "activate") {
-        await patchAdminData(`/category/${pendingCategory.id}`, { isActive: true });
-        setCategories(cats => cats.map(c => c._id === pendingCategory.id ? { ...c, isActive: true } : c));
+        await patchAdminData(`/category/${pendingCategory.id}`, {
+          isActive: true,
+        });
+        setCategories((cats) =>
+          cats.map((c) =>
+            c._id === pendingCategory.id ? { ...c, isActive: true } : c,
+          ),
+        );
       } else if (action === "deactivate") {
-        const f = await patchAdminData(`/category/${pendingCategory.id}`, { isActive: false });
+        const f = await patchAdminData(`/category/${pendingCategory.id}`, {
+          isActive: false,
+        });
         console.log(f);
-        setCategories(cats => cats.map(c => c._id === pendingCategory.id ? { ...c, isActive: false } : c));
+        setCategories((cats) =>
+          cats.map((c) =>
+            c._id === pendingCategory.id ? { ...c, isActive: false } : c,
+          ),
+        );
       } else if (action === "delete") {
         await deleteAdminData(`/category/${pendingCategory.id}`);
-        setCategories(cats => cats.filter(c => c._id !== pendingCategory.id));
+        setCategories((cats) =>
+          cats.filter((c) => c._id !== pendingCategory.id),
+        );
       }
     } catch (err: any) {
       setError(err.message || "Action failed");
@@ -82,7 +110,10 @@ export default function CategoriesPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load categories" description={error || "An error occurred."} />
+        <EmptyState
+          title="Failed to load categories"
+          description={error || "An error occurred."}
+        />
       </div>
     );
   }
@@ -93,7 +124,7 @@ export default function CategoriesPage() {
         <h2 className="text-xl font-bold text-gray-900">Manage Categories</h2>
         <div className="relative w-full md:w-64">
           <Link href={"/dashboard/admin/categories/create"}>
-          Create category
+            Create category
           </Link>
         </div>
       </div>
@@ -102,10 +133,18 @@ export default function CategoriesPage() {
         <table className="w-full text-sm">
           <thead className="border-b border-gray-200">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Name</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Description</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Name
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Description
+              </th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                Status
+              </th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
+                Actions
+              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -118,23 +157,46 @@ export default function CategoriesPage() {
             ) : (
               categories.map((cat) => (
                 <tr key={cat._id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{cat.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{cat.description || "-"}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
+                    {cat.name}
+                  </td>
+                  <td className="px-4 py-3 text-sm text-gray-600">
+                    {cat.description || "-"}
+                  </td>
                   <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={cat.isActive ? "approved" : "rejected"} />
+                    <StatusBadge
+                      status={cat.isActive ? "approved" : "rejected"}
+                    />
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
                       {cat.isActive ? (
-                        <Button size="sm" variant="outline" onClick={() => handleAction(cat._id, cat.name, "deactivate")}>
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          onClick={() =>
+                            handleAction(cat._id, cat.name, "deactivate")
+                          }
+                        >
                           Deactivate
                         </Button>
                       ) : (
-                        <Button size="sm" onClick={() => handleAction(cat._id, cat.name, "activate")}>
+                        <Button
+                          size="sm"
+                          onClick={() =>
+                            handleAction(cat._id, cat.name, "activate")
+                          }
+                        >
                           Activate
                         </Button>
                       )}
-                      <Button size="sm" variant="outline" onClick={() => handleAction(cat._id, cat.name, "delete")}>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          handleAction(cat._id, cat.name, "delete")
+                        }
+                      >
                         Delete
                       </Button>
                     </div>
@@ -151,11 +213,13 @@ export default function CategoriesPage() {
         onClose={() => setConfirmOpen(false)}
         onConfirm={executeAction}
       >
-        {action === "activate"
-          ? "Activate Category"
-          : action === "deactivate"
-            ? "Deactivate Category"
-            : "Delete Category"}
+        <h3>
+          {action === "activate"
+            ? "Activate Category"
+            : action === "deactivate"
+              ? "Deactivate Category"
+              : "Delete Category"}
+        </h3>
         <p className="text-sm text-gray-600">
           {action === "activate"
             ? `Are you sure you want to activate "${pendingCategory?.name}"?`

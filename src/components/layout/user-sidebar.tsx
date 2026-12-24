@@ -13,6 +13,7 @@ import {
   LogOut,
   Menu,
   ChevronLeft,
+  Store,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -20,13 +21,12 @@ const navItems = [
   { name: "Overview", href: "/dashboard/user", icon: LayoutDashboard },
   { name: "My Orders", href: "/dashboard/user/orders", icon: ShoppingCart },
   { name: "My Reviews", href: "/dashboard/user/reviews", icon: MessageCircle },
+  { name: "Become seller", href: "/dashboard/user/become-seller", icon: Store },
   { name: "Profile Settings", href: "/dashboard/user/profile", icon: User },
-  { name: "AI Chatbot", href: "/dashboard/user/chat", icon: MessageCircle },
+  { name: "Chat", href: "/dashboard/user/chat", icon: MessageCircle },
 ];
 
-export function UserSidebar({
-}: {
-}) {
+export function UserSidebar({}: {}) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -79,7 +79,7 @@ export function UserSidebar({
               <button
                 key={item.name}
                 onClick={() => {
-                 router.push(item.href);
+                  router.push(item.href);
                 }}
                 className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#1A7A6D]/10 text-[#1A7A6D] border-r-2 border-[#1A7A6D]" : "text-gray-600 hover:bg-gray-100 hover:text-[#1A7A6D]"}`}
               >
@@ -96,7 +96,9 @@ export function UserSidebar({
               U
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">Buyer</p>
+              <p className="text-sm font-medium text-gray-900 truncate">
+                Buyer
+              </p>
               <p className="text-xs text-gray-500 truncate">Buyer Account</p>
             </div>
           </div>
@@ -111,7 +113,10 @@ export function UserSidebar({
       </aside>
 
       {collapsed && (
-        <div className="fixed inset-0 z-40 bg-black/50" onClick={() => setCollapsed(false)} />
+        <div
+          className="fixed inset-0 z-40 bg-black/50"
+          onClick={() => setCollapsed(false)}
+        />
       )}
     </>
   );

@@ -1,197 +1,190 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { getUserData, createUserData } from "@/lib/actions/api/user/api";
-import { Button } from "@/components/ui/button";
-import { ImageUploader } from "@/components/ui/image-uploader";
-import { EmptyState } from "@/components/ui/empty-state";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { motion } from "framer-motion";
+import { Store, FileText, Info, UploadCloud, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { createSellerData, updateSellerData } from "@/lib/actions/api/seller/api";
+import { authClient } from "@/lib/auth-client";
+import ApplicationSuccessPage from "@/components/ui/successAplication";
+// Assuming you are using sonner for toasts
+
+// 1. Zod Schema matching your Mongoose Schema validation
+const sellerFormSchema = z.object({
+  businessName: z
+    .string()
+    .min(3, "Business name must be at least 3 characters")
+    .max(120, "Business name cannot exceed 120 characters"),
+  businessDescription: z
+    .string()
+    .min(20, "Description must be at least 20 characters")
+    .max(1000, "Description cannot exceed 1000 characters"),
+  nidOrDocument: z.string().min(1, "NID or Document link is required"),
+});
+
+type SellerFormData = z.infer<typeof sellerFormSchema>;
 
 export default function BecomeSellerPage() {
-  const [application, setApplication] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-  const [formOpen, setFormOpen] = useState(false);
-  const [confirmOpen, setConfirmOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success,setSuccess] = useState(false)
 
-  const [businessName, setBusinessName] = useState("");
-  const [businessDescription, setBusinessDescription] = useState("");
-  const [documentUrl, setDocumentUrl] = useState("");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<SellerFormData>({
+    resolver: zodResolver(sellerFormSchema),
+  });
 
-  useEffect(() => {
-    fetchApplication();
-  }, []);
-
-  async function fetchApplication() {
+  // 2. Handle Form Submission
+  const {data : session , error} = authClient.useSession()
+  const user = session?.user
+  const onSubmit = async (e : React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setIsSubmitting(true);
     try {
-      const response: any = await getUserData("/seller-applications/me");
-      setApplication(response.data);
-    } catch (err: any) {
-      // 404 means no application yet - that's normal
-      if (err.message?.includes("404")) {
-        setApplication(null);
-      } else {
-        setError(err.message || "Failed to load application status");
-      }
+      const formData = new FormData(e.currentTarget)
+      const data = Object.fromEntries(formData.entries())
+      data.userId = user?.id || ""
+      const update = await updateSellerData(`/users`,data)
+      const res = await createSellerData("/sellers/seller-applications",data)
+      // Optional: Redirect or show success state
+    } catch (error) {
     } finally {
-      setLoading(false);
+      setIsSubmitting(false);
+      setSuccess(true)
     }
+  };
+
+  if(success){
+    return <ApplicationSuccessPage />
   }
-
-  async function handleSubmit() {
-    if (!businessName || !businessDescription || !documentUrl) {
-      setError("All fields are required");
-      return;
-    }
-    setSubmitting(true);
-    setError("");
-    try {
-      await createUserData("/seller-applications", {
-        businessName,
-        businessDescription,
-        nidOrDocument: documentUrl,
-      });
-      setFormOpen(false);
-      setBusinessName("");
-      setBusinessDescription("");
-      setDocumentUrl("");
-      setApplication({ status: "pending" });
-    } catch (err: any) {
-      setError(err.message || "Failed to submit application");
-    } finally {
-      setSubmitting(false);
-    }
-  }
-
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
-      </div>
-    );
-  }
-
-  // No application yet - show form
-  if (!application) {
-    return (
-      <div className="flex flex-col gap-6 max-w-md mx-auto">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-[#1A7A6D]/10 flex items-center justify-center text-[#1A7A6D] mx-auto mb-4">
-            <span className="text-xl">✍️</span>
-          </div>
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Become a Seller</h2>
-          <p className="text-sm text-gray-600 mb-6">
-            Apply to sell on Bechedaw.com. Once approved, you'll be able to create listings and manage your own store.
-          </p>
-
-          <form onSubmit={(e) => { e.preventDefault(); handleSubmit(); }} className="space-y-4">
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-900">Business Name</label>
-              <input
-                type="text"
-                placeholder="Your business name"
-                value={businessName}
-                onChange={(e) => setBusinessName(e.target.value)}
-                className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-900">Business Description</label>
-              <textarea
-                placeholder="Describe your business..."
-                value={businessDescription}
-                onChange={(e) => setBusinessDescription(e.target.value)}
-                className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-900">NID or Document Upload</label>
-              <ImageUploader
-                value={documentUrl ? [documentUrl] : []}
-                maxFiles={1}
-                onChange={(files) => setDocumentUrl(files[0] || "")}
-                accept="image/*,application/pdf"
-              />
-            </div>
-            {error && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
-                {error}
-              </div>
-            )}
-            <Button type="submit" disabled={submitting} className="w-full">
-              {submitting ? "Submitting..." : "Submit Application"}
-            </Button>
-          </form>
-        </div>
-      </div>
-    );
-  }
-
-  // Application exists - show status
-  const statusColor =
-    application.status === "approved" ? "bg-green-100 text-green-700" :
-    application.status === "rejected" ? "bg-red-100 text-red-700" :
-    "bg-yellow-100 text-yellow-700";
 
   return (
-    <div className="flex flex-col gap-6 max-w-md mx-auto">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8 text-center">
-        <div className="flex justify-center mb-6">
-          <div className={`flex h-8 w-8 rounded-full flex items-center justify-center ${statusColor}`}>
-            <span className="text-sm font-medium">
-              {application.status.charAt(0).toUpperCase() + application.status.slice(1)}
-            </span>
+    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-3xl mx-auto">
+        
+        {/* Header Section */}
+        <motion.div 
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-10"
+        >
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-100 text-teal-700 mb-4">
+            <Store size={32} />
           </div>
-        </div>
+          <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+            Become a Verified Seller
+          </h1>
+          <p className="mt-4 text-lg text-gray-600">
+            Join the Bechedaw community and start selling your pre-owned goods securely.
+            Your application will be reviewed by our admin team within 24-48 hours.
+          </p>
+        </motion.div>
 
-        <div className="space-y-2">
-          <h2 className="text-xl font-bold text-gray-900">Seller Application</h2>
-          <p className="text-sm text-gray-600">{application.businessName || "-"}</p>
-          <p className="text-xs text-gray-500">{new Date(application.createdAt).toLocaleDateString()}</p>
-        </div>
+        {/* Form Card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1 }}
+          className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden"
+        >
+          <div className="p-8 sm:p-10">
+            <form onSubmit={onSubmit} className="space-y-8">
+              
+              {/* Business Name Field */}
+              <div className="space-y-2">
+                <label htmlFor="businessName" className="block text-sm font-semibold text-gray-700">
+                  Business / Shop Name <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                    <Store size={18} />
+                  </div>
+                  <input
+                    type="text"
+                    id="businessName"
+                    {...register("businessName")}
+                    placeholder="e.g., Rahim's Electronics"
+                    className={`block w-full pl-10 pr-3 py-3 border ${
+                      errors.businessName ? "border-red-300 focus:ring-red-500" : "border-gray-300 focus:ring-teal-500"
+                    } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
+                  />
+                </div>
+                {errors.businessName && (
+                  <p className="text-sm text-red-600 flex items-center gap-1 mt-1">
+                    <AlertCircle size={14} /> {errors.businessName.message}
+                  </p>
+                )}
+              </div>
 
-        {application.status === "pending" ? (
-          <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
-            <h3 className="text-sm font-medium text-blue-800 mb-2">Application Under Review</h3>
-            <p className="text-sm text-blue-700">
-              Your seller application has been submitted and is awaiting admin approval.
-              You'll be notified once your application has been reviewed.
+              {/* Business Description Field */}
+              <div className="space-y-2">
+                <label htmlFor="businessDescription" className="block text-sm font-semibold text-gray-700">
+                  Business Description <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute top-3 left-3 pointer-events-none text-gray-400">
+                    <Info size={18} />
+                  </div>
+                  <textarea
+                    id="businessDescription"
+                    rows={4}
+                    {...register("businessDescription")}
+                    placeholder="Tell us what kind of products you sell and your experience..."
+                    className={`block w-full pl-10 pr-3 py-3 border ${
+                      errors.businessDescription ? "border-red-300 focus:ring-red-500" : "border-gray-300 focus:ring-teal-500"
+                    } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all resize-none`}
+                  />
+                </div>
+                <div className="flex justify-between text-xs text-gray-500">
+                  <span>Min 20 characters</span>
+                  <span>{1000 - (typeof (register("businessDescription") as any)?.current?.value?.length === "number" ? (register("businessDescription") as any)?.current?.value?.length || 0 : 0)} chars left</span>
+                </div>
+                {errors.businessDescription && (
+                  <p className="text-sm text-red-600 flex items-center gap-1 mt-1">
+                    <AlertCircle size={14} /> {errors.businessDescription.message}
+                  </p>
+                )}
+              </div>
+
+              {/* Submit Button */}
+              <div className="pt-4">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full flex items-center justify-center gap-2 bg-teal-700 hover:bg-teal-800 text-white font-semibold py-3.5 px-6 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="animate-spin" size={20} />
+                      Submitting Application...
+                    </>
+                  ) : (
+                    <>
+                      <UploadCloud size={20} />
+                      Submit Seller Application
+                    </>
+                  )}
+                </button>
+              </div>
+
+            </form>
+          </div>
+          
+          {/* Footer Note */}
+          <div className="bg-gray-50 px-8 py-4 border-t border-gray-100 text-center">
+            <p className="text-sm text-gray-500">
+              By submitting this form, you agree to our{" "}
+              <a href="#" className="text-teal-700 hover:underline font-medium">Terms of Service</a>{" "}
+              and{" "}
+              <a href="#" className="text-teal-700 hover:underline font-medium">Seller Policy</a>.
             </p>
           </div>
-        ) : application.status === "rejected" ? (
-          <div className="bg-red-50 border border-red-200 rounded-xl p-6">
-            <h3 className="text-sm font-medium text-red-800 mb-2">Application Rejected</h3>
-            <p className="text-sm text-red-700">
-              Your seller application has been rejected. You can submit a new application.
-            </p>
-            <Button size="sm" onClick={() => setConfirmOpen(true)}>
-              Apply Again
-            </Button>
-          </div>
-        ) : (
-          <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-            <h3 className="text-sm font-medium text-green-800 mb-2">Application Approved</h3>
-            <p className="text-sm text-green-700">
-              Congratulations! Your seller application has been approved. You can now create listings.
-            </p>
-            <Button size="sm" onClick={() => (window.location.href = "/dashboard/seller")}>
-              Go to Seller Dashboard
-            </Button>
-          </div>
-        )}
+        </motion.div>
 
-        <ConfirmDialog
-          open={confirmOpen}
-          onClose={() => setConfirmOpen(false)}
-          onConfirm={() => setFormOpen(true)}
-          title="Apply Again"
-          description="Are you sure you want to submit a new seller application?"
-          confirmLabel="Apply Again"
-        />
       </div>
     </div>
   );

@@ -14,15 +14,30 @@ import {
   Menu,
   ChevronLeft,
   MessageCircle,
+  User,
 } from "lucide-react";
 import Link from "next/link";
 
 const navItems = [
   { name: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
-  { name: "My Listings", href: "/dashboard/seller/listings", icon: ShoppingBag },
-  { name: "Create Listing", href: "/dashboard/seller/listings/create", icon: Plus },
+  {
+    name: "My Listings",
+    href: "/dashboard/seller/listings",
+    icon: ShoppingBag,
+  },
+  {
+    name: "Create Listing",
+    href: "/dashboard/seller/listings/create",
+    icon: Plus,
+  },
   { name: "My Sales", href: "/dashboard/seller/sales", icon: CreditCard },
-  { name: "My Purchases", href: "/dashboard/seller/purchases", icon: ShoppingCart },
+  {
+    name: "My Purchases",
+    href: "/dashboard/seller/purchases",
+    icon: ShoppingCart,
+  },
+  { name: "Profile Settings", href: "/dashboard/seller/profile", icon: User },
+
   { name: "Chat", href: "/dashboard/seller/chat", icon: MessageCircle },
 ];
 
@@ -110,7 +125,9 @@ export function SellerSidebar({
               S
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">Seller</p>
+              <p className="text-sm font-medium text-gray-900 truncate">
+                Seller
+              </p>
               <p className="text-xs text-gray-500 truncate">Seller Account</p>
             </div>
           </div>
@@ -125,7 +142,10 @@ export function SellerSidebar({
       </aside>
 
       {collapsed && (
-        <div className="fixed inset-0 z-40 bg-black/50" onClick={() => setCollapsed(false)} />
+        <div
+          className="fixed inset-0 z-40 bg-black/50"
+          onClick={() => setCollapsed(false)}
+        />
       )}
     </>
   );

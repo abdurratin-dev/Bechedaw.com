@@ -24,7 +24,7 @@ export default function SalesPage() {
   const [error, setError] = useState<string | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [pendingOrderId, setPendingOrder] = useState<string | null>(null);
-  const [work,setWork] = useState("");
+  const [work, setWork] = useState("");
   const [pendingOrderTitle, setPendingOrderTitle] = useState<string | null>(
     null,
   );
@@ -48,18 +48,18 @@ export default function SalesPage() {
   async function handleRefund(orderId: string, orderTitle: string) {
     setPendingOrder(orderId);
     setPendingOrderTitle(orderTitle);
-        setWork("refunded")
+    setWork("refunded");
     setConfirmOpen(true);
   }
 
-  const handleShip = (orderId: string, orderTitle: string)=>{
+  const handleShip = (orderId: string, orderTitle: string) => {
     setPendingOrder(orderId);
     setPendingOrderTitle(orderTitle);
-    setWork("shipped")
+    setWork("shipped");
     setConfirmOpen(true);
-  }
+  };
 
-   async function executeShip() {
+  async function executeShip() {
     if (!pendingOrderId) return;
     try {
       const data = await updateSellerData(
@@ -197,8 +197,8 @@ export default function SalesPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center gap-2">
-                      {order.paymentStatus === "paid" && (
-                        <>
+                      <>
+                        {order.status === "paid" && (
                           <Button
                             size="sm"
                             variant="outline"
@@ -208,19 +208,30 @@ export default function SalesPage() {
                           >
                             Ship Order
                           </Button>
-                          {order.status !== "shipped" && (
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() =>
-                                handleRefund(order.id, order.listingTitle)
-                              }
-                            >
-                              Refund
-                            </Button>
-                          )}
-                        </>
-                      )}
+                        )}
+                        {order.status !== "refunded" ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              handleRefund(order.id, order.listingTitle)
+                            }
+                          >
+                            Refund
+                          </Button>
+                        ) : (
+                          <Button
+                            disabled
+                            size="sm"
+                            variant="outline"
+                            onClick={() =>
+                              handleRefund(order.id, order.listingTitle)
+                            }
+                          >
+                            Refunded
+                          </Button>
+                        )}
+                      </>
                     </div>
                   </td>
                 </tr>
@@ -233,15 +244,15 @@ export default function SalesPage() {
       <ConfirmDialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
-        onConfirm={()=>{
-          if(work === "shipped"){
-            executeShip()
+        onConfirm={() => {
+          if (work === "shipped") {
+            executeShip();
           } else {
-            executeRefund()
+            executeRefund();
           }
         }}
         title={work === "shipped" ? "Shipped Order" : "Refund Order"}
-        description={`Are you sure you want to ${work === "shipped" ? "Shipped" : "Refund"} order "${pendingOrderTitle}"? ${work ==="refunded" && "This will refund the payment to the buyer."}`}
+        description={`Are you sure you want to ${work === "shipped" ? "Shipped" : "Refund"} order "${pendingOrderTitle}"? ${work === "refunded" && "This will refund the payment to the buyer."}`}
       />
     </div>
   );

@@ -1,138 +1,229 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { getUserData } from "@/lib/actions/api/user/api";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
+import type { Metadata } from "next";
+import { getPublicData } from "@/lib/actions/api/public";
 import { EmptyState } from "@/components/ui/empty-state";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import type { Category, Listing } from "@/components/Home/types";
+import BrowseFilters, { type ParsedFilters } from "./_components/browse-filters";
+import { ListingGrid, type BrowseMeta } from "./_components/listing-grid";
 
-interface Listing {
-  _id: string;
-  title: string;
-  description: string;
-  price: number;
-  condition: string;
-  location: string;
-  images: string[];
-  status: string;
-  views: number;
-  isFeatured: boolean;
-  categoryId: { _id: string; name: string };
-  sellerId: { _id: string; name: string };
-  createdAt: string;
+export const metadata: Metadata = {
+  title: "Browse Listings — Bechedaw.com",
+  description:
+    "Search and filter marketplace listings by keyword, category, condition, price and location. Find great deals from local sellers on Bechedaw.",
+  openGraph: {
+    title: "Browse Listings — Bechedaw.com",
+    description:
+      "Search and filter marketplace listings by keyword, category, condition, price and location. Find great deals from local sellers on Bechedaw.",
+    type: "website",
+    siteName: "Bechedaw.com",
+  },
+};
+
+/** Condition values accepted by GET /api/v1/listings. */
+const CONDITION_VALUES = new Set(["new", "like-new", "used", "refurbished"]);
+
+/** Sort values accepted by GET /api/v1/listings (backend default: newest). */
+const SORT_VALUES = new Set(["newest", "price_asc", "price_desc", "popular"]);
+
+const DEFAULT_LIMIT = 12;
+const MAX_LIMIT = 48;
+const MAX_TEXT_LENGTH = 100;
+
+/**
+ * URL query parameters as provided by Next.js (a repeated parameter
+ * arrives as an array — use the first value).
+ */
+type RawSearchParams = Record<string, string | string[] | undefined>;
+
+function firstValue(value: string | string[] | undefined): string | undefined {
+  return (Array.isArray(value) ? value[0] : value) ?? undefined;
 }
 
-interface Category {
-  _id: string;
-  name: string;
-  isActive: boolean;
+function parseText(
+  value: string | string[] | undefined,
+  maxLength = MAX_TEXT_LENGTH
+): string {
+  return (firstValue(value)?.trim() ?? "").slice(0, maxLength);
 }
 
-interface BrowseData {
-  listings: Listing[];
-  meta: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
+/**
+ * Validate a numeric query parameter. Returns "" (parameter omitted)
+ * for anything that isn't a finite, non-negative number.
+ */
+function parsePrice(value: string | string[] | undefined): string {
+  const raw = firstValue(value);
+  if (!raw) return "";
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) && parsed >= 0 ? String(parsed) : "";
+}
+
+function parsePositiveInt(
+  value: string | string[] | undefined,
+  fallback: number,
+  max?: number
+): number {
+  const raw = firstValue(value);
+  if (!raw) return fallback;
+  const parsed = Number(raw);
+  if (!Number.isInteger(parsed) || parsed < 1) return fallback;
+  if (max !== undefined && parsed > max) return fallback;
+  return parsed;
+}
+
+/**
+ * Parse and validate every filter parameter from the URL. Invalid or
+ * missing values fall back to defaults instead of being forwarded to
+ * the backend.
+ */
+function parseFilters(raw: RawSearchParams): ParsedFilters {
+  const condition = parseText(raw.condition, 20);
+  const sort = parseText(raw.sort, 20);
+
+  return {
+    q: parseText(raw.q),
+    categoryId: parseText(raw.categoryId, 64),
+    condition: CONDITION_VALUES.has(condition) ? condition : "",
+    location: parseText(raw.location),
+    minPrice: parsePrice(raw.minPrice),
+    maxPrice: parsePrice(raw.maxPrice),
+    sort: SORT_VALUES.has(sort) ? sort : "newest",
+    page: parsePositiveInt(raw.page, 1),
+    limit: parsePositiveInt(raw.limit, DEFAULT_LIMIT, MAX_LIMIT),
   };
 }
 
-export default function BrowseListingsPage() {
-  const [listings, setListings] = useState<Listing[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [meta, setMeta] = useState<{ page: number; limit: number; total: number; totalPages: number } | null>(null);
+/**
+ * Build the backend query string. Parameter names mirror the existing
+ * API contract exactly (q, categoryId, condition, location, minPrice,
+ * maxPrice, sort, page, limit) — the backend performs all filtering,
+ * sorting and pagination.
+ */
+function buildApiQuery(filters: ParsedFilters): string {
+  const params = new URLSearchParams();
 
-  // Filter state
-  const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [conditionFilter, setConditionFilter] = useState("");
-  const [minPrice, setMinPrice] = useState("");
-  const [maxPrice, setMaxPrice] = useState("");
-  const [locationFilter, setLocationFilter] = useState("");
-  const [sortFilter, setSortFilter] = useState("newest");
-  const [page, setPage] = useState(1);
+  if (filters.q) params.set("q", filters.q);
+  if (filters.categoryId) params.set("categoryId", filters.categoryId);
+  if (filters.condition) params.set("condition", filters.condition);
+  if (filters.location) params.set("location", filters.location);
+  if (filters.minPrice) params.set("minPrice", filters.minPrice);
+  if (filters.maxPrice) params.set("maxPrice", filters.maxPrice);
+  if (filters.sort !== "newest") params.set("sort", filters.sort);
+  params.set("page", String(filters.page));
+  params.set("limit", String(filters.limit));
 
-  const conditions = [
-    { value: "new", label: "New" },
-    { value: "like-new", label: "Like New" },
-    { value: "used", label: "Used" },
-    { value: "refurbished", label: "Refurbished" },
-  ];
+  return params.toString();
+}
 
-  const sortOptions = [
-    { value: "newest", label: "Newest First" },
-    { value: "createdAt_asc", label: "Oldest First" },
-    { value: "price_asc", label: "Price: Low to High" },
-    { value: "price_desc", label: "Price: High to Low" },
-    { value: "popular", label: "Most Popular" },
-  ];
+interface ListingsPayload {
+  success?: boolean;
+  message?: string;
+  data?: {
+    listings?: unknown;
+    meta?: Partial<BrowseMeta>;
+  };
+}
 
-  useEffect(() => {
-    fetchCategories();
-    fetchListings();
-  }, [search, categoryFilter, conditionFilter, minPrice, maxPrice, locationFilter, sortFilter, page]);
+interface ListingsResult {
+  listings: Listing[];
+  meta: BrowseMeta;
+  error: string | null;
+}
 
-  async function fetchCategories() {
-    try {
-      const response: any = await getUserData("/category");
-      setCategories(response.data || []);
-    } catch (err: any) {
-      console.warn("Failed to fetch categories:", err.message);
-    }
+function fallbackMeta(filters: ParsedFilters, total: number): BrowseMeta {
+  return {
+    page: filters.page,
+    limit: filters.limit,
+    total,
+    totalPages: Math.max(1, Math.ceil(total / filters.limit)),
+  };
+}
+
+/**
+ * Extract listings + pagination metadata from the backend response,
+ * validating the shape defensively instead of trusting it.
+ */
+function extractListings(
+  payload: unknown,
+  filters: ParsedFilters
+): ListingsResult {
+  if (!payload || typeof payload !== "object") {
+    return {
+      listings: [],
+      meta: fallbackMeta(filters, 0),
+      error: "Failed to load listings. Please try again.",
+    };
   }
 
-  async function fetchListings() {
-    try {
-      setLoading(true);
-      const params = new URLSearchParams();
-      if (search) params.set("q", search);
-      if (categoryFilter) params.set("categoryId", categoryFilter);
-      if (conditionFilter) params.set("condition", conditionFilter);
-      if (minPrice) params.set("minPrice", minPrice);
-      if (maxPrice) params.set("maxPrice", maxPrice);
-      if (locationFilter) params.set("location", locationFilter);
-      params.set("sort", sortFilter);
-      params.set("page", String(page));
-      params.set("limit", "12");
+  const response = payload as ListingsPayload;
 
-      const response: any = await getUserData(`/listings?${params.toString()}`);
-      setListings(response.data.listings);
-      setMeta(response.data.meta);
-    } catch (err: any) {
-      setError(err.message || "Failed to load listings");
-    } finally {
-      setLoading(false);
-    }
+  if (response.success === false || !response.data) {
+    return {
+      listings: [],
+      meta: fallbackMeta(filters, 0),
+      error: response.message || "Failed to load listings. Please try again.",
+    };
   }
 
-  if (loading) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div key={i} className="h-64 animate-pulse bg-gray-200 rounded-xl" />
-          ))}
-        </div>
-      </div>
-    );
+  const { listings: rawListings, meta: rawMeta } = response.data;
+  if (!Array.isArray(rawListings)) {
+    return {
+      listings: [],
+      meta: fallbackMeta(filters, 0),
+      error: "Failed to load listings. Please try again.",
+    };
   }
 
-  if (error) {
-    return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load listings" description={error || "An error occurred while loading listings."} />
-      </div>
-    );
-  }
+  const listings = rawListings as Listing[];
+  const total = typeof rawMeta?.total === "number" ? rawMeta.total : listings.length;
 
-  const listingList: Listing[] = listings || [];
-  const totalPages = meta?.totalPages || 1;
-  const currentPage = meta?.page || 1;
+  const meta: BrowseMeta = {
+    page: typeof rawMeta?.page === "number" ? rawMeta.page : filters.page,
+    limit: typeof rawMeta?.limit === "number" ? rawMeta.limit : filters.limit,
+    total,
+    totalPages:
+      typeof rawMeta?.totalPages === "number"
+        ? rawMeta.totalPages
+        : Math.max(1, Math.ceil(total / filters.limit)),
+  };
+
+  return { listings, meta, error: null };
+}
+
+/** Extract the category list; a failed category fetch is non-fatal. */
+function extractCategories(payload: unknown): Category[] {
+  if (!payload || typeof payload !== "object") return [];
+  const response = payload as { success?: boolean; data?: unknown };
+  if (response.success === false || !Array.isArray(response.data)) return [];
+  return response.data as Category[];
+}
+
+/**
+ * Browse Listings — Server Component.
+ *
+ * Reads the filter state from the URL, queries the existing public
+ * backend API server-side (searching, filtering, sorting and
+ * pagination all happen on the backend), and renders the results.
+ * Interactive controls live in small Client Components that only
+ * update the URL.
+ */
+export default async function BrowseListingsPage({
+  searchParams,
+}: PageProps<"/browse">) {
+  const rawParams = await searchParams;
+  console.log(rawParams);
+  const filters = parseFilters(rawParams);
+  const apiQuery = buildApiQuery(filters);
+
+  // Both endpoints are public (no auth required by the backend); fetch
+  // them in parallel. Categories change rarely, so they get a short
+  // data-cache lifetime; listings must always be fresh.
+  const [listingsPayload, categoriesPayload]: [unknown, unknown] =
+    await Promise.all([
+      getPublicData(`/listings?${apiQuery}`).catch(() => null),
+      getPublicData("/category", { revalidate: 300 }).catch(() => null),
+    ]);
+
+  const categories = extractCategories(categoriesPayload);
+  const { listings, meta, error } = extractListings(listingsPayload, filters);
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
@@ -141,242 +232,33 @@ export default function BrowseListingsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 py-6">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Browse Listings</h1>
+              <h1 className="text-2xl font-bold text-gray-900">
+                Browse Listings
+              </h1>
               <p className="text-sm text-gray-600 mt-1">
-                Find great deals on {listingList.length} items from local sellers.
+                {error
+                  ? "We couldn't load the latest listings."
+                  : `Find great deals on ${meta.total} items from local sellers.`}
               </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <select
-                value={sortFilter}
-                onChange={(e) => {
-                  setSortFilter(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              >
-                {sortOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
             </div>
           </div>
         </div>
       </header>
 
-      {/* Filters */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Search</label>
-              <input
-                type="text"
-                placeholder="Search products..."
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Category</label>
-              <select
-                value={categoryFilter}
-                onChange={(e) => {
-                  setCategoryFilter(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              >
-                <option value="">All Categories</option>
-                {categories.map((cat) => (
-                  <option key={cat._id} value={cat._id}>
-                    {cat.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Condition</label>
-              <select
-                value={conditionFilter}
-                onChange={(e) => {
-                  setConditionFilter(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              >
-                <option value="">All Conditions</option>
-                {conditions.map((c) => (
-                  <option key={c.value} value={c.value}>
-                    {c.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Location</label>
-              <input
-                type="text"
-                placeholder="City, area..."
-                value={locationFilter}
-                onChange={(e) => {
-                  setLocationFilter(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              />
-            </div>
-          </div>
+      {/* Filters + results */}
+      <div className="flex justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <BrowseFilters categories={categories} filters={filters} />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Min Price</label>
-              <input
-                type="number"
-                placeholder="Min"
-                value={minPrice}
-                onChange={(e) => {
-                  setMinPrice(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-xs font-medium text-gray-600 mb-1">Max Price</label>
-              <input
-                type="number"
-                placeholder="Max"
-                value={maxPrice}
-                onChange={(e) => {
-                  setMaxPrice(e.target.value);
-                  setPage(1);
-                }}
-                className="h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="flex items-end gap-3">
-            <Button
-              onClick={() => {
-                setSearch("");
-                setCategoryFilter("");
-                setConditionFilter("");
-                setMinPrice("");
-                setMaxPrice("");
-                setLocationFilter("");
-                setPage(1);
-              }}
-              variant="outline"
-            >
-              Clear Filters
-            </Button>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          {error ? (
+            <EmptyState
+              title="Failed to load listings"
+              description={error}
+            />
+          ) : (
+            <ListingGrid listings={listings} meta={meta} />
+          )}
         </div>
-      </div>
-
-      {/* Listings Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        {listingList.length === 0 ? (
-          <EmptyState
-            title="No listings found"
-            description="Try adjusting your search or filter criteria."
-            icon={<div className="h-16 w-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">🔍</div>}
-          />
-        ) : (
-          <>
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg font-bold text-gray-900">
-                {listingList.length} listing{listingList.length !== 1 ? "s" : ""} found
-              </h2>
-              <p className="text-sm text-gray-600">
-                Page {currentPage} of {totalPages}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {listingList.map((listing) => (
-                <div key={listing._id} className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow group">
-                  <div className="aspect-square w-full rounded-t-xl bg-gray-100 overflow-hidden relative">
-                    <img
-                      src={listing.images?.[0] || "/placeholder.svg"}
-                      alt={listing.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                    />
-                    <div className="absolute top-2 right-2">
-                      <StatusBadge status={listing.status} />
-                    </div>
-                    {listing.isFeatured && (
-                      <div className="absolute top-2 left-2 bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">
-                        Featured
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-4">
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-base font-bold text-gray-900 group-hover:text-[#1A7A6D] truncate">
-                        {listing.title}
-                      </h3>
-                    </div>
-                    <p className="text-sm text-gray-600 line-clamp-2 mb-3">
-                      {listing.description}
-                    </p>
-                    <div className="flex items-center gap-4 mb-3">
-                      <span className="text-lg font-bold text-gray-900">${listing.price}</span>
-                      <span className="text-xs font-medium text-gray-500">
-                        {listing.condition.charAt(0).toUpperCase() + listing.condition.slice(1)}
-                      </span>
-                      <span className="text-xs font-medium text-gray-500">{listing.location}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-gray-500">{listing.views} views</span>
-                      <Link
-                        href={`/browse/${listing._id}`}
-                        className="text-sm font-medium text-[#1A7A6D] hover:text-[#1A7A6D]/80 hover:underline"
-                      >
-                        View Details
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Pagination */}
-            {totalPages > 1 && (
-              <div className="mt-8 flex items-center justify-between">
-                <div className="flex -space-x-px">
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={currentPage === 1}
-                    onClick={() => setPage(currentPage - 1)}
-                  >
-                    Previous
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    disabled={currentPage >= totalPages}
-                    onClick={() => setPage(currentPage + 1)}
-                  >
-                    Next
-                  </Button>
-                </div>
-                <div className="text-sm text-gray-600">
-                  Page {currentPage} of {totalPages} &nbsp;|&nbsp; {meta?.total || 0} total listings
-                </div>
-              </div>
-            )}
-          </>
-        )}
       </div>
     </div>
   );

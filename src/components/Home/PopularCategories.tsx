@@ -43,10 +43,10 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
           />
         ) : (
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
-            {categories.map((cat) => (
+            {categories.slice(0,12).map((cat) => (
               <Link
                 key={cat._id}
-                href={`/browse?categoryId=${cat._id}`}
+                href={`/browse?categoryId=${cat.name}`}
                 className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-gray-200 hover:shadow-md"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">

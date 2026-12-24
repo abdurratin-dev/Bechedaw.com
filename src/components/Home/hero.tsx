@@ -49,13 +49,6 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
               Explore Listings
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-            <Link
-              href="/become-seller"
-              className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#1A7A6D] hover:text-[#1A7A6D] active:scale-[0.97]"
-            >
-              Start Selling
-              <Store className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
 
           <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-gray-500">

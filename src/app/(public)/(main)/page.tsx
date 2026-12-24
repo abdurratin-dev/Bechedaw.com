@@ -7,7 +7,6 @@ import FeaturedListings from "@/components/Home/FeaturedListings";
 import TrustBadges from "@/components/Home/TrustBadges";
 import HowItWorks from "@/components/Home/HowItWorks";
 import SellerCTA from "@/components/Home/SellerCTA";
-import Footer from "@/components/layout/footer";
 import type { Category, Listing } from "@/components/Home/types";
 
 export const metadata: Metadata = {
@@ -86,7 +85,6 @@ export default async function HomePage() {
       <HowItWorks />
       <TrustBadges />
       <SellerCTA />
-      <Footer />
     </div>
   );
 }

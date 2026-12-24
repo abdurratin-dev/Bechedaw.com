@@ -7,6 +7,7 @@ import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
+import Link from "next/link";
 
 interface OrderRow {
   _id: string;
@@ -51,8 +52,8 @@ export default function OrdersPage() {
         orders.map((o) =>
           o._id === orderId
             ? { ...o, status: "delivered", paymentStatus: "paid" }
-            : o
-        )
+            : o,
+        ),
       );
     } catch (err: any) {
       setError(err.message || "Failed to mark order as delivered");
@@ -92,10 +93,7 @@ export default function OrdersPage() {
     };
   });
   const filteredOrders = mapOrder.filter((o) => {
-    if (
-      search &&
-      !o._id.toLowerCase().includes(search.toLowerCase())
-    )
+    if (search && !o._id.toLowerCase().includes(search.toLowerCase()))
       return false;
     if (
       search &&
@@ -103,8 +101,8 @@ export default function OrdersPage() {
     )
       return false;
     if (statusFilter && o.status !== statusFilter) {
-      return false
-    };
+      return false;
+    }
     if (paymentFilter && o.paymentStatus !== paymentFilter) return false;
     return true;
   });
@@ -124,8 +122,7 @@ export default function OrdersPage() {
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-      </div>
+      <div className="flex flex-col sm:flex-row gap-4"></div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -164,7 +161,8 @@ export default function OrdersPage() {
             ) : (
               filteredOrders.map((order) => (
                 <tr key={order._id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order._id.toUpperCase()}
+                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">
+                    {order._id.toUpperCase()}
                   </td>
                   <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[200px]">
                     {order.listingId?.title}
@@ -182,17 +180,12 @@ export default function OrdersPage() {
                     {new Date(order.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <div className="flex items-center gap-2">
-                      {order.status === "shipped" &&
-                        order.paymentStatus === "paid" && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            onClick={() => handleMarkDelivered(order._id)}
-                          >
-                            Mark Delivered
-                          </Button>
-                        )}
+                    <div className="flex items-center justify-end gap-2">
+                      <Button size="sm" className="flex items-center justify-center">
+                        <Link href={`/dashboard/user/orders/${order._id}`} className="items-center text-center h-full w-full">
+                        View
+                        </Link>
+                      </Button>
                     </div>
                   </td>
                 </tr>

@@ -30,11 +30,7 @@ export interface ListingRow {
 
 function renderActions(
   listing: ListingRow,
-  handleAction: (
-    id: string,
-    title: string,
-    act: "edit" | "delete",
-  ) => void,
+  handleAction: (id: string, title: string, act: "edit" | "delete") => void,
 ): React.ReactNode {
   return (
     <div className="flex items-center gap-1.5">
@@ -64,10 +60,8 @@ export default function ListingsPage() {
     _id: string;
     title: string;
   } | null>(null);
-  const [action, setAction] = useState<
-    "edit" | "delete" | null
-  >(null);
-  const router = useRouter()
+  const [action, setAction] = useState<"edit" | "delete" | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     fetchListings();
@@ -87,7 +81,7 @@ export default function ListingsPage() {
   async function handleAction(
     listingId: string,
     listingTitle: string,
-    act: "edit" | "delete" ,
+    act: "edit" | "delete",
   ) {
     setPendingListing({ _id: listingId, title: listingTitle });
     setAction(act);
@@ -98,11 +92,14 @@ export default function ListingsPage() {
     if (!pendingListing || !action) return;
     try {
       if (action === "edit") {
-        router.push(`/dashboard/seller/listings/edit/${pendingListing._id}`)
+        router.push(`/dashboard/seller/listings/edit/${pendingListing._id}`);
       } else if (action === "delete") {
-        await updateSellerData(`/seller/listings/${pendingListing._id}`, {
-          status: "rejected",
-        });
+        const delte = await deleteSellerData(
+          `/seller/listings/${pendingListing._id}`,
+        );
+        const response: any = await getSellerData("/seller/listings");
+        setListings(response.data);
+        console.log(delte);
       }
     } catch (err: any) {
       setError(err.message || "Action failed");

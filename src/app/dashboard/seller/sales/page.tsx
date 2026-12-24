@@ -33,6 +33,7 @@ export default function SalesPage() {
   async function fetchOrders() {
     try {
       const response: any = await getSellerData("/seller/sales");
+      console.log(response.data);
       setOrders(response.data);
     } catch (err: any) {
       setError(err.message || "Failed to load sales");
@@ -50,7 +51,8 @@ export default function SalesPage() {
   async function executeRefund() {
     if (!pendingOrderId) return;
     try {
-      await updateSellerData(`/seller/sales/${pendingOrderId}/status`, { status: "refunded" });
+       const data = await updateSellerData(`/seller/sales/${pendingOrderId}/status`, { status: "refunded" });
+      console.log(data);
       setOrders((orders) =>
         orders.map((o) =>
           o.id === pendingOrderId ? { ...o, status: "refunded", paymentStatus: "refunded" } : o

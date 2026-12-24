@@ -182,7 +182,7 @@ export default function EditListingPage({ params }:{params : Promise<{
             >
               {
                 category.map((cat)=>
-                  <option value={cat.name}>{cat.name}</option>
+                  <option key={cat._id} value={cat.name}>{cat.name}</option>
                 )
               }
             </select>

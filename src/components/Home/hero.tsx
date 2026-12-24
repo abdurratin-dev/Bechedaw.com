@@ -1,60 +1,108 @@
-import { ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BadgeCheck, MapPin, Store } from "lucide-react";
 
-const HeroSection = () => {
+export interface HeroItem {
+  image: string | null;
+  title: string;
+  price: number;
+}
+
+const trustPoints = [
+  { icon: BadgeCheck, label: "Every listing is reviewed" },
+  { icon: Store, label: "Approved sellers only" },
+  { icon: MapPin, label: "Location on every item" },
+];
+
+const cardPositions = [
+  "left-0 top-[10%] w-[54%] -rotate-3",
+  "right-0 top-0 w-[48%] rotate-3",
+  "bottom-[4%] left-[24%] w-[50%] -rotate-1",
+];
+
+const HeroSection = ({ items }: { items: HeroItem[] }) => {
   return (
-    <section className="relative overflow-hidden px-6 py-12 lg:px-12 lg:py-20">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-gray-100 bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
-        
-        {/* Left Content */}
-        <div className="space-y-8">
-          <div className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+        {/* Left content */}
+        <div className="space-y-6">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
             Buy • Sell • Save
-          </div>
-          
-          <h1 className="text-5xl font-bold tracking-tight text-gray-900 lg:text-6xl">
-            Bechedaw.com
-            <span className="mt-2 block text-3xl font-medium text-gray-600 lg:text-4xl">
-              Community Buy & Sell Marketplace
+          </span>
+
+          <h1 id="hero-heading" className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+            Buy &amp; sell on Bechedaw
+            <span className="mt-2 block text-2xl font-medium text-gray-500 sm:text-3xl">
+              Your community marketplace
             </span>
           </h1>
-          
+
           <p className="max-w-lg text-lg text-gray-500">
-            Find great deals, sell your pre-owned items, and be part of a trusted community!
+            Discover great deals from real sellers, or turn the things you no longer use into
+            income — search, order, and manage it all in one place.
           </p>
-          
+
           <div className="flex flex-wrap gap-4">
-            <button className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-green-900/20 transition hover:bg-[#146B5F]">
-              Browse Products <ArrowRight size={18} />
-            </button>
-            <button className="rounded-full border border-gray-300 bg-white px-8 py-3.5 text-base font-semibold text-gray-700 transition hover:bg-gray-50 hover:text-[#1A7A6D]">
-              Become a Seller
-            </button>
+            <Link
+              href="/browse"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] hover:shadow-md active:scale-[0.97]"
+            >
+              Explore Listings
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/become-seller"
+              className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#1A7A6D] hover:text-[#1A7A6D] active:scale-[0.97]"
+            >
+              Start Selling
+              <Store className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
+
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-gray-500">
+            {trustPoints.map((point) => (
+              <li key={point.label} className="flex items-center gap-1.5">
+                <point.icon className="h-4 w-4 text-[#1A7A6D]" aria-hidden="true" />
+                {point.label}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Right Visuals (Collage) */}
-        <div className="relative hidden lg:block">
-           {/* Abstract Background Blob */}
-          <div className="absolute -right-20 -top-20 h-[500px] w-[500px] rounded-full bg-green-100/50 blur-3xl" />
-          
-          <div className="relative z-10 flex items-center justify-center gap-4">
-             {/* Note: In a real app, replace these divs with actual <img /> tags */}
-             <div className="group relative h-64 w-48 rounded-2xl bg-gradient-to-br from-purple-100 to-purple-200 p-4 shadow-xl transition-transform hover:-translate-y-2">
-                <div className="flex h-full items-center justify-center text-purple-600 font-bold">Phone</div>
-             </div>
-             <div className="group relative h-80 w-56 -mt-12 rounded-2xl bg-[#1A7A6D] p-6 shadow-2xl transition-transform hover:-translate-y-2 flex flex-col items-center justify-center text-white">
-                <div className="text-4xl mb-2">🛍️</div>
-                <div className="font-bold text-center">Bechedaw<br/>Bag</div>
-             </div>
-             <div className="group relative h-56 w-48 rounded-2xl bg-gray-100 p-4 shadow-xl transition-transform hover:-translate-y-2">
-                <div className="flex h-full items-center justify-center text-gray-600 font-bold">Camera</div>
-             </div>
-          </div>
-          
-          {/* Floating Badge */}
-          <div className="absolute -right-4 top-10 rotate-12 rounded-xl bg-white p-4 shadow-lg border border-gray-100">
-            <p className="font-handwriting text-lg font-bold text-gray-800">Give Pre-Loved<br/>A New Home ♡</p>
-          </div>
+        {/* Right visual — collage of real listing photos */}
+        <div className="relative mx-auto aspect-[4/3] w-full max-w-md lg:max-w-none" aria-hidden="true">
+          <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full bg-[#1A7A6D]/10" />
+          <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#1A7A6D]/5" />
+
+          {items.length > 0 ? (
+            items.slice(0, 3).map((item, i) => (
+              <div
+                key={`${item.title}-${i}`}
+                className={`absolute overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl ${cardPositions[i]}`}
+              >
+                <div className="aspect-square w-full overflow-hidden bg-gray-100">
+                  {item.image ? (
+                    <img src={item.image} alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-gray-300">
+                      <Store className="h-10 w-10" />
+                    </div>
+                  )}
+                </div>
+                <div className="flex items-center justify-between gap-2 px-3 py-2.5">
+                  <span className="truncate text-xs font-medium text-gray-600">{item.title}</span>
+                  <span className="shrink-0 rounded-full bg-[#1A7A6D]/10 px-2 py-0.5 text-xs font-bold text-[#1A7A6D]">
+                    ${item.price}
+                  </span>
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="rounded-2xl border border-gray-100 bg-white p-10 text-[#1A7A6D] shadow-xl">
+                <Store className="h-12 w-12" />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

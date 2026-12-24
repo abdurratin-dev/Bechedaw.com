@@ -1,47 +1,55 @@
-import { ShieldCheck, Lock, Star, Headphones } from "lucide-react";
+import { HeartHandshake, Search, ShieldCheck, Users } from "lucide-react";
 
-const badges = [
+const reasons = [
+  {
+    icon: Search,
+    title: "Easy product discovery",
+    desc: "Search and filter listings by name, price, condition, and location to find what you need fast.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Simple buying & selling",
+    desc: "List an item in minutes and place an order in a few clicks — no complicated setup.",
+  },
+  {
+    icon: Users,
+    title: "Direct seller–buyer connection",
+    desc: "Orders reach sellers straight through their dashboard, keeping every deal in one place.",
+  },
   {
     icon: ShieldCheck,
-    title: "Verified Sellers",
-    desc: "Buy with Confidence",
-    color: "text-blue-600 bg-blue-50",
-  },
-  {
-    icon: Lock,
-    title: "Secure Payment",
-    desc: "Stripe & SSL/Commerz",
-    color: "text-green-600 bg-green-50",
-  },
-  {
-    icon: Star,
-    title: "Trusted Reviews",
-    desc: "Real User Feedback",
-    color: "text-yellow-600 bg-yellow-50",
-  },
-  {
-    icon: Headphones,
-    title: "24/7 Support",
-    desc: "We're Here to Help",
-    color: "text-purple-600 bg-purple-50",
+    title: "A marketplace you can trust",
+    desc: "Seller applications and listings are reviewed by our team before they go live.",
   },
 ];
 
 const TrustBadges = () => {
   return (
-    <section className="border-y border-gray-100 bg-gray-50/50 py-10">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-6 lg:grid-cols-4 lg:px-12">
-        {badges.map((badge) => (
-          <div key={badge.title} className="flex items-start gap-4">
-            <div className={`rounded-full p-3 ${badge.color}`}>
-              <badge.icon size={24} />
+    <section aria-labelledby="why-heading" className="px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 max-w-2xl">
+          <h2 id="why-heading" className="text-2xl font-bold text-gray-900">
+            Why choose Bechedaw
+          </h2>
+          <p className="mt-1 text-sm text-gray-500">
+            Everything about the platform is built to make marketplace buying and selling easy.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {reasons.map((reason) => (
+            <div
+              key={reason.title}
+              className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
+            >
+              <div className="mb-4 inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+                <reason.icon className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="text-base font-semibold text-gray-900">{reason.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-gray-500">{reason.desc}</p>
             </div>
-            <div>
-              <h3 className="font-bold text-gray-900">{badge.title}</h3>
-              <p className="text-sm text-gray-500">{badge.desc}</p>
-            </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

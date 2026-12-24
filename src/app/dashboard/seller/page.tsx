@@ -20,6 +20,7 @@ export default function SellerDashboardPage() {
   async function fetchData() {
     try {
       const response: any = await getSellerData("/seller/overview");
+      // console.log(response);
       console.log(response.data);
       setData(response.data);
     } catch (err: any) {
@@ -59,7 +60,6 @@ export default function SellerDashboardPage() {
   }
 
   const { totals, monthlyOrders, monthlyRevenue, listingStatusDistribution } = data;
-  console.log(data);
   return (
     <div className="flex flex-col gap-6">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

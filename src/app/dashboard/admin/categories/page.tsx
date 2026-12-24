@@ -14,7 +14,7 @@ import {
 } from "@/lib/actions/api/admin/api";
 import Link from "next/link";
 
-interface CategoryRow {
+export interface CategoryRow {
   _id: string;
   name: string;
   description?: string;

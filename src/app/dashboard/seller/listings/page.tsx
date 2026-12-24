@@ -12,6 +12,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 
 export interface ListingRow {
   _id: string;
@@ -32,23 +33,23 @@ function renderActions(
   handleAction: (
     id: string,
     title: string,
-    act: "approve" | "reject" | "feature" | "unfeature",
+    act: "edit" | "delete",
   ) => void,
 ): React.ReactNode {
   return (
     <div className="flex items-center gap-1.5">
       <Button
         size="sm"
-        onClick={() => handleAction(listing._id, listing.title, "feature")}
+        onClick={() => handleAction(listing._id, listing.title, "edit")}
       >
-        Feature
+        Edit
       </Button>
       <Button
         size="sm"
         variant="destructive"
-        onClick={() => handleAction(listing._id, listing.title, "unfeature")}
+        onClick={() => handleAction(listing._id, listing.title, "delete")}
       >
-        Unfeature
+        Delete
       </Button>
     </div>
   );
@@ -64,8 +65,9 @@ export default function ListingsPage() {
     title: string;
   } | null>(null);
   const [action, setAction] = useState<
-    "approve" | "reject" | "feature" | "unfeature" | null
+    "edit" | "delete" | null
   >(null);
+  const router = useRouter()
 
   useEffect(() => {
     fetchListings();
@@ -85,7 +87,7 @@ export default function ListingsPage() {
   async function handleAction(
     listingId: string,
     listingTitle: string,
-    act: "approve" | "reject" | "feature" | "unfeature",
+    act: "edit" | "delete" ,
   ) {
     setPendingListing({ _id: listingId, title: listingTitle });
     setAction(act);
@@ -95,30 +97,13 @@ export default function ListingsPage() {
   async function executeAction() {
     if (!pendingListing || !action) return;
     try {
-      if (action === "approve") {
-        await updateSellerData(`/seller/listings/${pendingListing._id}`, {
-          status: "approved",
-        });
-      } else if (action === "reject") {
+      if (action === "edit") {
+        router.push(`/dashboard/seller/listings/edit/${pendingListing._id}`)
+      } else if (action === "delete") {
         await updateSellerData(`/seller/listings/${pendingListing._id}`, {
           status: "rejected",
         });
-      } else if (action === "feature") {
-        await updateSellerData(`/seller/listings/${pendingListing._id}`, {
-          isFeatured: true,
-        });
-      } else if (action === "unfeature") {
-        await updateSellerData(`/seller/listings/${pendingListing._id}`, {
-          isFeatured: false,
-        });
       }
-      setListings((listings) =>
-        listings.map((l) =>
-          l._id === pendingListing._id
-            ? { ...l, status: action === "approve" ? "approved" : "rejected" }
-            : l,
-        ),
-      );
     } catch (err: any) {
       setError(err.message || "Action failed");
     } finally {
@@ -246,28 +231,26 @@ export default function ListingsPage() {
         description={getDialogDescription(action)}
         confirmLabel={getDialogLabel(action)}
         // listing={listing}
-        confirmVariant={action === "reject" ? "danger" : "default"}
+        confirmVariant={action === "delete" ? "danger" : "default"}
       />
     </div>
   );
 }
 
 function getDialogTitle(action: string | null): string {
-  if (action === "approve") return "Approve Listing";
-  if (action === "reject") return "Reject Listing";
-  if (action === "feature") return "Feature Listing";
+  if (action === "edit") return "Edite Listing";
+  if (action === "delete") return "Delete Listing";
   return "Unfeature Listing";
 }
 
 function getDialogDescription(action: string | null): string {
-  if (action === "reject")
-    return "Are you sure you want to reject this listing?";
+  if (action === "delete")
+    return "Are you sure you want to delete this listing?";
   return "";
 }
 
 function getDialogLabel(action: string | null): string {
-  if (action === "approve") return "Approve";
-  if (action === "reject") return "Reject";
-  if (action === "feature") return "Feature";
+  if (action === "edit") return "Edit";
+  if (action === "delete") return "Delete";
   return "Unfeature";
 }

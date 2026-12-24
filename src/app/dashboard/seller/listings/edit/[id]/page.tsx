@@ -2,15 +2,21 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { getSellerData, updateSellerData, deleteSellerData } from "@/lib/actions/api/seller/api";
+import {
+  getSellerData,
+  updateSellerData,
+  deleteSellerData,
+} from "@/lib/actions/api/seller/api";
 import { ImageUploader } from "@/components/ui/image-uploader";
 import { Button } from "@/components/ui/button";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { getUserData } from "@/lib/actions/api/user/api";
+import { CategoryRow } from "@/app/dashboard/admin/categories/page";
 
 interface Listing {
-  id: string;
+  _id: string;
   title: string;
   description: string;
   categoryId: string;
@@ -21,29 +27,49 @@ interface Listing {
   status: string;
 }
 
-export default function EditListingPage() {
+export default function EditListingPage({ params }:{params : Promise<{
+  id : string
+}>}) {
   const [listing, setListing] = useState<Listing | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [images, setImages] = useState<string[]>([]);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [listingId, setListingId] = useState("");
+  const [category,setCategory] = useState<CategoryRow[]>([]);
   const router = useRouter();
 
-  const listingId = window.location.pathname.split("/").pop() || "";
+  useEffect(() => {
+    const getId = async () => {
+      const { id } = await params;
+      setListingId(id);
+    };
+    getId();
+  }, [params]);
 
   useEffect(() => {
     fetchListing();
-  }, []);
+  }, [listingId]);
 
   async function fetchListing() {
+    let data 
     try {
-      const response: any = await getSellerData(`/seller/listings/${listingId}`);
-      setListing(response.data);
-      setImages(response.data.images || []);
+      const response: any = await getSellerData(
+        `/seller/listings/${listingId}`,
+      );
+      if (!Array.isArray(response.data)) {
+        setListing(response.data);
+        setImages(response.data.images || []);
+      }
+      const category = await getUserData("/category")
+      setCategory(category.data)
+      data = response.data
     } catch (err: any) {
       setError(err.message || "Failed to load listing");
     } finally {
-      setLoading(false);
+      if (!Array.isArray(data)) {
+        setLoading(false);
+      }
     }
   }
 
@@ -56,7 +82,7 @@ export default function EditListingPage() {
     e.preventDefault();
     if (!listing) return;
     try {
-      await updateSellerData(`/seller/listings/${listing.id}`, {
+      const response = await updateSellerData(`/seller/listings/${listing._id}`, {
         title: listing.title,
         description: listing.description,
         categoryId: listing.categoryId,
@@ -65,23 +91,24 @@ export default function EditListingPage() {
         location: listing.location,
         images,
       });
-      router.push("/dashboard/seller/listings");
+      console.log(response);
+      // router.push("/dashboard/seller/listings");
     } catch (err: any) {
       setError(err.message || "Failed to update listing");
     }
   }
 
-  async function handleDelete() {
-    if (!listing) return;
-    try {
-      await deleteSellerData(`/seller/listings/${listing.id}`);
-      router.push("/dashboard/seller/listings");
-    } catch (err: any) {
-      setError(err.message || "Failed to delete listing");
-    } finally {
-      setConfirmOpen(false);
-    }
-  }
+  // async function handleDelete() {
+  //   if (!listing) return;
+  //   try {
+  //     await deleteSellerData(`/seller/listings/${listing.id}`);
+  //     router.push("/dashboard/seller/listings");
+  //   } catch (err: any) {
+  //     setError(err.message || "Failed to delete listing");
+  //   } finally {
+  //     setConfirmOpen(false);
+  //   }
+  // }
 
   if (loading) {
     return (
@@ -95,7 +122,10 @@ export default function EditListingPage() {
   if (error) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load listing" description={error || "An error occurred."} />
+        <EmptyState
+          title="Failed to load listing"
+          description={error || "An error occurred."}
+        />
       </div>
     );
   }
@@ -103,7 +133,10 @@ export default function EditListingPage() {
   if (!listing) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Listing Not Found" description="The listing could not be found." />
+        <EmptyState
+          title="Listing Not Found"
+          description="The listing could not be found."
+        />
       </div>
     );
   }
@@ -126,7 +159,9 @@ export default function EditListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Description</label>
+            <label className="text-sm font-medium text-gray-900">
+              Description
+            </label>
             <textarea
               value={listing.description}
               onChange={(e) => updateField("description", e.target.value)}
@@ -136,25 +171,27 @@ export default function EditListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Category</label>
+            <label className="text-sm font-medium text-gray-900">
+              Category
+            </label>
             <select
               value={listing.categoryId}
               onChange={(e) => updateField("categoryId", e.target.value)}
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             >
-              <option value="">Select category</option>
-              <option value="electronics">Electronics</option>
-              <option value="furniture">Furniture</option>
-              <option value="vehicles">Vehicles</option>
-              <option value="books">Books</option>
-              <option value="fashion">Fashion</option>
-              <option value="home-appliances">Home Appliances</option>
+              {
+                category.map((cat)=>
+                  <option value={cat.name}>{cat.name}</option>
+                )
+              }
             </select>
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Condition</label>
+            <label className="text-sm font-medium text-gray-900">
+              Condition
+            </label>
             <select
               value={listing.condition}
               onChange={(e) => updateField("condition", e.target.value)}
@@ -173,14 +210,18 @@ export default function EditListingPage() {
             <input
               type="number"
               value={String(listing.price)}
-              onChange={(e) => updateField("price", parseFloat(e.target.value) || 0)}
+              onChange={(e) =>
+                updateField("price", parseFloat(e.target.value) || 0)
+              }
               className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Location</label>
+            <label className="text-sm font-medium text-gray-900">
+              Location
+            </label>
             <input
               type="text"
               value={listing.location}
@@ -191,25 +232,25 @@ export default function EditListingPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Product Images</label>
-            <ImageUploader
-              value={images}
-              maxFiles={8}
-              onChange={setImages}
-            />
+            <label className="text-sm font-medium text-gray-900">
+              Product Images
+            </label>
+            <ImageUploader value={images} maxFiles={8} onChange={setImages} />
           </div>
 
           <div className="mt-8 flex justify-end gap-2">
-            <Button variant="outline" type="button" onClick={() => router.back()}>
+            <Button
+              variant="outline"
+              type="button"
+              onClick={() => router.back()}
+            >
               Cancel
             </Button>
-            <Button type="submit">
-              Update Listing
-            </Button>
+            <Button type="submit">Update Listing</Button>
           </div>
         </form>
 
-        <ConfirmDialog
+        {/* <ConfirmDialog
           open={confirmOpen}
           onClose={() => setConfirmOpen(false)}
           onConfirm={handleDelete}
@@ -217,7 +258,7 @@ export default function EditListingPage() {
           description={`Are you sure you want to delete "${listing.title}"? This cannot be undone.`}
           confirmLabel="Delete"
           confirmVariant="danger"
-        />
+        /> */}
       </div>
     </div>
   );

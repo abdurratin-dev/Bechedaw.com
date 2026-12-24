@@ -8,6 +8,7 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import { WishlistButton } from "@/components/ui/wishlist-button";
 import Link from "next/link";
 
 interface Listing {
@@ -66,25 +67,31 @@ export default function ListingDetailPage({
   const userData = session.data?.user;
 
   useEffect(() => {
+    let cancelled = false;
     const getId = async () => {
       const { id } = await params;
-      setListingId(id);
+      if (!cancelled) setListingId(id);
     };
     getId();
-    fetchListing();
+    (async () => {
+      try {
+        const response = await getUserData(`/listings/${listingId}`);
+        if (!cancelled) setListing(response?.data ?? null);
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load listing",
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
     // fetchReviews();
+    return () => {
+      cancelled = true;
+    };
   }, [params, listingId]);
-
-  async function fetchListing() {
-    try {
-      const response: any = await getUserData(`/listings/${listingId}`);
-      setListing(response.data);
-    } catch (err: any) {
-      setError(err.message || "Failed to load listing");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   // async function fetchReviews() {
   //   try {
@@ -280,7 +287,8 @@ export default function ListingDetailPage({
                 Created: {new Date(listing.createdAt).toLocaleDateString()}
               </span>
             </div>
-            <div>
+            <div className="flex items-center gap-3">
+              <WishlistButton listingId={listing._id} />
               <button
                 className="bg-[#1A7A6D] text-white hover:bg-[#146B5F] px-4 py-2 rounded-full text-sm font-medium transition-colors"
                 onClick={() => {

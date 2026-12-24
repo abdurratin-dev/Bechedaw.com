@@ -14,19 +14,21 @@ import {
   Menu,
   ChevronLeft,
   Store,
+  Heart,
 } from "lucide-react";
 import Link from "next/link";
 
 const navItems = [
   { name: "Overview", href: "/dashboard/user", icon: LayoutDashboard },
   { name: "My Orders", href: "/dashboard/user/orders", icon: ShoppingCart },
+  { name: "Wishlist", href: "/dashboard/user/wishlist", icon: Heart },
   { name: "My Reviews", href: "/dashboard/user/reviews", icon: MessageCircle },
   { name: "Become seller", href: "/dashboard/user/become-seller", icon: Store },
   { name: "Profile Settings", href: "/dashboard/user/profile", icon: User },
   { name: "Chat", href: "/dashboard/user/chat", icon: MessageCircle },
 ];
 
-export function UserSidebar({}: {}) {
+export function UserSidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const router = useRouter();

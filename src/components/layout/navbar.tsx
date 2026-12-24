@@ -44,7 +44,6 @@ const Navbar = () => {
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Browse Listings", href: "/browse" },
-    { label: "Categories", href: "/categories" },
     { label: "About Us", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];

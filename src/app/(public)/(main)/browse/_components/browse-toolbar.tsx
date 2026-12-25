@@ -1,9 +1,16 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
-import { SlidersHorizontal, Search, X } from "lucide-react";
+import { SlidersHorizontal, X } from "lucide-react";
 import type { Category } from "@/components/Home/types";
-import { Sheet } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import { useFilterNavigation } from "./url-filter-state";
 import { BrowseSearch } from "./browse-search";
 import BrowseFilters, { type ParsedFilters } from "./browse-filters";
@@ -32,17 +39,12 @@ interface Chip {
   clear: () => void;
 }
 
-/**
- * Mobile-first browse toolbar: an always-visible search field, a
- * filters button opening the bottom sheet (below `lg`, where the filter
- * sidebar is hidden) and a row of active-filter chips that works on
- * every viewport.
- *
- * All controls only mutate the URL through `useFilterNavigation` — the
- * server keeps ownership of the filter state.
- */
-export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
+export function BrowseToolbar({
+  filters,
+  categories,
+}: BrowseToolbarProps) {
   const [sheetOpen, setSheetOpen] = useState(false);
+
   const { applyFilters, isPending } = useFilterNavigation();
 
   const activeFilterCount = [
@@ -65,7 +67,10 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
     }
 
     if (filters.categoryId) {
-      const category = categories.find((c) => c._id === filters.categoryId);
+      const category = categories.find(
+        (c) => c._id === filters.categoryId
+      );
+
       list.push({
         key: "categoryId",
         label: category?.name ?? "Category",
@@ -76,7 +81,9 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
     if (filters.condition) {
       list.push({
         key: "condition",
-        label: CONDITION_LABELS[filters.condition] ?? filters.condition,
+        label:
+          CONDITION_LABELS[filters.condition] ??
+          filters.condition,
         clear: () => applyFilters({ condition: null }),
       });
     }
@@ -92,10 +99,15 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
     if (filters.minPrice || filters.maxPrice) {
       const min = filters.minPrice || "0";
       const max = filters.maxPrice || "Any";
+
       list.push({
         key: "price",
         label: `$${min} – $${max}`,
-        clear: () => applyFilters({ minPrice: null, maxPrice: null }),
+        clear: () =>
+          applyFilters({
+            minPrice: null,
+            maxPrice: null,
+          }),
       });
     }
 
@@ -110,21 +122,42 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
     return list;
   }, [filters, categories, applyFilters]);
 
+  const clearAllFilters = () => {
+    applyFilters({
+      q: null,
+      categoryId: null,
+      condition: null,
+      location: null,
+      minPrice: null,
+      maxPrice: null,
+      sort: null,
+    });
+  };
+
   return (
     <div className="mb-5 flex flex-col gap-3">
-      {/* Search + filter trigger — visible where the sidebar is hidden */}
+      {/* Search and Filter Button */}
       <div className="flex gap-2 lg:hidden">
         <div className="min-w-0 flex-1">
-          <BrowseSearch value={filters.q} id="browse-search-inline" />
+          <BrowseSearch
+            value={filters.q}
+            id="browse-search-inline"
+          />
         </div>
+
         <button
           type="button"
           onClick={() => setSheetOpen(true)}
           aria-haspopup="dialog"
-          className="relative mt-auto inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground shadow-e1 transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+          className="relative mt-auto inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
         >
-          <SlidersHorizontal className="size-4" aria-hidden="true" />
-          <span className="hidden xs:inline sm:inline">Filters</span>
+          <SlidersHorizontal
+            className="size-4"
+            aria-hidden="true"
+          />
+
+          <span>Filters</span>
+
           {activeFilterCount > 0 && (
             <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#117A66] text-[11px] font-semibold text-white">
               {activeFilterCount}
@@ -133,7 +166,7 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
         </button>
       </div>
 
-      {/* Active filter chips */}
+      {/* Active Filter Chips */}
       {chips.length > 0 && (
         <div
           className="flex flex-wrap items-center gap-2"
@@ -142,12 +175,14 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
           <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
             Active:
           </span>
+
           {chips.map((chip) => (
             <span
               key={chip.key}
               className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#117A66]/25 bg-[#EEF8F5] py-1 pl-3 pr-1.5 text-xs font-medium text-[#0E5B4C] dark:border-[#159A82]/30 dark:bg-[#16332C] dark:text-[#7FD3C1]"
             >
               <span className="truncate">{chip.label}</span>
+
               <button
                 type="button"
                 onClick={chip.clear}
@@ -155,23 +190,17 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
                 disabled={isPending}
                 className="inline-flex size-6 shrink-0 items-center justify-center rounded-full transition-colors hover:bg-[#117A66]/15 focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50"
               >
-                <X className="size-3.5" aria-hidden="true" />
+                <X
+                  className="size-3.5"
+                  aria-hidden="true"
+                />
               </button>
             </span>
           ))}
+
           <button
             type="button"
-            onClick={() =>
-              applyFilters({
-                q: null,
-                categoryId: null,
-                condition: null,
-                location: null,
-                minPrice: null,
-                maxPrice: null,
-                sort: null,
-              })
-            }
+            onClick={clearAllFilters}
             disabled={isPending}
             className="inline-flex h-8 items-center rounded-lg px-2.5 text-xs font-semibold text-[#117A66] underline-offset-2 transition-colors hover:underline focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50 dark:text-[#4DC7B1]"
           >
@@ -180,18 +209,33 @@ export function BrowseToolbar({ filters, categories }: BrowseToolbarProps) {
         </div>
       )}
 
-      {/* Mobile / tablet filter sheet */}
+      {/* Mobile and Tablet Filter Sheet */}
       <Sheet
         open={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        title="Filter listings"
-        description="Narrow results by category, condition, location and price."
+        onOpenChange={setSheetOpen}
       >
-        <BrowseFilters
-          categories={categories}
-          filters={filters}
-          variant="sheet"
-        />
+        <SheetContent
+          side="bottom"
+          className="max-h-[85vh] overflow-y-auto rounded-t-2xl border-border bg-background"
+        >
+          <SheetHeader>
+            <SheetTitle className="text-left text-lg font-semibold text-foreground">
+              Filter listings
+            </SheetTitle>
+
+            <SheetDescription className="text-left">
+              Narrow results by category, condition, location and price.
+            </SheetDescription>
+          </SheetHeader>
+
+          <div className="mt-5">
+            <BrowseFilters
+              categories={categories}
+              filters={filters}
+              variant="sheet"
+            />
+          </div>
+        </SheetContent>
       </Sheet>
     </div>
   );

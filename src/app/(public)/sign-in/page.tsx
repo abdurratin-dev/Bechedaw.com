@@ -11,7 +11,13 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  
+
+  const handleGoogleSignIn = async () => {
+    const data = await authClient.signIn.social({
+      provider: "google",
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -42,14 +48,15 @@ export default function LoginPage() {
       <div className="w-full max-w-md space-y-6 p-6 bg-white rounded-lg shadow-sm">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900">Sign in</h1>
-          <p className="text-sm text-gray-600">
-            Welcome back to Bechedaw
-          </p>
+          <p className="text-sm text-gray-600">Welcome back to Bechedaw</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <label
+              htmlFor="email"
+              className="block text-sm font-medium text-gray-700"
+            >
               Email address
             </label>
             <input
@@ -64,7 +71,10 @@ export default function LoginPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <label
+              htmlFor="password"
+              className="block text-sm font-medium text-gray-700"
+            >
               Password
             </label>
             <input
@@ -92,10 +102,14 @@ export default function LoginPage() {
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
+        <button onClick={handleGoogleSignIn}>Google Sign in</button>
 
         <p className="text-sm text-center text-gray-600">
           Don&apos;t have an account?{" "}
-          <Link href="/sign-up" className="font-medium text-[#1A7A6D] hover:underline">
+          <Link
+            href="/sign-up"
+            className="font-medium text-[#1A7A6D] hover:underline"
+          >
             Sign up
           </Link>
         </p>

@@ -15,6 +15,8 @@ export default function PaymentSuccessPage() {
     amount?: number;
     method?: string;
   } | null>(null);
+  const {data : session} = authClient.useSession()
+  const user = session?.user
 
   useEffect(() => {
     // Check session for any payment-related data passed via query or state
@@ -39,7 +41,7 @@ export default function PaymentSuccessPage() {
   };
 
   const handleViewOrders = () => {
-    router.push("/dashboard/user/orders");
+    router.push(`/dashboard/${user?.role}/orders`);
   };
 
   const isAuthenticated = typeof window !== "undefined" && localStorage.getItem("better-auth.session_token");

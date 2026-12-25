@@ -95,66 +95,7 @@ const Navbar = () => {
 
         {/* ── Right Section ── */}
         <div className="hidden items-center gap-4 md:flex">
-          {/* Search bar */}
-          <div className="relative">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196
-                   5.196a7.5 7.5 0 0 0 10.607 10.607Z"
-              />
-            </svg>
-            <input
-              type="text"
-              placeholder="Search finds..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-52 rounded-full border border-gray-200 bg-gray-50 pl-9 pr-4 text-sm text-gray-700 outline-none transition-all focus:border-[#1A7A6D] focus:bg-white focus:ring-2 focus:ring-[#1A7A6D]/20"
-            />
-          </div>
-
-          {isAuthenticated ? (
-            <>
-              <MainNavbarPopover />
-            </>
-          ) : (
-            <>
-              <Link
-                href="/sign-in"
-                className="text-sm font-medium text-gray-700 transition-colors hover:text-[#1A7A6D]"
-              >
-                Sign in
-              </Link>
-              <Link
-                href="/sign-up"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#1A7A6D] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] hover:shadow-md active:scale-[0.97]"
-              >
-                Sign up
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={2.5}
-                  stroke="currentColor"
-                  className="h-3.5 w-3.5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                  />
-                </svg>
-              </Link>
-            </>
-          )}
+          <MainNavbarPopover />
         </div>
 
         {/* ── Mobile Hamburger ── */}
@@ -204,17 +145,7 @@ const Navbar = () => {
             ))}
           </ul>
           <div className="mt-4 space-y-3">
-            <input
-              type="text"
-              placeholder="Search finds..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-10 w-full rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-700 outline-none focus:border-[#1A7A6D] focus:ring-2 focus:ring-[#1A7A6D]/20"
-            />
-            <div className="flex gap-3">
-              
-                <MainNavbarPopover />
-            </div>
+            <MainNavbarPopover />
           </div>
         </div>
       )}

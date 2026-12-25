@@ -35,6 +35,7 @@ import {
   Loader2,
   Search,
 } from "lucide-react";
+import ThemeToggle from "../ui/themeToggle";
 
 // Navigation item type
 type MenuItem = {
@@ -165,7 +166,7 @@ export function MainNavbarPopover() {
 
       await authClient.signOut();
 
-      router.push("/");
+      router.push("/sign-in");
       router.refresh();
     } catch (error) {
       console.error("Sign out failed:", error);
@@ -182,7 +183,7 @@ export function MainNavbarPopover() {
     );
   }
 
-  if (!user) {
+  if (!user && !isPending) {
     return (
       <>
         <Link
@@ -207,16 +208,19 @@ export function MainNavbarPopover() {
         render={
           <Button
             variant="outline"
-            size="icon"
-            className="rounded-full border-border"
+            className="rounded-full border-border py-6"
             aria-label="Open account menu"
           >
             <Avatar className="h-9 w-9">
-              <AvatarImage src={user.image || ""} alt={user.name || "User"} />
+              <AvatarImage src={user?.image || ""} alt={user?.name || "User"} />
               <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-                {user.name?.charAt(0)?.toUpperCase() || "U"}
+                {user?.name[0]?.toUpperCase() || "U"}
               </AvatarFallback>
             </Avatar>
+            <div className="flex flex-col items-start justify-center">
+              <h4>{user?.name}</h4>
+              <p>{user?.role}</p>
+            </div>
           </Button>
         }
       />
@@ -227,22 +231,22 @@ export function MainNavbarPopover() {
         className="w-80 overflow-hidden rounded-xl border border-border bg-background p-0 shadow-xl"
       >
         {/* User Information */}
-        <PopoverHeader className="border-b border-border bg-muted/40 p-4">
+        <PopoverHeader className="border-b border-border bg-muted/40 p-4 flex">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
-              <AvatarImage src={user.image || ""} alt={user.name || "User"} />
+              <AvatarImage src={user?.image || ""} alt={user?.name || "User"} />
               <AvatarFallback className="bg-primary/10 text-primary font-semibold">
-                {user.name?.charAt(0)?.toUpperCase() || "U"}
+                {user?.name[0].toUpperCase() || "U"}
               </AvatarFallback>
             </Avatar>
 
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0">
               <PopoverTitle className="truncate text-sm font-semibold text-foreground">
-                {user.name || "User"}
+                {user?.name || "User"}
               </PopoverTitle>
 
               <PopoverDescription className="truncate text-xs text-muted-foreground">
-                {user.email}
+                {user?.email}
               </PopoverDescription>
 
               <span className="mt-1 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">
@@ -250,6 +254,7 @@ export function MainNavbarPopover() {
               </span>
             </div>
           </div>
+          <ThemeToggle />
         </PopoverHeader>
 
         {/* Dashboard Button */}

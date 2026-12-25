@@ -56,7 +56,7 @@ const SellerNavItems = [
   { name: "My Sales", href: "/dashboard/seller/sales", icon: CreditCard },
   {
     name: "My Purchases",
-    href: "/dashboard/seller/purchases",
+    href: "/dashboard/seller/orders",
     icon: ShoppingCart,
   },
   { name: "Profile Settings", href: "/dashboard/seller/profile", icon: User },
@@ -81,7 +81,7 @@ export function DashboardSidebar(){
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
-  const navItems = user?.role === "admin" ? AdminNavItems : user?.role === "seller" ? SellerNavItems : UserNavItems
+  const navItems = user?.role === "admin" ? AdminNavItems : user?.role === "seller" && user.sellerStatus === "approved" ? SellerNavItems : UserNavItems
 
   const handleLogout = async () => {
     await authClient.signOut();

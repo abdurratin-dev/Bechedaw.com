@@ -8,9 +8,19 @@ export async function proxy(request: NextRequest) {
   const session = await auth.api.getSession({
     headers: await headers(), // you need to pass the headers object.
   });
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
+
   if (!session?.user) {
     return NextResponse.redirect(new URL("/sign-in", request.url));
   }
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 }
 
 export const config = {

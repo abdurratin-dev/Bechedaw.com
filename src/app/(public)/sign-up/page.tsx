@@ -16,6 +16,12 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
+  const handleGoogleSignUp = async()=>{
+    const data = await authClient.signIn.social({
+      provider : "google"
+    })
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -171,6 +177,9 @@ export default function RegisterPage() {
             {loading ? "Creating account..." : "Create account"}
           </button>
         </form>
+        <button onClick={handleGoogleSignUp}>
+          Google Sign Up
+        </button>
 
         <p className="text-sm text-center text-gray-600">
           Already have an account?{" "}

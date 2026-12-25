@@ -1,21 +1,41 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+
 import {
   getUserData,
   createUserData,
   updateUserData,
 } from "@/lib/actions/api/user/api";
+
 import { StatusBadge } from "@/components/ui/status-badge";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { OrderTimeline } from "@/components/ui/order-timeline";
 import { ListingMiniCard } from "@/components/ui/listing-mini-card";
 import { SellerCard } from "@/components/ui/seller-card";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { ReviewRow } from "../../reviews/page";
+
+import {
+  ArrowLeft,
+  Package,
+  CalendarDays,
+  CreditCard,
+  MapPin,
+  Truck,
+  ClipboardList,
+  Star,
+  UserRound,
+} from "lucide-react";
+import OrderDetailsSkeleton from "@/components/skeleton/user-Dashboard/orderdetails";
+
+interface ReviewRow {
+  orderId: {
+    _id: string;
+  };
+}
 
 export interface IBuyer {
   _id: string;
@@ -57,10 +77,31 @@ export interface IOrder {
   sellerId: ISeller;
   shippingAddress: IShippingAddress;
   paymentStatus: "paid" | "unpaid" | "refunded";
-  status: "pending" | "confirmed" | "shipped" | "delivered" | "cancelled";
+  status:
+    | "pending"
+    | "confirmed"
+    | "shipped"
+    | "delivered"
+    | "cancelled";
   createdAt: string;
   updatedAt: string;
   __v: number;
+}
+
+function Badge({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${className}`}
+    >
+      {children}
+    </span>
+  );
 }
 
 export default function OrderDetailsPage({
@@ -69,102 +110,158 @@ export default function OrderDetailsPage({
   params: Promise<{ id: string }>;
 }) {
   const router = useRouter();
-  const [orderId, setOrderId] = useState("");
+
   const [order, setOrder] = useState<IOrder | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
   const [reviewOpen, setReviewOpen] = useState(false);
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewComment, setReviewComment] = useState("");
   const [reviews, setReviews] = useState<ReviewRow[]>([]);
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
+  // Fetch Order
   useEffect(() => {
-    const getId = async () => {
-      const { id } = await params;
-      setOrderId(id.split("-")[1]);
-    };
-    getId();
-    fetchOrder();
-  }, [params, orderId]);
+    let cancelled = false;
 
-  async function fetchOrder() {
-    try {
-      const response: any = await getUserData(`/orders/${orderId}`);
-      setOrder(response.data.order);
-      const res: any = await getUserData("/reviews/me");
-      setReviews(res.data);
-      // console.log(response.data.order);
-    } catch (err: any) {
-      setError(err.message || "Failed to load order");
-    } finally {
-      setLoading(false);
+    async function fetchOrder() {
+      try {
+        const { id } = await params;
+        const orderId = id.startsWith("ord-") ? id.slice(4) : id;
+
+        const response: any = await getUserData(`/orders/${orderId}`);
+
+        if (cancelled) return;
+
+        const orderData = response?.data?.order;
+        setOrder(orderData || null);
+
+        const reviewResponse: any = await getUserData("/reviews/me");
+
+        if (cancelled) return;
+
+        setReviews(
+          Array.isArray(reviewResponse?.data)
+            ? reviewResponse.data
+            : []
+        );
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            err instanceof Error ? err.message : "Failed to load order"
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
     }
-  }
 
-  const reviewsId = reviews.find((rev) => rev.orderId._id === orderId);
+    fetchOrder();
 
+    return () => {
+      cancelled = true;
+    };
+  }, [params]);
+
+  const reviewsId = reviews.find(
+    (rev) => rev.orderId?._id === order?._id
+  );
+
+  const canMarkDelivered =
+    order?.status === "shipped" &&
+    order.paymentStatus === "paid";
+
+  const canReview = order?.status === "delivered";
+
+  const hasReviewed = !!reviewsId || reviewSubmitted;
+
+  // Mark Order Delivered
   async function handleMarkDelivered() {
     if (!order) return;
+
     try {
+      setError(null);
+
       await updateUserData(`/orders/${order._id}/deliver`, {});
-      setOrder((o: any) => ({
-        ...o,
-        status: "delivered",
-        reviewEligible: true,
-      }));
-    } catch (err: any) {
-      setError(err.message || "Failed to mark order as delivered");
+
+      setOrder((prev) =>
+        prev
+          ? {
+              ...prev,
+              status: "delivered",
+            }
+          : prev
+      );
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to mark order as delivered"
+      );
     }
   }
 
+  // Submit Review
   async function handleSubmitReview() {
     if (!order) return;
+
+    if (reviewRating === 0) {
+      setError("Please select a rating before submitting.");
+      return;
+    }
+
     try {
-      const data = await createUserData("/reviews", {
+      setError(null);
+
+      await createUserData("/reviews", {
         orderId: order._id,
         rating: reviewRating,
         comment: reviewComment,
       });
-      console.log(data);
+
       setReviewOpen(false);
       setReviewRating(0);
       setReviewComment("");
-      setOrder((o: any) => ({
-        ...o,
-        status: "delivered",
-        reviewEligible: false,
-      }));
-    } catch (err: any) {
-      setError(err.message || "Failed to submit review");
+      setReviewSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to submit review"
+      );
     }
   }
 
+  // Loading State
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
-        <div className="h-96 animate-pulse bg-muted rounded-xl" />
-      </div>
+      <OrderDetailsSkeleton />
     );
   }
 
-  if (error) {
+  // Error State
+  if (error && !order) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
         <EmptyState
           title="Order Not Found"
-          description={error || "An error occurred while loading the order."}
+          description={error}
         />
+
         <Button
           variant="outline"
+          className="mt-4"
           onClick={() => router.push("/dashboard/user/orders")}
         >
+          <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Orders
         </Button>
       </div>
     );
   }
 
+  // Empty State
   if (!order) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -172,26 +269,21 @@ export default function OrderDetailsPage({
           title="Order Not Available"
           description="This order is no longer available."
         />
+
         <Button
           variant="outline"
+          className="mt-4"
           onClick={() => router.push("/dashboard/user/orders")}
         >
+          <ArrowLeft className="mr-2 h-4 w-4" />
           Back to Orders
         </Button>
       </div>
     );
   }
 
-  const canMarkDelivered =
-    order.status === "shipped" && order.paymentStatus === "paid";
-  const canReview = order.status === "delivered";
-
-  const timeline: Array<{
-    status: string;
-    label: string;
-    completed: boolean;
-    date?: string;
-  }> = [
+  // Order Timeline
+  const timeline = [
     {
       status: "pending",
       label: "Order Placed",
@@ -201,7 +293,9 @@ export default function OrderDetailsPage({
     {
       status: "confirmed",
       label: "Payment Confirmed",
-      completed: ["confirmed", "shipped", "delivered"].includes(order.status),
+      completed: ["confirmed", "shipped", "delivered"].includes(
+        order.status
+      ),
       date: order.createdAt,
     },
     {
@@ -209,7 +303,7 @@ export default function OrderDetailsPage({
       label: "Seller Shipped",
       completed: ["shipped", "delivered"].includes(order.status),
       date:
-        order.status === "delivered" || order.status === "shipped"
+        ["shipped", "delivered"].includes(order.status)
           ? order.updatedAt
           : undefined,
     },
@@ -217,158 +311,320 @@ export default function OrderDetailsPage({
       status: "delivered",
       label: "Delivered",
       completed: order.status === "delivered",
-      date: order.status === "delivered" ? order.updatedAt : undefined,
+      date:
+        order.status === "delivered"
+          ? order.updatedAt
+          : undefined,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-muted font-sans text-foreground">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-xl font-bold text-foreground">Order Details</h2>
-            <p className="text-sm text-muted-foreground">
-              Order #ORD-{order._id.toUpperCase()}
-            </p>
+    <div className="min-h-screen font-sans text-foreground">
+      <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+
+        {/* Page Header */}
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+
+          <div className="flex items-start gap-3">
+            <Button
+              variant="outline"
+              size="icon"
+              className="shrink-0 border-border"
+              onClick={() => router.push("/dashboard/user/orders")}
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+
+            <div>
+              <h1 className="text-xl font-bold text-foreground">
+                Order Details
+              </h1>
+
+              <p className="mt-1 text-sm text-muted-foreground">
+                Order #{order._id.toUpperCase()}
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Badge className="px-2 py-1 rounded text-xs font-medium">
-              Standard
+
+          {/* Status Badges */}
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge className="border-primary/20 bg-primary/10 text-primary">
+              <Package className="mr-1 h-3 w-3" />
+              Standard Order
             </Badge>
+
             <StatusBadge status={order.status} />
+
             <StatusBadge status={order.paymentStatus} />
           </div>
         </div>
 
+        {/* Error Message */}
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+            {error}
+          </div>
+        )}
+
         {/* Order Summary */}
-        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-foreground mb-4">
-            Order Summary
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-3">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                Order ID
+        <div className="mb-6 overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+
+          <div className="flex items-center gap-3 border-b border-border px-5 py-5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <ClipboardList className="h-5 w-5" />
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">
+                Order Summary
+              </h3>
+
+              <p className="mt-1 text-xs text-muted-foreground">
+                Overview of your order information.
               </p>
-              <p className="text-sm font-medium text-foreground truncate">
-                #ORD-{order._id.toUpperCase()}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 lg:grid-cols-4">
+
+            {/* Order ID */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <Package className="h-4 w-4" />
+                <p className="text-xs font-medium uppercase tracking-wider">
+                  Order ID
+                </p>
+              </div>
+
+              <p className="break-all text-sm font-semibold text-foreground">
+                ORD-{order._id.toUpperCase()}
               </p>
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-4">
-                Order Date
-              </p>
-              <p className="text-sm text-foreground">
+            </div>
+
+            {/* Order Date */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <CalendarDays className="h-4 w-4" />
+                <p className="text-xs font-medium uppercase tracking-wider">
+                  Order Date
+                </p>
+              </div>
+
+              <p className="text-sm font-medium text-foreground">
                 {new Date(order.createdAt).toLocaleDateString()}
               </p>
             </div>
-            <div className="space-y-3">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                Order Status
-              </p>
-              <div className="mt-0.5">
-                <StatusBadge status={order.status} />
+
+            {/* Amount */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <CreditCard className="h-4 w-4" />
+                <p className="text-xs font-medium uppercase tracking-wider">
+                  Total Amount
+                </p>
               </div>
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-4">
-                Payment Status
-              </p>
-              <div className="mt-0.5">
-                <StatusBadge status={order.paymentStatus} />
-              </div>
-            </div>
-            <div className="space-y-3">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                Amount
-              </p>
-              <p className="text-lg font-bold text-foreground">
+
+              <p className="text-xl font-bold text-foreground">
                 ${order.amount.toFixed(2)}
               </p>
+            </div>
+
+            {/* Payment Status */}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <CreditCard className="h-4 w-4" />
+                <p className="text-xs font-medium uppercase tracking-wider">
+                  Payment Status
+                </p>
+              </div>
+
+              <StatusBadge status={order.paymentStatus} />
             </div>
           </div>
         </div>
 
         {/* Order Timeline */}
-        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-foreground mb-4">
-            Order Timeline
-          </h3>
-          <OrderTimeline steps={timeline} />
-        </div>
+        <div className="mb-6 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
 
-        {/* Listing & Seller Info */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-6">
-          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Product Information
-            </h3>
-            <ListingMiniCard listing={order.listingId} />
-            <div className="mt-4 p-4 rounded-lg bg-muted border border-border/70">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                Description
-              </p>
-              <p className="text-sm text-foreground/80 line-clamp-3">
-                {order.listingId.description}
+          <div className="mb-6 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <Truck className="h-5 w-5" />
+            </div>
+
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">
+                Order Timeline
+              </h3>
+
+              <p className="mt-1 text-xs text-muted-foreground">
+                Track your order progress.
               </p>
             </div>
           </div>
 
-          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Seller Information
-            </h3>
+          <OrderTimeline steps={timeline} />
+        </div>
+
+        {/* Product & Seller Information */}
+        <div className="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+          {/* Product Information */}
+          <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <Package className="h-5 w-5" />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Product Information
+                </h3>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Details of your purchased product.
+                </p>
+              </div>
+            </div>
+
+            <ListingMiniCard listing={order.listingId} />
+
+            <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Product Description
+              </p>
+
+              <p className="text-sm leading-6 text-foreground/80">
+                {order.listingId.description || "No description available."}
+              </p>
+            </div>
+          </div>
+
+          {/* Seller Information */}
+          <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <UserRound className="h-5 w-5" />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Seller Information
+                </h3>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Contact and business details.
+                </p>
+              </div>
+            </div>
+
             <SellerCard seller={order.sellerId} />
           </div>
         </div>
 
         {/* Shipping Address */}
-        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-foreground mb-4">
-            Shipping Address
-          </h3>
-          <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-muted-foreground">
-              📦
+        <div className="mb-6 rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+
+          <div className="mb-5 flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <MapPin className="h-5 w-5" />
             </div>
-            <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">
-                {order.shippingAddress?.fullName || ""}
+
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">
+                Shipping Address
+              </h3>
+
+              <p className="mt-1 text-xs text-muted-foreground">
+                Your order delivery destination.
               </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-4 rounded-xl border border-border bg-muted/30 p-4">
+
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-card text-primary">
+              <MapPin className="h-5 w-5" />
+            </div>
+
+            <div className="min-w-0 flex-1 space-y-1">
+              <p className="text-sm font-semibold text-foreground">
+                {order.shippingAddress?.fullName || "Not available"}
+              </p>
+
               <p className="text-sm text-muted-foreground">
                 {order.shippingAddress?.phone || ""}
               </p>
-              <p className="text-sm text-muted-foreground">
-                {order.shippingAddress?.street || ""}
-                {order.shippingAddress?.city
-                  ? ", " + order.shippingAddress.city
-                  : ""}
-                {order.shippingAddress?.postalCode
-                  ? ", " + order.shippingAddress.postalCode
-                  : ""}
+
+              <p className="text-sm leading-6 text-muted-foreground">
+                {[
+                  order.shippingAddress?.street,
+                  order.shippingAddress?.city,
+                  order.shippingAddress?.postalCode,
+                ]
+                  .filter(Boolean)
+                  .join(", ") || "No shipping address available."}
               </p>
             </div>
           </div>
         </div>
 
-        {/* Actions */}
-        {order.status === "shipped" || order.status === "delivered" && (
-          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-foreground mb-4">
-              Actions
-            </h3>
-            <div className="flex flex-col sm:flex-row gap-3">
+        {/* Order Actions */}
+        {(order.status === "shipped" || order.status === "delivered") && (
+          <div className="rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
+
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                <ClipboardList className="h-5 w-5" />
+              </div>
+
+              <div>
+                <h3 className="text-sm font-semibold text-foreground">
+                  Order Actions
+                </h3>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Manage delivery confirmation and product review.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 sm:flex-row">
+
+              {/* Mark Delivered */}
               {canMarkDelivered && (
-                <Button onClick={handleMarkDelivered}>Mark as Delivered</Button>
+                <Button onClick={handleMarkDelivered}>
+                  <Package className="mr-2 h-4 w-4" />
+                  Mark as Delivered
+                </Button>
               )}
-              {canReview && !reviewsId ? (
-                <Button variant="outline" onClick={() => setReviewOpen(true)}>
+
+              {/* Review Button */}
+              {canReview && !hasReviewed && (
+                <Button
+                  variant="outline"
+                  className="border-border"
+                  onClick={() => setReviewOpen(true)}
+                >
+                  <Star className="mr-2 h-4 w-4" />
                   Leave a Review
                 </Button>
-              ) : (
-                <Button disabled variant="outline">Review submited</Button>
+              )}
+
+              {/* Already Reviewed */}
+              {canReview && hasReviewed && (
+                <Button variant="outline" disabled>
+                  <Star className="mr-2 h-4 w-4" />
+                  Review Submitted
+                </Button>
               )}
             </div>
-            {error && (
-              <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-600">
-                {error}
-              </div>
+
+            {order.status === "delivered" && !hasReviewed && (
+              <p className="mt-4 text-xs text-muted-foreground">
+                Your order has been delivered. Share your experience with a review.
+              </p>
             )}
           </div>
         )}
@@ -382,56 +638,56 @@ export default function OrderDetailsPage({
           confirmLabel="Submit Review"
           confirmVariant="default"
         >
-          <div className="space-y-3">
-            <p className="text-sm text-muted-foreground">
-              How would you rate your experience?
-            </p>
-            <div className="flex items-center gap-1">
+          <div className="space-y-5">
+
+            <div>
+              <p className="text-sm font-medium text-foreground">
+                How would you rate your experience?
+              </p>
+
+              <p className="mt-1 text-xs text-muted-foreground">
+                Select a rating from 1 to 5 stars.
+              </p>
+            </div>
+
+            {/* Star Rating */}
+            <div className="flex items-center gap-2">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
+                  type="button"
+                  aria-label={`Rate ${star} out of 5 stars`}
                   onClick={() => setReviewRating(star)}
-                  className={`text-2xl transition-colors ${
-                    star <= reviewRating
-                      ? "text-yellow-400"
-                      : "text-gray-300 hover:text-yellow-400"
-                  }`}
+                  className="rounded-md p-1 transition-transform hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
-                  ★
+                  <Star
+                    className={`h-8 w-8 ${
+                      star <= reviewRating
+                        ? "fill-yellow-400 text-yellow-400"
+                        : "text-muted-foreground/30 hover:text-yellow-400"
+                    }`}
+                  />
                 </button>
               ))}
             </div>
+
+            {/* Comment */}
             <div>
-              <label className="block text-xs font-medium text-foreground/80 mb-1">
-                Comment (optional)
+              <label className="mb-2 block text-sm font-medium text-foreground">
+                Comment (Optional)
               </label>
+
               <textarea
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="Share your feedback..."
-                className="w-full h-24 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                rows={4}
+                className="w-full resize-none rounded-lg border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-primary"
               />
             </div>
           </div>
         </ConfirmDialog>
       </div>
     </div>
-  );
-}
-
-// Simple Badge component inline
-function Badge({
-  children,
-  className = "",
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium ${className}`}
-    >
-      {children}
-    </span>
   );
 }

@@ -52,7 +52,7 @@ export function MarketplaceSearch() {
 
     try {
       const res: SearchResponse = await getPublicData(
-        `/listings?q=${encodeURIComponent(q)}&limit=12&sort=newest`
+        `/listings?q=${q}&limit=12&sort=newest`
       );
       if (!res || res.success === false) {
         throw new Error(res?.message || "Search failed. Please try again.");

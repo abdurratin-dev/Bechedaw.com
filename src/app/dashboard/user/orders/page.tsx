@@ -1,13 +1,9 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { getUserData, updateUserData } from "@/lib/actions/api/user/api";
+import { getUserData } from "@/lib/actions/api/user/api";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
-import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import OrderSearch from "./OrderSearch";
 
 interface OrderRow {
   _id: string;
@@ -18,57 +14,57 @@ interface OrderRow {
   createdAt: string;
 }
 
-export default function OrdersPage() {
-  const [orders, setOrders] = useState<OrderRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
-  const [paymentFilter, setPaymentFilter] = useState("");
+/** Shape returned by GET /api/v1/orders. */
+interface OrdersResponse {
+  success?: boolean;
+  data?: OrderRow[];
+  message?: string;
+}
 
-  useEffect(() => {
-    fetchOrders();
-  }, []);
+const MAX_SEARCH_LENGTH = 100;
 
-  async function fetchOrders() {
-    try {
-      const params = new URLSearchParams();
-      if (search) params.set("search", search);
-      if (statusFilter) params.set("status", statusFilter);
-      if (paymentFilter) params.set("paymentStatus", paymentFilter);
-      const response: any = await getUserData(`/orders?${params.toString()}`);
-      setOrders(response.data);
-    } catch (err: any) {
-      setError(err.message || "Failed to load orders");
-    } finally {
-      setLoading(false);
-    }
-  }
+/**
+ * Read and validate the search query from the URL. A repeated parameter
+ * arrives as an array — use the first value.
+ */
+function parseSearch(
+  raw: string | string[] | undefined,
+): string {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return (value ?? "").trim().slice(0, MAX_SEARCH_LENGTH);
+}
 
-  async function handleMarkDelivered(orderId: string) {
-    try {
-      await updateUserData(`/orders/${orderId}/deliver`, {});
-      setOrders((orders) =>
-        orders.map((o) =>
-          o._id === orderId
-            ? { ...o, status: "delivered", paymentStatus: "paid" }
-            : o,
-        ),
-      );
-    } catch (err: any) {
-      setError(err.message || "Failed to mark order as delivered");
-    }
-  }
+/**
+ * My Orders — Server Component.
+ *
+ * Reads the search query from the URL and fetches the authenticated
+ * user's orders from the existing backend API on the server. The
+ * backend receives `?search=` and returns the orders to render; no
+ * orders are fetched or filtered in the browser. Authentication is
+ * forwarded server-side by `getUserData` → `getApi` (session cookie →
+ * Bearer token), so users only ever see their own orders.
+ */
+export default async function OrdersPage({
+  searchParams,
+}: PageProps<"/dashboard/user/orders">) {
+  const rawParams = await searchParams;
+  const search = parseSearch(rawParams.search);
 
-  console.log(orders);
+  let orders: OrderRow[] = [];
+  let error: string | null = null;
 
-  if (loading) {
-    return (
-      <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
-      </div>
+  try {
+    const query = search ? `?search=${encodeURIComponent(search)}` : "";
+    const response: OrdersResponse | null = await getUserData(
+      `/orders${query}`,
     );
+    if (Array.isArray(response?.data)) {
+      orders = response.data;
+    } else {
+      error = response?.message || "Failed to load orders";
+    }
+  } catch (err) {
+    error = err instanceof Error ? err.message : "Failed to load orders";
   }
 
   if (error) {
@@ -92,34 +88,12 @@ export default function OrdersPage() {
       createdAt: o.createdAt,
     };
   });
-  const filteredOrders = mapOrder.filter((o) => {
-    if (search && !o._id.toLowerCase().includes(search.toLowerCase()))
-      return false;
-    if (
-      search &&
-      !o.listingId.title.toLowerCase().includes(search.toLowerCase())
-    )
-      return false;
-    if (statusFilter && o.status !== statusFilter) {
-      return false;
-    }
-    if (paymentFilter && o.paymentStatus !== paymentFilter) return false;
-    return true;
-  });
 
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-900">My Orders</h2>
-        <div className="relative w-full md:w-64">
-          <input
-            type="text"
-            placeholder="Search order ID or product..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full h-9 pl-10 pr-4 rounded-full border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-          />
-        </div>
+        <OrderSearch value={search} />
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4"></div>
@@ -152,14 +126,14 @@ export default function OrdersPage() {
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
-            {filteredOrders.length === 0 ? (
+            {mapOrder.length === 0 ? (
               <tr>
                 <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
                   No orders found.
                 </td>
               </tr>
             ) : (
-              filteredOrders.map((order) => (
+              mapOrder.map((order) => (
                 <tr key={order._id} className="hover:bg-gray-50">
                   <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">
                     {order._id.toUpperCase()}

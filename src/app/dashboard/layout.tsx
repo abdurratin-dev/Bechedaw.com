@@ -14,10 +14,10 @@ export default async function SellerDashboardLayout({
     headers: await headers(), // you need to pass the headers object.
   });
   const role = session?.user.role || "user";
+  const mainRole = role === "seller" && session?.user.sellerStatus === "approved" ? "seller" : role === "admin" ? "admin" : "user";
   const headersList = await headers();
   const pathname = headersList.get("x-pathname")?.split("/");
-  if (!pathname?.includes(role)) redirect(`/dashboard/${role}`);
-  console.log(!pathname?.includes(role));
+  if (!pathname?.includes(mainRole)) redirect(`/dashboard/${mainRole}`);
   return (
     <div className="flex h-screen bg-muted">
       <SidebarProvider>

@@ -16,6 +16,19 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const metadata: Metadata = {
+  title: "Bechedaw.com — Community Buy & Sell Marketplace",
+  description:
+    "Discover great deals from local sellers or list your own items for sale. Bechedaw connects buyers and sellers in one trusted community marketplace.",
+  openGraph: {
+    title: "Bechedaw.com — Community Buy & Sell Marketplace",
+    description:
+      "Discover great deals from local sellers or list your own items for sale. Bechedaw connects buyers and sellers in one trusted community marketplace.",
+    type: "website",
+    siteName: "Bechedaw.com",
+  },
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

@@ -37,7 +37,7 @@ export function PriceFilter({ min, max }: PriceFilterProps) {
     applyFilters({ maxPrice: toPriceParam(committed) })
   );
 
-  const fieldClasses = `h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
+  const fieldClasses = `h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
     isPending ? "opacity-70" : ""
   }`;
 
@@ -46,7 +46,7 @@ export function PriceFilter({ min, max }: PriceFilterProps) {
       <div className="flex flex-col">
         <label
           htmlFor="browse-min-price"
-          className="text-xs font-medium text-gray-600 mb-1"
+          className="text-xs font-medium text-muted-foreground mb-1"
         >
           Min Price
         </label>
@@ -65,7 +65,7 @@ export function PriceFilter({ min, max }: PriceFilterProps) {
       <div className="flex flex-col">
         <label
           htmlFor="browse-max-price"
-          className="text-xs font-medium text-gray-600 mb-1"
+          className="text-xs font-medium text-muted-foreground mb-1"
         >
           Max Price
         </label>

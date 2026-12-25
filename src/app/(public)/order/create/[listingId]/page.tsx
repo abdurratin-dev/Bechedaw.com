@@ -155,8 +155,8 @@ export default function OrderCreationPage({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded-xl" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded-xl" />
       </div>
     );
   }
@@ -203,7 +203,7 @@ export default function OrderCreationPage({
   const total = subtotal + deliveryCharge;
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="min-h-screen bg-muted font-sans text-foreground">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex items-center justify-between mb-6">
           <Button
@@ -223,7 +223,7 @@ export default function OrderCreationPage({
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left: Listing Preview */}
           <div className="lg:col-span-1 space-y-6">
-            <div className="relative aspect-square w-full rounded-xl bg-gray-100 overflow-hidden">
+            <div className="relative aspect-square w-full rounded-xl bg-muted overflow-hidden">
               <img
                 src={listing.images?.[0] || "/placeholder.svg"}
                 alt={listing.title}
@@ -232,36 +232,36 @@ export default function OrderCreationPage({
             </div>
 
             <div className="p-6">
-              <h1 className="text-xl font-bold text-gray-900 mb-2">
+              <h1 className="text-xl font-bold text-foreground mb-2">
                 {listing.title}
               </h1>
-              <p className="text-sm text-gray-600 line-clamp-2">
+              <p className="text-sm text-muted-foreground line-clamp-2">
                 {listing.description}
               </p>
 
               <div className="mt-4 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium">
+                <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-sm font-medium">
                   {listing.sellerId?.name?.charAt(0) || "U"}
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-gray-900">
+                  <p className="text-sm font-medium text-foreground">
                     {listing.sellerId?.name}
                   </p>
-                  <p className="text-xs text-gray-500">{listing.location}</p>
+                  <p className="text-xs text-muted-foreground">{listing.location}</p>
                 </div>
               </div>
 
-              <div className="mt-4 p-4 rounded-xl bg-white border border-gray-200">
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mb-2">
+              <div className="mt-4 p-4 rounded-xl bg-card border border-border">
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">
                   Price
                 </p>
-                <p className="text-2xl font-bold text-gray-900">
+                <p className="text-2xl font-bold text-foreground">
                   ${listing.price}
                 </p>
-                <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mt-2">
+                <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-2">
                   Condition
                 </p>
-                <p className="text-sm text-gray-900">
+                <p className="text-sm text-foreground">
                   {listing.condition?.charAt(0).toUpperCase() +
                     listing.condition?.slice(1)}
                 </p>
@@ -271,21 +271,21 @@ export default function OrderCreationPage({
 
           {/* Right: Order Form */}
           <div className="lg:col-span-2">
-            <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8">
+            <div className="bg-card border border-border rounded-xl shadow-sm p-8">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 mb-6">
                 <div>
-                  <h2 className="text-lg font-bold text-gray-900">
+                  <h2 className="text-lg font-bold text-foreground">
                     Order Information
                   </h2>
-                  <p className="text-sm text-gray-600">
+                  <p className="text-sm text-muted-foreground">
                     Fill in your delivery details below
                   </p>
                 </div>
                 <div className="text-right">
-                  <span className="text-sm font-medium text-gray-500">
+                  <span className="text-sm font-medium text-muted-foreground">
                     Order Total
                   </span>
-                  <p className="text-lg font-bold text-gray-900">
+                  <p className="text-lg font-bold text-foreground">
                     ${total.toFixed(2)}
                   </p>
                 </div>
@@ -295,7 +295,7 @@ export default function OrderCreationPage({
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       Full Name
                     </label>
                     <input
@@ -304,23 +304,23 @@ export default function OrderCreationPage({
                       onChange={(e) =>
                         handleInputChange("fullName", e.target.value)
                       }
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       Email
                     </label>
                     <input
                       type="email"
                       value={user.email}
                       readOnly
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm bg-muted focus:ring-2 focus:ring-[#117A66] outline-none"
                     />
                   </div>
                   <div className="space-y-3">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       Phone Number
                     </label>
                     <input
@@ -330,12 +330,12 @@ export default function OrderCreationPage({
                         handleInputChange("phone", e.target.value)
                       }
                       placeholder="+880 1xxx xxxxxx"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
                   <div className="space-y-3 md:col-span-2">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       Street Address
                     </label>
                     <input
@@ -345,12 +345,12 @@ export default function OrderCreationPage({
                         handleInputChange("street", e.target.value)
                       }
                       placeholder="House, Road, Area"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
                   <div className="space-y-3 md:col-span-1 lg:col-span-1">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       City
                     </label>
                     <input
@@ -360,12 +360,12 @@ export default function OrderCreationPage({
                         handleInputChange("city", e.target.value)
                       }
                       placeholder="Dhaka"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
                   <div className="space-y-3 md:col-span-1 lg:col-span-1">
-                    <label className="block text-sm font-medium text-gray-700">
+                    <label className="block text-sm font-medium text-foreground/80">
                       Postal Code (optional)
                     </label>
                     <input
@@ -375,13 +375,13 @@ export default function OrderCreationPage({
                         handleInputChange("postalCode", e.target.value)
                       }
                       placeholder="1212"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                      className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-3 md:col-span-2">
-                  <label className="block text-sm font-medium text-gray-700">
+                  <label className="block text-sm font-medium text-foreground/80">
                     Additional Instructions (optional)
                   </label>
                   <textarea
@@ -394,33 +394,33 @@ export default function OrderCreationPage({
                     }
                     placeholder="Any special delivery instructions..."
                     rows={3}
-                    className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                    className="w-full h-24 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                   />
                 </div>
 
-                <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mt-8">
-                  <h3 className="text-sm font-semibold text-gray-900 mb-4">
+                <div className="bg-card border border-border rounded-xl shadow-sm p-6 mt-8">
+                  <h3 className="text-sm font-semibold text-foreground mb-4">
                     Order Summary
                   </h3>
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         Listing Price
                       </span>
-                      <span className="text-sm font-medium text-gray-900">
+                      <span className="text-sm font-medium text-foreground">
                         ${subtotal?.toFixed(2)}
                       </span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-sm text-gray-600">
+                      <span className="text-sm text-muted-foreground">
                         Delivery Charge
                       </span>
-                      <span className="text-sm font-medium text-gray-900">
+                      <span className="text-sm font-medium text-foreground">
                         ${deliveryCharge?.toFixed(2)}
                       </span>
                     </div>
-                    <div className="flex justify-between pt-2 border-t border-gray-100">
-                      <span className="text-sm font-bold text-gray-900">
+                    <div className="flex justify-between pt-2 border-t border-border/70">
+                      <span className="text-sm font-bold text-foreground">
                         Total
                       </span>
                       <span className="text-lg font-bold text-[#117A66]">

@@ -90,8 +90,8 @@ export default function ProfilePage() {
   // if (loading) {
   //   return (
   //     <div className="flex flex-col items-center justify-center py-20 text-center">
-  //       <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-  //       <div className="h-96 animate-pulse bg-gray-200 rounded" />
+  //       <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+  //       <div className="h-96 animate-pulse bg-muted rounded" />
   //     </div>
   //   );
   // }
@@ -120,15 +120,15 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6 max-w-2xl mx-auto">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h2 className="text-xl font-bold text-foreground mb-6">
           Profile Settings
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Profile Image */}
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Profile Image
             </label>
             <div className="flex flex-col gap-4">
@@ -149,8 +149,8 @@ export default function ProfilePage() {
                   </div>
                 )}
                 {!files && (
-                  <div className="relative aspect-square w-full rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center hover:border-gray-400 hover:bg-gray-50 cursor-pointer group">
-                    <Upload className="h-6 w-6 text-gray-400 group-hover:text-gray-600" />
+                  <div className="relative aspect-square w-full rounded-xl border-2 border-dashed border-input flex items-center justify-center hover:border-gray-400 hover:bg-muted cursor-pointer group">
+                    <Upload className="h-6 w-6 text-muted-foreground/70 group-hover:text-muted-foreground" />
                     <input
                       type="file"
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
@@ -164,7 +164,7 @@ export default function ProfilePage() {
 
           {/* Name */}
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-foreground">
               Full Name
             </label>
             <input
@@ -172,13 +172,13 @@ export default function ProfilePage() {
               placeholder="Full name"
               value={profile.name}
               onChange={(e) => updateField("name", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
             />
           </div>
 
           {/* Email (read-only) */}
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-foreground">
               Email
             </label>
             <input
@@ -186,16 +186,16 @@ export default function ProfilePage() {
               placeholder="Email"
               value={profile.email}
               readOnly
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-500 bg-gray-50"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm text-muted-foreground bg-muted"
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-xs text-muted-foreground mt-1">
               Email changes must be done through account settings.
             </p>
           </div>
 
           {/* Phone */}
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-foreground">
               Phone Number
             </label>
             <input
@@ -203,20 +203,20 @@ export default function ProfilePage() {
               placeholder="Phone number"
               value={profile.phone || ""}
               onChange={(e) => updateField("phone", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
             />
           </div>
 
           {/* Address */}
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-gray-900">
+            <label className="block text-sm font-medium text-foreground">
               Address
             </label>
             <textarea
               placeholder="Address"
               value={profile.address || ""}
               onChange={(e) => updateField("address", e.target.value)}
-              className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-24 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
             />
           </div>
 
@@ -235,28 +235,28 @@ export default function ProfilePage() {
       </div>
 
       {/* Account Info (Read-only) */}
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-4">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-foreground mb-4">
           Account Information
         </h3>
         <div className="space-y-3">
-          <div className="flex justify-between items-center p-3 rounded-lg bg-gray-50 border border-gray-100">
-            <span className="text-sm text-gray-600">Role</span>
-            <span className="text-sm font-medium text-gray-900 capitalize">
+          <div className="flex justify-between items-center p-3 rounded-lg bg-muted border border-border/70">
+            <span className="text-sm text-muted-foreground">Role</span>
+            <span className="text-sm font-medium text-foreground capitalize">
               {profile.role}
             </span>
           </div>
-          <div className="flex justify-between items-center p-3 rounded-lg bg-gray-50 border border-gray-100">
-            <span className="text-sm text-gray-600">Seller Status</span>
+          <div className="flex justify-between items-center p-3 rounded-lg bg-muted border border-border/70">
+            <span className="text-sm text-muted-foreground">Seller Status</span>
             <span
               className={`text-xs font-medium px-2 py-1 rounded-full capitalize`}
             >
               {profile.sellerStatus || "user"}
             </span>
           </div>
-          <div className="flex justify-between items-center p-3 rounded-lg bg-gray-50 border border-gray-100">
-            <span className="text-sm text-gray-600">Member Since</span>
-            <span className="text-sm font-medium text-gray-900">
+          <div className="flex justify-between items-center p-3 rounded-lg bg-muted border border-border/70">
+            <span className="text-sm text-muted-foreground">Member Since</span>
+            <span className="text-sm font-medium text-foreground">
               {new Date(profile.createdAt).toLocaleDateString()}
             </span>
           </div>
@@ -269,5 +269,5 @@ export default function ProfilePage() {
 function getStatusClass(status: string | undefined): string {
   if (status === "approved") return "bg-green-100 text-green-700";
   if (status === "pending") return "bg-yellow-100 text-yellow-700";
-  return "bg-gray-100 text-gray-600";
+  return "bg-muted text-muted-foreground";
 }

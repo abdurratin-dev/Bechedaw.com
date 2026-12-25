@@ -2,9 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getUserData } from "@/lib/actions/api/user/api";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
+import ReviewsSkeleton from "@/components/skeleton/user-Dashboard/review";
 
  export interface ReviewRow {
   _id: string;
@@ -43,10 +42,7 @@ export default function ReviewsPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
-      </div>
+      <ReviewsSkeleton />
     );
   }
 
@@ -63,15 +59,15 @@ export default function ReviewsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-bold text-gray-900">My Reviews</h2>
+      <h2 className="text-xl font-bold text-foreground">My Reviews</h2>
 
       {reviews.length === 0 ? (
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400 mx-auto mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-8 text-center">
+          <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center text-muted-foreground/70 mx-auto mb-4">
             ★
           </div>
-          <h3 className="text-lg font-medium text-gray-900">No reviews yet</h3>
-          <p className="text-sm text-gray-500 mt-2">
+          <h3 className="text-lg font-medium text-foreground">No reviews yet</h3>
+          <p className="text-sm text-muted-foreground mt-2">
             Reviews unlock after order delivery. Share your feedback once you
             receive your items.
           </p>
@@ -81,22 +77,22 @@ export default function ReviewsPage() {
           {reviews.map((review) => (
             <div
               key={review._id}
-              className="bg-white border border-gray-200 rounded-xl shadow-sm p-6"
+              className="bg-card border border-border rounded-xl shadow-sm p-6"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-gray-100 flex items-center justify-center text-sm font-medium text-gray-500">
+                <div className="w-12 h-12 rounded-lg bg-muted flex items-center justify-center text-sm font-medium text-muted-foreground">
                   IMG
                 </div>
                 <div className="flex-1">
                   <div className="flex justify-between items-start">
-                    <h4 className="text-sm font-medium text-gray-900">
+                    <h4 className="text-sm font-medium text-foreground">
                       {review.listingId.title}
                     </h4>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                       {new Date(review.createdAt).toLocaleDateString()}
                     </p>
                   </div>
-                  <p className="text-sm text-gray-600 mt-2">
+                  <p className="text-sm text-muted-foreground mt-2">
                     {review.sellerId.name}
                   </p>
                   <div className="flex items-center gap-1 mt-2">
@@ -110,7 +106,7 @@ export default function ReviewsPage() {
                     ))}
                   </div>
                   {review.comment && (
-                    <p className="text-sm text-gray-700 mt-2 italic">
+                    <p className="text-sm text-foreground/80 mt-2 italic">
                       "{review.comment}"
                     </p>
                   )}

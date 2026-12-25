@@ -16,7 +16,7 @@ export default function BrowseError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="min-h-screen bg-muted font-sans text-foreground">
       <div className="flex flex-col items-center justify-center py-20 text-center">
         <EmptyState
           title="Failed to load listings"

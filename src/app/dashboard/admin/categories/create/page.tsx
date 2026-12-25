@@ -67,25 +67,25 @@ export default function CreateCategoryPage() {
 
   return (
     <div className="flex flex-col gap-6 max-w-3xl mx-auto">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
         <div className="flex items-center gap-3 mb-6">
           <Link
             href="/dashboard/admin/categories"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-gray-200 text-gray-500 hover:bg-gray-50"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-muted-foreground hover:bg-muted"
             aria-label="Back to categories"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
-          <h2 className="text-xl font-bold text-gray-900">Create Category</h2>
+          <h2 className="text-xl font-bold text-foreground">Create Category</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label htmlFor="category-name" className="text-sm font-medium text-gray-900">
+              <label htmlFor="category-name" className="text-sm font-medium text-foreground">
                 Name <span className="text-red-500">*</span>
               </label>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-muted-foreground/70">
                 {name.length}/{NAME_MAX}
               </span>
             </div>
@@ -96,17 +96,17 @@ export default function CreateCategoryPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={NAME_MAX}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <label htmlFor="category-description" className="text-sm font-medium text-gray-900">
+              <label htmlFor="category-description" className="text-sm font-medium text-foreground">
                 Description
               </label>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-muted-foreground/70">
                 {description.length}/{DESCRIPTION_MAX}
               </span>
             </div>
@@ -116,13 +116,13 @@ export default function CreateCategoryPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               maxLength={DESCRIPTION_MAX}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-32 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Image</label>
-            <p className="text-xs text-gray-500">Optional cover image for the category (one image).</p>
+            <label className="text-sm font-medium text-foreground">Image</label>
+            <p className="text-xs text-muted-foreground">Optional cover image for the category (one image).</p>
             <ImageUploader
               value={images}
               maxFiles={1}
@@ -132,13 +132,13 @@ export default function CreateCategoryPage() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Status</label>
-            <label className="flex items-center gap-2 text-sm text-gray-700">
+            <label className="text-sm font-medium text-foreground">Status</label>
+            <label className="flex items-center gap-2 text-sm text-foreground/80">
               <input
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-[#117A66] focus:ring-[#117A66]"
+                className="h-4 w-4 rounded border-input text-[#117A66] focus:ring-[#117A66]"
               />
               Active — visible to sellers and buyers
             </label>

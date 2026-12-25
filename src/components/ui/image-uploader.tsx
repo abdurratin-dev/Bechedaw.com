@@ -69,9 +69,9 @@ export function ImageUploader({
         ))}
         {files.length < maxFiles && (
           <div
-            className="relative aspect-square w-full rounded-xl border-2 border-dashed border-gray-300 flex items-center justify-center hover:border-gray-400 hover:bg-gray-50 cursor-pointer group"
+            className="relative aspect-square w-full rounded-xl border-2 border-dashed border-input flex items-center justify-center hover:border-gray-400 hover:bg-muted cursor-pointer group"
           >
-            <Upload className="h-6 w-6 text-gray-400 group-hover:text-gray-600" />
+            <Upload className="h-6 w-6 text-muted-foreground/70 group-hover:text-muted-foreground" />
             <input
               type="file"
               accept={accept}

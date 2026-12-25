@@ -13,7 +13,7 @@ export function LoadingSkeleton({
 }) {
   return (
     <div
-      className={cn("animate-pulse bg-gray-200 rounded", className)}
+      className={cn("animate-pulse bg-muted rounded", className)}
       style={{ width, height, borderRadius }}
     />
   );

@@ -33,7 +33,7 @@ export function ListingGrid({ listings, meta }: ListingGridProps) {
         title="No listings found"
         description="Try adjusting your search or filter criteria."
         icon={
-          <div className="h-16 w-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+          <div className="h-16 w-16 rounded-full bg-muted flex items-center justify-center text-muted-foreground/70">
             🔍
           </div>
         }
@@ -51,10 +51,10 @@ export function ListingGrid({ listings, meta }: ListingGridProps) {
   return (
     <>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-lg font-bold text-gray-900">
+        <h2 className="text-lg font-bold text-foreground">
           {meta.total} listing{meta.total !== 1 ? "s" : ""} found
         </h2>
-        <p className="text-sm text-gray-600">
+        <p className="text-sm text-muted-foreground">
           Page {meta.page} of {totalPages}
         </p>
       </div>
@@ -67,61 +67,71 @@ export function ListingGrid({ listings, meta }: ListingGridProps) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {listings.map((listing) => (
-            <div
+            <Link
               key={listing._id}
-              className="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition-shadow group"
+              href={`/browse/${listing._id}`}
+              className="group block h-full"
             >
-              <div className="aspect-square w-full rounded-t-xl bg-gray-100 overflow-hidden relative">
-                <img
-                  src={listing.images?.[0] || "/placeholder.svg"}
-                  alt={listing.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-                />
-                <div className="absolute top-2 right-2">
-                  <StatusBadge status={listing.status} />
-                </div>
-                {listing.isFeatured && (
-                  <div className="absolute top-2 left-2 bg-blue-100 text-blue-700 text-xs px-2 py-1 rounded">
-                    Featured
+              <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-[#117A66]/50 hover:shadow-md">
+                {/* Product Image */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={listing.images?.[0] || "/placeholder.svg"}
+                    alt={listing.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+
+                  <div className="absolute right-2 top-2">
+                    <StatusBadge status={listing.status} />
                   </div>
-                )}
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#117A66] truncate">
+
+                  {listing.isFeatured && (
+                    <span className="absolute left-2 top-2 rounded-md bg-[#117A66] px-2 py-1 text-xs font-medium text-white">
+                      Featured
+                    </span>
+                  )}
+                </div>
+
+                {/* Product Information */}
+                <div className="flex flex-1 flex-col p-3 sm:p-4">
+                  <h3 className="line-clamp-1 text-sm font-semibold text-foreground transition-colors group-hover:text-[#117A66] sm:text-base">
                     {listing.title}
                   </h3>
-                </div>
-                <p className="text-sm text-gray-600 line-clamp-2 mb-3">
-                  {listing.description}
-                </p>
-                <div className="flex items-center gap-4 mb-3">
-                  <span className="text-lg font-bold text-gray-900">
-                    ${listing.price}
-                  </span>
-                  <span className="text-xs font-medium text-gray-500">
-                    {listing.condition.charAt(0).toUpperCase() +
-                      listing.condition.slice(1)}
-                  </span>
-                  <span className="text-xs font-medium text-gray-500">
-                    {listing.location}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-xs text-gray-500">
-                    {listing.views} views
-                  </span>
-                  <Link
-                    href={`/browse/${listing._id}`}
-                    className="text-sm font-medium text-[#117A66] hover:text-[#117A66]/80 hover:underline"
-                  >
-                    View Details
-                  </Link>
+
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground sm:text-sm">
+                    {listing.description}
+                  </p>
+
+                  <div className="mt-3">
+                    <p className="text-lg font-bold text-[#117A66]">
+                      ${listing.price}
+                    </p>
+                  </div>
+
+                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 mt-3">
+                    <span className="truncate text-xs text-muted-foreground">
+                      {listing.location}
+                    </span>
+
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {listing.views} views
+                    </span>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between">
+                    <span className="text-xs capitalize text-muted-foreground">
+                      {listing.condition}
+                    </span>
+
+                    <span className="text-sm font-medium text-[#117A66] transition-colors group-hover:underline">
+                      View Details →
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       )}

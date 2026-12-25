@@ -1,45 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { authClient } from "@/lib/auth-client";
+import { useState } from "react";
 import Link from "next/link";
 import { MainNavbarPopover } from "../popover/mainNavber";
+import ThemeToggle from "../ui/themeToggle";
 
 const Navbar = () => {
-  const [searchQuery, setSearchQuery] = useState("");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [userRole, setUserRole] = useState<string | null>(null);
-  const router = useRouter();
-
-  useEffect(() => {
-    const checkSession = async () => {
-      const { data } = await authClient.getSession();
-      setIsAuthenticated(!!data?.session);
-      setUserRole(data != null && data.user ? (data.user as any).role : null);
-    };
-    checkSession();
-  }, []);
-
-  const handleLogout = async () => {
-    await authClient.signOut();
-    setIsAuthenticated(false);
-    setUserRole(null);
-    router.push("/");
-    router.refresh();
-  };
-
-  const getDashboardPath = () => {
-    if (userRole === "admin") return "/dashboard/admin";
-    if (userRole === "seller") return "/dashboard/seller";
-    return "/dashboard/user";
-  };
-
-  const handleDashboardClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    router.push(getDashboardPath());
-  };
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -48,17 +15,24 @@ const Navbar = () => {
     { label: "Contact", href: "/contact" },
   ];
 
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
-    <nav className="w-full bg-white border-b border-gray-200 shadow-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        {/* ── Logo ── */}
-        <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#117A66] text-white">
+    <nav className="w-full border-b border-border bg-card">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
+
+        {/* Logo */}
+        <Link
+          href="/"
+          onClick={closeMobileMenu}
+          className="flex shrink-0 items-center gap-2"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#117A66] text-white">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
               viewBox="0 0 24 24"
-              strokeWidth={2}
+              strokeWidth={1.8}
               stroke="currentColor"
               className="h-5 w-5"
             >
@@ -66,26 +40,28 @@ const Navbar = () => {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993
-                   1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125
-                   1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1
-                   5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625
-                   10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5
-                   0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
+                1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125
+                1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0
+                1 5.513 7.5h12.974c.576 0 1.059.435
+                1.119 1.007ZM8.625 10.5a.375.375 0 1
+                1-.75 0 .375.375 0 0 1 .75 0Zm7.5
+                0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
               />
             </svg>
           </span>
-          <span className="text-xl font-bold tracking-tight text-[#117A66]">
-            bechedaw<span className="text-[#117A66]">.</span>com
+
+          <span className="text-lg font-bold tracking-tight text-[#117A66] sm:text-xl">
+            bechedaw.com
           </span>
         </Link>
 
-        {/* ── Desktop Nav Links ── */}
-        <ul className="hidden items-center gap-6 md:flex">
+        {/* Desktop Navigation */}
+        <ul className="hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => (
-            <li key={link.label}>
+            <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-gray-700 transition-colors hover:text-[#117A66]"
+                className="rounded-lg px-3 py-2 text-sm font-medium text-foreground/75 transition-colors duration-200 hover:bg-[#117A66]/5 hover:text-[#117A66]"
               >
                 {link.label}
               </Link>
@@ -93,58 +69,81 @@ const Navbar = () => {
           ))}
         </ul>
 
-        {/* ── Right Section ── */}
-        <div className="hidden items-center gap-4 md:flex">
+        {/* Desktop Actions */}
+        <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <MainNavbarPopover />
         </div>
 
-        {/* ── Mobile Hamburger ── */}
-        <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="inline-flex items-center justify-center rounded-md p-2 text-gray-600 md:hidden"
-          aria-label="Toggle menu"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            className="h-6 w-6"
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle />
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-foreground transition-colors hover:border-[#117A66]/40 hover:bg-[#117A66]/5 hover:text-[#117A66] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#117A66]"
           >
             {mobileMenuOpen ? (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M6 18 18 6M6 6l12 12"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.8}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18 18 6M6 6l12 12"
+                />
+              </svg>
             ) : (
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
-              />
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.8}
+                stroke="currentColor"
+                className="h-5 w-5"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 7h16M4 12h16M4 17h16"
+                />
+              </svg>
             )}
-          </svg>
-        </button>
+          </button>
+        </div>
       </div>
 
-      {/* ── Mobile Menu ── */}
+      {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <div className="border-t border-gray-100 bg-white px-4 pb-4 pt-2 md:hidden">
-          <ul className="space-y-3">
+        <div
+          id="mobile-navigation"
+          className="border-t border-border bg-card px-4 py-4 shadow-sm lg:hidden sm:px-6"
+        >
+          <ul className="space-y-1">
             {navLinks.map((link) => (
-              <li key={link.label}>
+              <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block text-sm font-medium text-gray-700 hover:text-[#117A66]"
+                  onClick={closeMobileMenu}
+                  className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-foreground/80 transition-colors hover:bg-[#117A66]/5 hover:text-[#117A66]"
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="mt-4 space-y-3">
+
+          {/* Mobile Profile / Auth */}
+          <div className="mt-4 border-t border-border pt-4">
             <MainNavbarPopover />
           </div>
         </div>

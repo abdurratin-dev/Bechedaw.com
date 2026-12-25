@@ -110,8 +110,8 @@ export default function SalesPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -130,32 +130,32 @@ export default function SalesPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">My Sales</h2>
+        <h2 className="text-xl font-bold text-foreground">My Sales</h2>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Order ID
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Buyer
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Product
               </th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">
+              <th className="px-4 py-3 text-right text-sm font-medium text-foreground">
                 Amount
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Order Status
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Payment Status
               </th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-right text-sm font-medium text-muted-foreground">
                 Actions
               </th>
             </tr>
@@ -163,23 +163,23 @@ export default function SalesPage() {
           <tbody className="divide-y divide-gray-100">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                   No sales found.
                 </td>
               </tr>
             ) : (
               orders.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">
+                <tr key={order.id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">
                     {order.id}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
+                  <td className="px-4 py-3 text-sm text-muted-foreground">
                     {order.buyerName}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">
                     {order.listingTitle}
                   </td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">
                     ${order.amount}
                   </td>
                   <td className="px-4 py-3 text-sm">

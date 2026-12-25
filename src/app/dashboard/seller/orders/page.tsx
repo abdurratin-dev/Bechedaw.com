@@ -39,8 +39,8 @@ export default function PurchasesPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -55,38 +55,38 @@ export default function PurchasesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h2 className="text-xl font-bold text-gray-900">My Purchases</h2>
+      <h2 className="text-xl font-bold text-foreground">My Purchases</h2>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Payment</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order ID</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Seller</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Product</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-foreground">Amount</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Payment</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {purchases.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                   No purchases found.
                 </td>
               </tr>
             ) : (
               purchases.map((order) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order.id}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.sellerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{order.listingTitle}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
+                <tr key={order.id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">{order.id}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{order.sellerName}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">{order.listingTitle}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(order.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))
             )}

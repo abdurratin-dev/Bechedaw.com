@@ -63,7 +63,7 @@ export function Pagination({ meta }: { meta: BrowseMeta }) {
           entry === "…" ? (
             <span
               key={`ellipsis-${index}`}
-              className="px-2 py-1 text-sm text-gray-500 select-none"
+              className="px-2 py-1 text-sm text-muted-foreground select-none"
               aria-hidden="true"
             >
               …
@@ -95,7 +95,7 @@ export function Pagination({ meta }: { meta: BrowseMeta }) {
         </Button>
       </div>
 
-      <div className="text-sm text-gray-600">
+      <div className="text-sm text-muted-foreground">
         Page {currentPage} of {totalPages} &nbsp;|&nbsp; {meta.total} total
         listings
       </div>

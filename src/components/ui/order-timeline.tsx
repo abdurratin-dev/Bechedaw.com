@@ -22,7 +22,7 @@ export function OrderTimeline({ steps }: OrderTimelineProps) {
               {step.completed ? (
                 <div className="h-full bg-[#117A66]" />
               ) : (
-                <div className="h-full bg-gray-200" />
+                <div className="h-full bg-muted" />
               )}
             </div>
           )}
@@ -31,7 +31,7 @@ export function OrderTimeline({ steps }: OrderTimelineProps) {
           <div className={`z-10 flex items-center justify-center ${
             step.completed
               ? "w-8 h-8 rounded-full bg-[#117A66] text-white shadow-sm"
-              : "w-8 h-8 rounded-full border-2 border-gray-200 bg-white text-gray-400"
+              : "w-8 h-8 rounded-full border-2 border-border bg-card text-muted-foreground/70"
           }`}>
             {step.completed ? "✓" : String.fromCharCode(65 + index)}
           </div>
@@ -39,10 +39,10 @@ export function OrderTimeline({ steps }: OrderTimelineProps) {
           {/* Step content */}
           <div className="flex-1">
             <p className={`text-sm font-medium ${
-              step.completed ? "text-gray-900" : "text-gray-500"
+              step.completed ? "text-foreground" : "text-muted-foreground"
             }`}>{step.label}</p>
             {step.date && (
-              <p className="text-xs text-gray-400 mt-0.5">
+              <p className="text-xs text-muted-foreground/70 mt-0.5">
                 {new Date(step.date).toLocaleString()}
               </p>
             )}

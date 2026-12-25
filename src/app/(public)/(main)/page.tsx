@@ -77,7 +77,7 @@ export default async function HomePage() {
   }));
 
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900">
+    <div className="min-h-screen bg-card font-sans text-foreground">
       <HeroSection items={heroItems} />
       <MarketplaceSearch />
       <PopularCategories categories={categories} error={categoriesError} />

@@ -38,7 +38,7 @@ export function DataTable<T extends Record<string, any>>({
         <TableHeader>
           <TableRow>
             {columns.map((col) => (
-              <TableHead key={col.key} className="cursor-pointer hover:bg-gray-50" onClick={() => {
+              <TableHead key={col.key} className="cursor-pointer hover:bg-muted" onClick={() => {
                 if (sortField === col.key) {
                   setSortDirection(sortDirection === "asc" ? "desc" : "asc");
                 } else {
@@ -58,7 +58,7 @@ export function DataTable<T extends Record<string, any>>({
         </TableHeader>
         <TableBody>
           {sortedData.map((row) => (
-            <TableRow key={row[rowKey]} onClick={() => onRowClick?.(row)} className="cursor-pointer hover:bg-gray-50">
+            <TableRow key={row[rowKey]} onClick={() => onRowClick?.(row)} className="cursor-pointer hover:bg-muted">
               {columns.map((col) => (
                 <TableCell key={col.key}>{col.cell(row)}</TableCell>
               ))}

@@ -27,12 +27,12 @@ export function DashboardHeader() {
   };
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center justify-between px-6 border-b border-gray-200 bg-white">
+    <header className="sticky top-0 z-40 flex h-16 items-center justify-between px-6 border-b border-border bg-card">
       <div className="flex items-center gap-4">
-        <button className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md">
+        <button className="lg:hidden p-2 text-muted-foreground hover:bg-muted rounded-md">
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="text-lg font-bold text-gray-900">{user?.role === "admin" ? "Admin Dashboard" : user?.role === "seller"? "Seller Dashboard" : "Buyer Dashboard"}</h1>
+        <h1 className="text-lg font-bold text-foreground">{user?.role === "admin" ? "Admin Dashboard" : user?.role === "seller"? "Seller Dashboard" : "Buyer Dashboard"}</h1>
       </div>
 
       <div className="flex items-center gap-6">
@@ -40,7 +40,7 @@ export function DashboardHeader() {
         <div className="relative">
           <button
             onClick={() => setUserMenuOpen(!userMenuOpen)}
-            className="flex items-center gap-2 px-3 py-2 rounded-full bg-gray-50 text-gray-700 hover:bg-gray-200"
+            className="flex items-center gap-2 px-3 py-2 rounded-full bg-muted text-foreground/80 hover:bg-muted"
           >
             <Avatar>
               <AvatarImage
@@ -53,12 +53,12 @@ export function DashboardHeader() {
           </button>
 
           {userMenuOpen && (
-            <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-2 z-50">
+            <div className="absolute right-0 mt-2 w-48 bg-card border border-border rounded-lg shadow-lg py-2 z-50">
               <button
                 onClick={() => setUserMenuOpen(false)}
-                className="flex w-full items-center gap-3 px-4 py-2 text-sm text-gray-600 hover:bg-gray-100"
+                className="flex w-full items-center gap-3 px-4 py-2 text-sm text-muted-foreground hover:bg-muted"
               >
-                <Link href={`/dashboard/${user?.role}/profile`} className="flex w-full items-center gap-3 text-sm text-gray-600 hover:bg-gray-100">
+                <Link href={`/dashboard/${user?.role}/profile`} className="flex w-full items-center gap-3 text-sm text-muted-foreground hover:bg-muted">
                   <UserIcon className="h-4 w-4" />
                   <span>Profile</span>
                 </Link>

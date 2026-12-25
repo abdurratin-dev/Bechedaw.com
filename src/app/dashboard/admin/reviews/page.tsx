@@ -64,8 +64,8 @@ export default function ReviewsPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -81,33 +81,33 @@ export default function ReviewsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">Manage Reviews</h2>
+        <h2 className="text-xl font-bold text-foreground">Manage Reviews</h2>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Reviewer</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Rating</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Listing</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Comment</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Reviewer</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Rating</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Seller</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Listing</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Comment</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-muted-foreground">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {reviews.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                   No reviews found.
                 </td>
               </tr>
             ) : (
               reviews.map((review) => (
-                <tr key={review.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{review.reviewerName}</td>
+                <tr key={review.id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground">{review.reviewerName}</td>
                   <td className="px-4 py-3 text-sm">
                     <div className="flex items-center gap-1">
                       {[1, 2, 3, 4, 5].map((star) => (
@@ -120,10 +120,10 @@ export default function ReviewsPage() {
                       ))}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{review.sellerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{review.listingTitle}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[200px]">{review.comment}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(review.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{review.sellerName}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">{review.listingTitle}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate max-w-[200px]">{review.comment}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(review.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-3 text-right">
                     <Button size="sm" variant="outline" onClick={() => handleRemove(review.id, review.listingTitle)}>
                       Remove

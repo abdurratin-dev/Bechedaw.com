@@ -30,10 +30,17 @@ export interface ParsedFilters {
 interface BrowseFiltersProps {
   categories: Category[];
   filters: ParsedFilters;
+  /**
+   * "sidebar"  — desktop sticky rail (rendered by the page directly)
+   * "sheet"    — content inside the mobile bottom sheet (search is
+   *              rendered inline on mobile, so it is skipped there to
+   *              avoid a duplicate control)
+   */
+  variant?: "sidebar" | "sheet";
 }
 
 /**
- * Filter sidebar. Every control writes to the URL through
+ * Filter panel. Every control writes to the URL through
  * `useFilterNavigation`; this panel only composes them and provides the
  * Clear Filters action (which removes every filter parameter at once and
  * resets pagination).
@@ -41,6 +48,7 @@ interface BrowseFiltersProps {
 export default function BrowseFilters({
   categories,
   filters,
+  variant = "sidebar",
 }: BrowseFiltersProps) {
   const { applyFilters, isPending } = useFilterNavigation();
 
@@ -65,37 +73,45 @@ export default function BrowseFilters({
       filters.sort !== "newest"
   );
 
-  return (
-    <aside className="w-full md:w-72 lg:w-80 shrink-0">
-      <div
-        aria-busy={isPending}
-        className={`bg-white border border-gray-200 rounded-xl shadow-sm p-6 sticky top-4 transition-opacity ${
-          isPending ? "opacity-70" : ""
-        }`}
-      >
-        <h2 className="text-sm font-semibold text-gray-800 mb-4">
-          Filter Products
+  const panel = (
+    <div
+      aria-busy={isPending}
+      className={`rounded-xl border border-border bg-card p-5 shadow-e1 transition-opacity sm:p-6 ${
+        isPending ? "opacity-70" : ""
+      } ${variant === "sidebar" ? "lg:sticky lg:top-24" : ""}`}
+    >
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          {variant === "sheet" ? "Filters" : "Filter products"}
         </h2>
-
-        <div className="flex flex-col gap-4">
-          <BrowseSearch value={filters.q} />
-          <CategoryFilter categories={categories} value={filters.categoryId} />
-          <ConditionFilter value={filters.condition} />
-          <LocationFilter value={filters.location} />
-          <PriceFilter min={filters.minPrice} max={filters.maxPrice} />
-          <SortFilter value={filters.sort} />
-
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full mt-2"
-            onClick={clearFilters}
-            disabled={isPending || !hasActiveFilters}
-          >
-            Clear Filters
-          </Button>
-        </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={clearFilters}
+          disabled={isPending || !hasActiveFilters}
+          className="text-[#117A66] disabled:text-muted-foreground"
+        >
+          Clear all
+        </Button>
       </div>
+
+      <div className="flex flex-col gap-4">
+        {variant === "sheet" && <BrowseSearch value={filters.q} id="browse-search-sheet" />}
+        <CategoryFilter categories={categories} value={filters.categoryId} />
+        <ConditionFilter value={filters.condition} />
+        <LocationFilter value={filters.location} />
+        <PriceFilter min={filters.minPrice} max={filters.maxPrice} />
+        <SortFilter value={filters.sort} />
+      </div>
+    </div>
+  );
+
+  if (variant === "sheet") return panel;
+
+  return (
+    <aside className="hidden w-full lg:block">
+      <div className="flex flex-col gap-4">{panel}</div>
     </aside>
   );
 }

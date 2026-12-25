@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ImageIcon } from "lucide-react";
-import { formatCondition, type Listing } from "./types";
+import { StatusBadge } from "../ui/status-badge";
+import { Listing } from "./types";
 
 /**
  * Shared listing card used by the home page featured grid and the
@@ -8,51 +8,68 @@ import { formatCondition, type Listing } from "./types";
  */
 export function ListingCard({ listing }: { listing: Listing }) {
   return (
-    <article className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-gray-200 hover:shadow-md">
-      <Link href={`/browse/${listing._id}`} className="flex h-full flex-col">
-        <div className="relative aspect-square w-full overflow-hidden bg-gray-100">
-          {listing.images?.[0] ? (
-            <img
-              src={listing.images[0]}
-              alt={listing.title}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <div className="flex h-full w-full items-center justify-center text-gray-300">
-              <ImageIcon className="h-10 w-10" aria-hidden="true" />
-            </div>
-          )}
+    <Link
+      key={listing._id}
+      href={`/browse/${listing._id}`}
+      className="group block h-full"
+    >
+      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-all duration-200 hover:border-[#117A66]/50 hover:shadow-md">
+        {/* Product Image */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <img
+            src={listing.images?.[0] || "/placeholder.svg"}
+            alt={listing.title}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+
+          <div className="absolute right-2 top-2">
+            <StatusBadge status={listing.status} />
+          </div>
+
           {listing.isFeatured && (
-            <span className="absolute left-2 top-2 rounded bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
+            <span className="absolute left-2 top-2 rounded-md bg-[#117A66] px-2 py-1 text-xs font-medium text-white">
               Featured
             </span>
           )}
         </div>
 
-        <div className="flex flex-1 flex-col p-4">
-          <h3 className="truncate text-base font-semibold text-gray-900 transition-colors group-hover:text-[#117A66]">
+        {/* Product Information */}
+        <div className="flex flex-1 flex-col p-3 sm:p-4">
+          <h3 className="line-clamp-1 text-sm font-semibold text-foreground transition-colors group-hover:text-[#117A66] sm:text-base">
             {listing.title}
           </h3>
-          {listing.description && (
-            <p className="mt-1 line-clamp-2 text-sm text-gray-500">{listing.description}</p>
-          )}
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-gray-500">
-            <span className="text-lg font-bold text-gray-900">${listing.price}</span>
-            {listing.condition && <span>{formatCondition(listing.condition)}</span>}
-            {listing.location && <span className="truncate">{listing.location}</span>}
+          <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground sm:text-sm">
+            {listing.description}
+          </p>
+
+          <div className="mt-3">
+            <p className="text-lg font-bold text-[#117A66]">${listing.price}</p>
           </div>
 
-          <div className="mt-auto flex items-center justify-between border-t border-gray-50 pt-3 text-sm">
-            <span className="text-xs text-gray-500">
-              {listing.views} view{listing.views === 1 ? "" : "s"}
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-border pt-3 mt-3">
+            <span className="truncate text-xs text-muted-foreground">
+              {listing.location}
             </span>
-            <span className="font-medium text-[#117A66] group-hover:underline">View Details</span>
+
+            <span className="shrink-0 text-xs text-muted-foreground">
+              {listing.views} views
+            </span>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between">
+            <span className="text-xs capitalize text-muted-foreground">
+              {listing.condition}
+            </span>
+
+            <span className="text-sm font-medium text-[#117A66] transition-colors group-hover:underline">
+              View Details →
+            </span>
           </div>
         </div>
-      </Link>
-    </article>
+      </div>
+    </Link>
   );
 }

@@ -99,7 +99,7 @@ export function ChatbotWindow({
   };
 
   return (
-    <div className="relative h-full bg-white border border-gray-300 rounded-2xl flex flex-col transform transition-all duration-300">
+    <div className="relative h-full bg-card border border-input rounded-2xl flex flex-col transform transition-all duration-300">
       <ChatbotHeader
         title={title}
         assistantName={assistantName}
@@ -116,10 +116,10 @@ export function ChatbotWindow({
 
         {isSending && (
           <div className="flex items-center gap-2 p-2">
-            <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center animate-pulse">
-              <Bot size={16} className="text-gray-600" />
+            <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center animate-pulse">
+              <Bot size={16} className="text-muted-foreground" />
             </div>
-            <span className="text-sm text-gray-600">
+            <span className="text-sm text-muted-foreground">
               Assistant is typing...
             </span>
           </div>

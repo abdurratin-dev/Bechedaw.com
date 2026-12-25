@@ -10,15 +10,16 @@ interface FeaturedListingsProps {
 }
 
 const FeaturedListings = ({ listings, error = false }: FeaturedListingsProps) => {
+  const listingsFreash = listings.filter((list)=> list.isFeatured )
   return (
-    <section aria-labelledby="featured-heading" className="border-y border-gray-100 bg-gray-50/60 px-4 py-14 sm:px-6 lg:px-8">
+    <section aria-labelledby="featured-heading" className="border-y border-border/70 bg-muted/60 px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 id="featured-heading" className="text-2xl font-bold text-gray-900">
+            <h2 id="featured-heading" className="text-2xl font-bold text-foreground">
               Fresh listings
             </h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-muted-foreground">
               The latest items added by sellers on Bechedaw.
             </p>
           </div>
@@ -44,7 +45,7 @@ const FeaturedListings = ({ listings, error = false }: FeaturedListingsProps) =>
           />
         ) : (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {listings.map((listing) => (
+            {listingsFreash.map((listing) => (
               <ListingCard key={listing._id} listing={listing} />
             ))}
           </div>

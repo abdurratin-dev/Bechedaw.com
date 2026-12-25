@@ -77,12 +77,12 @@ export function MarketplaceSearch() {
   };
 
   return (
-    <section aria-labelledby="search-heading" className="border-b border-gray-100 bg-gray-50/60 px-4 py-12 sm:px-6 lg:px-8">
+    <section aria-labelledby="search-heading" className="border-b border-border/70 bg-muted/60 px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 id="search-heading" className="text-2xl font-bold text-gray-900">
+        <h2 id="search-heading" className="text-2xl font-bold text-foreground">
           Search the marketplace
         </h2>
-        <p className="mt-2 text-gray-500">
+        <p className="mt-2 text-muted-foreground">
           Find exactly what you&apos;re looking for — search by product name or description.
         </p>
 
@@ -93,7 +93,7 @@ export function MarketplaceSearch() {
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70"
                 aria-hidden="true"
               />
               <input
@@ -102,7 +102,7 @@ export function MarketplaceSearch() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="e.g. laptop, sofa, bicycle"
-                className="h-12 w-full rounded-full border border-gray-200 bg-white pl-11 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-[#117A66] focus:ring-2 focus:ring-[#117A66]/20"
+                className="h-12 w-full rounded-full border border-border bg-card pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-all focus:border-[#117A66] focus:ring-2 focus:ring-[#117A66]/20"
               />
             </div>
             <button
@@ -127,7 +127,7 @@ export function MarketplaceSearch() {
         {status === "loading" && (
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="h-72 animate-pulse rounded-xl bg-gray-200" />
+              <div key={i} className="h-72 animate-pulse rounded-xl bg-muted" />
             ))}
           </div>
         )}
@@ -135,13 +135,13 @@ export function MarketplaceSearch() {
         {status === "done" && (
           <>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-              <h3 role="status" className="text-lg font-bold text-gray-900">
+              <h3 role="status" className="text-lg font-bold text-foreground">
                 {total} result{total === 1 ? "" : "s"} for “{term}”
               </h3>
               <button
                 type="button"
                 onClick={clearSearch}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:border-[#117A66] hover:text-[#117A66]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-[#117A66] hover:text-[#117A66]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 Clear search
@@ -163,7 +163,7 @@ export function MarketplaceSearch() {
                 <div className="mt-8 text-center">
                   <Link
                     href="/browse"
-                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#117A66] hover:text-[#117A66]"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-6 py-3 text-sm font-semibold text-foreground/80 transition-all hover:border-[#117A66] hover:text-[#117A66]"
                   >
                     Browse all listings
                     <Search className="h-4 w-4" aria-hidden="true" />

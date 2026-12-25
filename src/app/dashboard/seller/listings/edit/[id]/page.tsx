@@ -114,7 +114,7 @@ export default function EditListingPage({ params }:{params : Promise<{
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
         <LoadingSkeleton className="h-8 w-3/4" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded-xl" />
+        <div className="h-96 animate-pulse bg-muted rounded-xl" />
       </div>
     );
   }
@@ -143,41 +143,41 @@ export default function EditListingPage({ params }:{params : Promise<{
 
   return (
     <div className="flex flex-col gap-6 max-w-3xl mx-auto">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">Edit Listing</h2>
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h2 className="text-xl font-bold text-foreground mb-6">Edit Listing</h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Title</label>
+            <label className="text-sm font-medium text-foreground">Title</label>
             <input
               type="text"
               value={listing.title}
               onChange={(e) => updateField("title", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Description
             </label>
             <textarea
               value={listing.description}
               onChange={(e) => updateField("description", e.target.value)}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-32 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Category
             </label>
             <select
               value={listing.categoryId}
               onChange={(e) => updateField("categoryId", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               {
@@ -189,13 +189,13 @@ export default function EditListingPage({ params }:{params : Promise<{
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Condition
             </label>
             <select
               value={listing.condition}
               onChange={(e) => updateField("condition", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="new">New</option>
@@ -206,33 +206,33 @@ export default function EditListingPage({ params }:{params : Promise<{
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Price</label>
+            <label className="text-sm font-medium text-foreground">Price</label>
             <input
               type="number"
               value={String(listing.price)}
               onChange={(e) =>
                 updateField("price", parseFloat(e.target.value) || 0)
               }
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Location
             </label>
             <input
               type="text"
               value={listing.location}
               onChange={(e) => updateField("location", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Product Images
             </label>
             <ImageUploader value={images} maxFiles={8} onChange={setImages} />

@@ -21,7 +21,7 @@ const cardPositions = [
 
 const HeroSection = ({ items }: { items: HeroItem[] }) => {
   return (
-    <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-gray-100 bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section aria-labelledby="hero-heading" className="relative overflow-hidden border-b border-border/70 bg-card px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         {/* Left content */}
         <div className="space-y-6">
@@ -29,14 +29,14 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
             Buy • Sell • Save
           </span>
 
-          <h1 id="hero-heading" className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
+          <h1 id="hero-heading" className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
             Buy &amp; sell on Bechedaw
-            <span className="mt-2 block text-2xl font-medium text-gray-500 sm:text-3xl">
+            <span className="mt-2 block text-2xl font-medium text-muted-foreground sm:text-3xl">
               Your community marketplace
             </span>
           </h1>
 
-          <p className="max-w-lg text-lg text-gray-500">
+          <p className="max-w-lg text-lg text-muted-foreground">
             Discover great deals from real sellers, or turn the things you no longer use into
             income — search, order, and manage it all in one place.
           </p>
@@ -51,7 +51,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
             </Link>
           </div>
 
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-gray-500">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-muted-foreground">
             {trustPoints.map((point) => (
               <li key={point.label} className="flex items-center gap-1.5">
                 <point.icon className="h-4 w-4 text-[#117A66]" aria-hidden="true" />
@@ -70,9 +70,9 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
             items.slice(0, 3).map((item, i) => (
               <div
                 key={`${item.title}-${i}`}
-                className={`absolute overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl ${cardPositions[i]}`}
+                className={`absolute overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xl ${cardPositions[i]}`}
               >
-                <div className="aspect-square w-full overflow-hidden bg-gray-100">
+                <div className="aspect-square w-full overflow-hidden bg-muted">
                   {item.image ? (
                     <img src={item.image} alt="" loading="eager" decoding="async" className="h-full w-full object-cover" />
                   ) : (
@@ -82,7 +82,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5">
-                  <span className="truncate text-xs font-medium text-gray-600">{item.title}</span>
+                  <span className="truncate text-xs font-medium text-muted-foreground">{item.title}</span>
                   <span className="shrink-0 rounded-full bg-[#117A66]/10 px-2 py-0.5 text-xs font-bold text-[#117A66]">
                     ${item.price}
                   </span>
@@ -91,7 +91,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
             ))
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="rounded-2xl border border-gray-100 bg-white p-10 text-[#117A66] shadow-xl">
+              <div className="rounded-2xl border border-border/70 bg-card p-10 text-[#117A66] shadow-xl">
                 <Store className="h-12 w-12" />
               </div>
             </div>

@@ -6,6 +6,7 @@ import { Heart, Trash2 } from "lucide-react";
 import { getUserData, deleteUserData } from "@/lib/actions/api/user/api";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import WishlistSkeleton from "@/components/skeleton/user-Dashboard/wishlist";
 
 /** Listing-card fields the wishlist renders (public data only). */
 interface WishListing {
@@ -121,14 +122,7 @@ export default function WishlistPage() {
 
   if (loading && items.length === 0 && !error) {
     return (
-      <div className="flex flex-col gap-4">
-        <div className="h-8 w-1/3 animate-pulse bg-gray-200 rounded" />
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-72 animate-pulse bg-gray-200 rounded-xl" />
-          ))}
-        </div>
-      </div>
+      <WishlistSkeleton />
     );
   }
 
@@ -150,14 +144,14 @@ export default function WishlistPage() {
     return (
       <div className="flex flex-col gap-6">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <h2 className="text-xl font-bold text-gray-900">My Wishlist</h2>
-          <span className="text-sm text-gray-500">0 saved items</span>
+          <h2 className="text-xl font-bold text-foreground">My Wishlist</h2>
+          <span className="text-sm text-muted-foreground">0 saved items</span>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm">
+        <div className="bg-card border border-border rounded-xl shadow-sm">
           <EmptyState
             title="Your wishlist is empty"
             description="Save listings you love and find them here later."
-            icon={<Heart className="h-7 w-7 text-gray-400" />}
+            icon={<Heart className="h-7 w-7 text-muted-foreground/70" />}
           />
           <div className="flex justify-center pb-8 -mt-10">
             <Link href="/browse">
@@ -172,9 +166,9 @@ export default function WishlistPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">My Wishlist</h2>
+        <h2 className="text-xl font-bold text-foreground">My Wishlist</h2>
         <div className="flex items-center gap-4">
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-muted-foreground">
             {meta.total} saved {meta.total === 1 ? "item" : "items"}
           </span>
           <Link href="/browse">
@@ -195,9 +189,9 @@ export default function WishlistPage() {
         {items.map((listing) => (
           <div
             key={listing._id}
-            className="group bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col"
+            className="group bg-card border border-border rounded-xl shadow-sm overflow-hidden hover:shadow-md transition-shadow flex flex-col"
           >
-            <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
+            <div className="relative aspect-[4/3] bg-muted overflow-hidden">
               <img
                 src={listing.images?.[0] || "/placeholder.svg"}
                 alt={listing.title}
@@ -205,24 +199,24 @@ export default function WishlistPage() {
               />
             </div>
             <div className="p-4 flex flex-col flex-1">
-              <h3 className="text-base font-bold text-gray-900 group-hover:text-[#117A66] truncate">
+              <h3 className="text-base font-bold text-foreground group-hover:text-[#117A66] truncate">
                 {listing.title}
               </h3>
-              <p className="text-sm text-gray-600 line-clamp-2 mb-3">
+              <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                 {listing.description || ""}
               </p>
               <div className="flex items-center gap-4 mb-3">
-                <span className="text-lg font-bold text-gray-900">
+                <span className="text-lg font-bold text-foreground">
                   ${listing.price ?? 0}
                 </span>
                 {listing.condition && (
-                  <span className="text-xs font-medium text-gray-500">
+                  <span className="text-xs font-medium text-muted-foreground">
                     {listing.condition.charAt(0).toUpperCase() +
                       listing.condition.slice(1)}
                   </span>
                 )}
                 {listing.location && (
-                  <span className="text-xs font-medium text-gray-500">
+                  <span className="text-xs font-medium text-muted-foreground">
                     {listing.location}
                   </span>
                 )}
@@ -258,7 +252,7 @@ export default function WishlistPage() {
           >
             Previous
           </Button>
-          <span className="text-sm text-gray-500">
+          <span className="text-sm text-muted-foreground">
             Page {meta.page} of {meta.totalPages}
           </span>
           <Button

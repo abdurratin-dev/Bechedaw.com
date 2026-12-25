@@ -14,10 +14,10 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 id="categories-heading" className="text-2xl font-bold text-gray-900">
+            <h2 id="categories-heading" className="text-2xl font-bold text-foreground">
               Browse by category
             </h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-muted-foreground">
               Jump straight to the section that interests you.
             </p>
           </div>
@@ -47,9 +47,9 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
               <Link
                 key={cat._id}
                 href={`/browse?categoryId=${cat.name}`}
-                className="group flex flex-col overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition-all hover:-translate-y-0.5 hover:border-gray-200 hover:shadow-md"
+                className="group flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card shadow-sm transition-all hover:-translate-y-0.5 hover:border-border hover:shadow-md"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                   {cat.image ? (
                     <img
                       src={cat.image}
@@ -65,7 +65,7 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-1 px-3 py-3">
-                  <span className="truncate text-sm font-semibold text-gray-900 transition-colors group-hover:text-[#117A66]">
+                  <span className="truncate text-sm font-semibold text-foreground transition-colors group-hover:text-[#117A66]">
                     {cat.name}
                   </span>
                   <ArrowRight

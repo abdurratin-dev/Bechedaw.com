@@ -92,9 +92,9 @@ export function DashboardSidebar(){
   return (
     <>
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transition-all duration-300 ${collapsed ? "-translate-x-full" : "translate-x-0"} lg:static lg:translate-x-0`}
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-card border-r border-border transition-all duration-300 ${collapsed ? "-translate-x-full" : "translate-x-0"} lg:static lg:translate-x-0`}
       >
-        <div className="flex h-16 items-center justify-between px-4 bg-white border-b border-gray-200">
+        <div className="flex h-16 items-center justify-between px-4 bg-card border-b border-border">
           <Link href="/" className="flex shrink-0 items-center gap-2">
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#117A66] text-white">
               <svg
@@ -118,7 +118,7 @@ export function DashboardSidebar(){
           </Link>
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="lg:hidden p-2 text-gray-600 hover:bg-gray-100 rounded-md"
+            className="lg:hidden p-2 text-muted-foreground hover:bg-muted rounded-md"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -131,7 +131,7 @@ export function DashboardSidebar(){
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#117A66]/10 text-[#117A66] border-r-2 border-[#117A66]" : "text-gray-600 hover:bg-gray-100 hover:text-[#117A66]"}`}
+                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#117A66]/10 text-[#117A66] border-r-2 border-[#117A66]" : "text-muted-foreground hover:bg-muted hover:text-[#117A66]"}`}
               >
                 <item.icon className="h-5 w-5" />
                 <span className="hidden lg:inline">{item.name}</span>
@@ -140,8 +140,8 @@ export function DashboardSidebar(){
           })}
         </nav>
 
-        <div className="p-4 border-t border-gray-200 bg-white">
-          <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 rounded-lg">
+        <div className="p-4 border-t border-border bg-card">
+          <div className="flex items-center gap-3 px-3 py-2 bg-muted rounded-lg">
             <Avatar>
               <AvatarImage
                 src={user?.image || ""}
@@ -151,10 +151,10 @@ export function DashboardSidebar(){
               <AvatarFallback>{user?.name[0]}</AvatarFallback>
             </Avatar>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-gray-900 truncate">
+              <p className="text-sm font-medium text-foreground truncate">
                 {user?.name}
               </p>
-              <p className="text-xs text-gray-500 truncate">{user?.role}</p>
+              <p className="text-xs text-muted-foreground truncate">{user?.role}</p>
             </div>
           </div>
           <button

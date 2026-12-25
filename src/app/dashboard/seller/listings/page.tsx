@@ -113,8 +113,8 @@ export default function ListingsPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -133,38 +133,38 @@ export default function ListingsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">My Listings</h2>
+        <h2 className="text-xl font-bold text-foreground">My Listings</h2>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Image
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Title
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Category
               </th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">
+              <th className="px-4 py-3 text-right text-sm font-medium text-foreground">
                 Price
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Condition
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Status
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Views
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Created
               </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                 Actions
               </th>
             </tr>
@@ -172,35 +172,35 @@ export default function ListingsPage() {
           <tbody className="divide-y divide-gray-100">
             {listings.length === 0 ? (
               <tr>
-                <td colSpan={9} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={9} className="px-4 py-8 text-center text-muted-foreground">
                   No listings found.
                 </td>
               </tr>
             ) : (
               listings.map((listing) => (
-                <tr key={listing._id} className="hover:bg-gray-50">
+                <tr key={listing._id} className="hover:bg-muted">
                   <td className="px-4 py-3">
-                    <div className="h-12 w-12 rounded-md bg-gray-100 flex items-center justify-center text-xs font-medium text-gray-500">
+                    <div className="h-12 w-12 rounded-md bg-muted flex items-center justify-center text-xs font-medium text-muted-foreground">
                       IMG
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground">
                     {listing.title}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
+                  <td className="px-4 py-3 text-sm text-muted-foreground">
                     {listing.categoryName}
                   </td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">
                     ${listing.price}
                   </td>
                   <td className="px-4 py-3 text-sm">{listing.condition}</td>
                   <td className="px-4 py-3 text-sm">
                     <StatusBadge status={listing.status} />
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
+                  <td className="px-4 py-3 text-sm text-muted-foreground">
                     {listing.views}
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
+                  <td className="px-4 py-3 text-sm text-muted-foreground">
                     {new Date(listing.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-4 py-3 text-right">

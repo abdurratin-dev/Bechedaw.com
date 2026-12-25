@@ -142,8 +142,8 @@ export default function OrderDetailsPage({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded-xl" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded-xl" />
       </div>
     );
   }
@@ -222,12 +222,12 @@ export default function OrderDetailsPage({
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="min-h-screen bg-muted font-sans text-foreground">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">Order Details</h2>
-            <p className="text-sm text-gray-600">
+            <h2 className="text-xl font-bold text-foreground">Order Details</h2>
+            <p className="text-sm text-muted-foreground">
               Order #ORD-{order._id.toUpperCase()}
             </p>
           </div>
@@ -241,33 +241,33 @@ export default function OrderDetailsPage({
         </div>
 
         {/* Order Summary */}
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Order Summary
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-3">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Order ID
               </p>
-              <p className="text-sm font-medium text-gray-900 truncate">
+              <p className="text-sm font-medium text-foreground truncate">
                 #ORD-{order._id.toUpperCase()}
               </p>
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mt-4">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-4">
                 Order Date
               </p>
-              <p className="text-sm text-gray-900">
+              <p className="text-sm text-foreground">
                 {new Date(order.createdAt).toLocaleDateString()}
               </p>
             </div>
             <div className="space-y-3">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Order Status
               </p>
               <div className="mt-0.5">
                 <StatusBadge status={order.status} />
               </div>
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider mt-4">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-4">
                 Payment Status
               </p>
               <div className="mt-0.5">
@@ -275,10 +275,10 @@ export default function OrderDetailsPage({
               </div>
             </div>
             <div className="space-y-3">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Amount
               </p>
-              <p className="text-lg font-bold text-gray-900">
+              <p className="text-lg font-bold text-foreground">
                 ${order.amount.toFixed(2)}
               </p>
             </div>
@@ -286,8 +286,8 @@ export default function OrderDetailsPage({
         </div>
 
         {/* Order Timeline */}
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Order Timeline
           </h3>
           <OrderTimeline steps={timeline} />
@@ -295,23 +295,23 @@ export default function OrderDetailsPage({
 
         {/* Listing & Seller Info */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-6">
-          <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+            <h3 className="text-sm font-semibold text-foreground mb-4">
               Product Information
             </h3>
             <ListingMiniCard listing={order.listingId} />
-            <div className="mt-4 p-4 rounded-lg bg-gray-50 border border-gray-100">
-              <p className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+            <div className="mt-4 p-4 rounded-lg bg-muted border border-border/70">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
                 Description
               </p>
-              <p className="text-sm text-gray-700 line-clamp-3">
+              <p className="text-sm text-foreground/80 line-clamp-3">
                 {order.listingId.description}
               </p>
             </div>
           </div>
 
-          <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+            <h3 className="text-sm font-semibold text-foreground mb-4">
               Seller Information
             </h3>
             <SellerCard seller={order.sellerId} />
@@ -319,22 +319,22 @@ export default function OrderDetailsPage({
         </div>
 
         {/* Shipping Address */}
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6 mb-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6 mb-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Shipping Address
           </h3>
           <div className="flex items-start gap-4">
-            <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium text-gray-600">
+            <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-muted-foreground">
               📦
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-gray-900">
+              <p className="text-sm font-medium text-foreground">
                 {order.shippingAddress?.fullName || ""}
               </p>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-muted-foreground">
                 {order.shippingAddress?.phone || ""}
               </p>
-              <p className="text-sm text-gray-600">
+              <p className="text-sm text-muted-foreground">
                 {order.shippingAddress?.street || ""}
                 {order.shippingAddress?.city
                   ? ", " + order.shippingAddress.city
@@ -349,8 +349,8 @@ export default function OrderDetailsPage({
 
         {/* Actions */}
         {order.status === "shipped" || order.status === "delivered" && (
-          <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-            <h3 className="text-sm font-semibold text-gray-900 mb-4">
+          <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+            <h3 className="text-sm font-semibold text-foreground mb-4">
               Actions
             </h3>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -383,7 +383,7 @@ export default function OrderDetailsPage({
           confirmVariant="default"
         >
           <div className="space-y-3">
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               How would you rate your experience?
             </p>
             <div className="flex items-center gap-1">
@@ -402,14 +402,14 @@ export default function OrderDetailsPage({
               ))}
             </div>
             <div>
-              <label className="block text-xs font-medium text-gray-700 mb-1">
+              <label className="block text-xs font-medium text-foreground/80 mb-1">
                 Comment (optional)
               </label>
               <textarea
                 value={reviewComment}
                 onChange={(e) => setReviewComment(e.target.value)}
                 placeholder="Share your feedback..."
-                className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+                className="w-full h-24 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               />
             </div>
           </div>

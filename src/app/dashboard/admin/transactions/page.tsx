@@ -43,8 +43,8 @@ export default function TransactionsPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -59,49 +59,49 @@ export default function TransactionsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-4">Platform Revenue</h3>
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-foreground mb-4">Platform Revenue</h3>
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <p className="text-sm font-medium text-gray-900">Total Paid Revenue</p>
-            <p className="text-2xl font-bold text-gray-900">${revenue.totalPaid.toLocaleString()}</p>
-            <p className="text-xs text-gray-500 mt-1">Currency: {revenue.currency}</p>
+            <p className="text-sm font-medium text-foreground">Total Paid Revenue</p>
+            <p className="text-2xl font-bold text-foreground">${revenue.totalPaid.toLocaleString()}</p>
+            <p className="text-xs text-muted-foreground mt-1">Currency: {revenue.currency}</p>
           </div>
         </div>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Transaction ID</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Buyer</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Method</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Transaction ID</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order ID</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Buyer</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Seller</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-foreground">Amount</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Method</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {transactions.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
                   No transactions found.
                 </td>
               </tr>
             ) : (
               transactions.map((tx) => (
-                <tr key={tx.transactionId} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{tx.transactionId}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{tx.orderId}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{tx.buyerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{tx.sellerName}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${tx.amount}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{tx.method}</td>
+                <tr key={tx.transactionId} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">{tx.transactionId}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">{tx.orderId}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{tx.buyerName}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{tx.sellerName}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${tx.amount}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{tx.method}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={tx.status} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(tx.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(tx.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))
             )}

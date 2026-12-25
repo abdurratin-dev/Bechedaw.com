@@ -60,18 +60,18 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md space-y-6 p-6 bg-white rounded-lg shadow-sm">
+    <div className="min-h-screen flex items-center justify-center bg-muted">
+      <div className="w-full max-w-md space-y-6 p-6 bg-card rounded-lg shadow-sm">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900">Create account</h1>
-          <p className="text-sm text-gray-600">Join Bechedaw marketplace</p>
+          <h1 className="text-2xl font-bold text-foreground">Create account</h1>
+          <p className="text-sm text-muted-foreground">Join Bechedaw marketplace</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
             <label
               htmlFor="name"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground/80"
             >
               Full name
             </label>
@@ -82,14 +82,14 @@ export default function RegisterPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
+              className="mt-1 block w-full rounded-md border border-input px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground/80"
             >
               Email address
             </label>
@@ -100,14 +100,14 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
+              className="mt-1 block w-full rounded-md border border-input px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground/80"
             >
               Password
             </label>
@@ -119,16 +119,16 @@ export default function RegisterPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
+              className="mt-1 block w-full rounded-md border border-input px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted-foreground">
               Minimum 6 characters, with at least one uppercase and one
               lowercase letter
             </p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-foreground/80 mb-2">
               I want to
             </label>
             <div className="grid grid-cols-2 gap-3">
@@ -138,7 +138,7 @@ export default function RegisterPage() {
                 className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
                   accountType === "buy"
                     ? "border-[#117A66] bg-[#117A66]/10 text-[#117A66]"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-[#117A66]/50"
+                    : "border-border bg-card text-foreground/80 hover:border-[#117A66]/50"
                 }`}
               >
                 Buy
@@ -149,14 +149,14 @@ export default function RegisterPage() {
                 className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
                   accountType === "sell"
                     ? "border-[#117A66] bg-[#117A66]/10 text-[#117A66]"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-[#117A66]/50"
+                    : "border-border bg-card text-foreground/80 hover:border-[#117A66]/50"
                 }`}
               >
                 Sell
               </button>
             </div>
             {accountType === "sell" && (
-              <p className="mt-2 text-xs text-gray-500">
+              <p className="mt-2 text-xs text-muted-foreground">
                 Your account will be created as a pending seller. An admin must
                 approve your application before you can create listings.
               </p>
@@ -181,7 +181,7 @@ export default function RegisterPage() {
           Google Sign Up
         </button>
 
-        <p className="text-sm text-center text-gray-600">
+        <p className="text-sm text-center text-muted-foreground">
           Already have an account?{" "}
           <Link
             href="/sign-in"

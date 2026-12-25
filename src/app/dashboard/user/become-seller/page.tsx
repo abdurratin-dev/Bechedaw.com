@@ -63,7 +63,7 @@ export default function BecomeSellerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-muted py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-3xl mx-auto">
         
         {/* Header Section */}
@@ -75,10 +75,10 @@ export default function BecomeSellerPage() {
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-teal-100 text-teal-700 mb-4">
             <Store size={32} />
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
             Become a Verified Seller
           </h1>
-          <p className="mt-4 text-lg text-gray-600">
+          <p className="mt-4 text-lg text-muted-foreground">
             Join the Bechedaw community and start selling your pre-owned goods securely.
             Your application will be reviewed by our admin team within 24-48 hours.
           </p>
@@ -89,18 +89,18 @@ export default function BecomeSellerPage() {
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.1 }}
-          className="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden"
+          className="bg-card rounded-2xl shadow-xl border border-border/70 overflow-hidden"
         >
           <div className="p-8 sm:p-10">
             <form onSubmit={onSubmit} className="space-y-8">
               
               {/* Business Name Field */}
               <div className="space-y-2">
-                <label htmlFor="businessName" className="block text-sm font-semibold text-gray-700">
+                <label htmlFor="businessName" className="block text-sm font-semibold text-foreground/80">
                   Business / Shop Name <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-muted-foreground/70">
                     <Store size={18} />
                   </div>
                   <input
@@ -109,7 +109,7 @@ export default function BecomeSellerPage() {
                     {...register("businessName")}
                     placeholder="e.g., Rahim's Electronics"
                     className={`block w-full pl-10 pr-3 py-3 border ${
-                      errors.businessName ? "border-red-300 focus:ring-red-500" : "border-gray-300 focus:ring-teal-500"
+                      errors.businessName ? "border-red-300 focus:ring-red-500" : "border-input focus:ring-teal-500"
                     } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all`}
                   />
                 </div>
@@ -122,11 +122,11 @@ export default function BecomeSellerPage() {
 
               {/* Business Description Field */}
               <div className="space-y-2">
-                <label htmlFor="businessDescription" className="block text-sm font-semibold text-gray-700">
+                <label htmlFor="businessDescription" className="block text-sm font-semibold text-foreground/80">
                   Business Description <span className="text-red-500">*</span>
                 </label>
                 <div className="relative">
-                  <div className="absolute top-3 left-3 pointer-events-none text-gray-400">
+                  <div className="absolute top-3 left-3 pointer-events-none text-muted-foreground/70">
                     <Info size={18} />
                   </div>
                   <textarea
@@ -135,11 +135,11 @@ export default function BecomeSellerPage() {
                     {...register("businessDescription")}
                     placeholder="Tell us what kind of products you sell and your experience..."
                     className={`block w-full pl-10 pr-3 py-3 border ${
-                      errors.businessDescription ? "border-red-300 focus:ring-red-500" : "border-gray-300 focus:ring-teal-500"
+                      errors.businessDescription ? "border-red-300 focus:ring-red-500" : "border-input focus:ring-teal-500"
                     } rounded-lg focus:outline-none focus:ring-2 focus:border-transparent transition-all resize-none`}
                   />
                 </div>
-                <div className="flex justify-between text-xs text-gray-500">
+                <div className="flex justify-between text-xs text-muted-foreground">
                   <span>Min 20 characters</span>
                   <span>{1000 - (typeof (register("businessDescription") as any)?.current?.value?.length === "number" ? (register("businessDescription") as any)?.current?.value?.length || 0 : 0)} chars left</span>
                 </div>
@@ -175,8 +175,8 @@ export default function BecomeSellerPage() {
           </div>
           
           {/* Footer Note */}
-          <div className="bg-gray-50 px-8 py-4 border-t border-gray-100 text-center">
-            <p className="text-sm text-gray-500">
+          <div className="bg-muted px-8 py-4 border-t border-border/70 text-center">
+            <p className="text-sm text-muted-foreground">
               By submitting this form, you agree to our{" "}
               <a href="#" className="text-teal-700 hover:underline font-medium">Terms of Service</a>{" "}
               and{" "}

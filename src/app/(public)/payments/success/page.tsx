@@ -47,42 +47,42 @@ export default function PaymentSuccessPage() {
   const isAuthenticated = typeof window !== "undefined" && localStorage.getItem("better-auth.session_token");
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
+    <div className="min-h-screen bg-muted font-sans text-foreground">
       <div className="flex flex-col items-center justify-center py-20 px-4 sm:px-6 lg:px-8">
         {/* Success Icon */}
         <div className="flex items-center justify-center w-20 h-20 rounded-full bg-green-100 text-green-600 mb-6">
           <CheckCircle2 size={40} />
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-900 mb-4">Payment Successful</h1>
-        <p className="text-lg text-gray-600 mb-8">
+        <h1 className="text-3xl font-bold text-foreground mb-4">Payment Successful</h1>
+        <p className="text-lg text-muted-foreground mb-8">
           Your payment has been processed successfully. Thank you for shopping with Bechedaw.com!
         </p>
 
         {/* Order Summary Card */}
-        <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-8 max-w-md w-full mb-8">
-          <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wider mb-4">Order Summary</h2>
+        <div className="bg-card border border-border rounded-2xl shadow-sm p-8 max-w-md w-full mb-8">
+          <h2 className="text-sm font-semibold text-foreground/80 uppercase tracking-wider mb-4">Order Summary</h2>
           <div className="space-y-3">
-            <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-              <span className="text-sm text-gray-500">Order ID</span>
-              <span className="text-sm font-medium text-gray-900 truncate">
+            <div className="flex justify-between items-center border-b border-border/70 pb-2">
+              <span className="text-sm text-muted-foreground">Order ID</span>
+              <span className="text-sm font-medium text-foreground truncate">
                 {orderData?.orderId || "N/A"}
               </span>
             </div>
-            <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-              <span className="text-sm text-gray-500">Transaction ID</span>
-              <span className="text-sm font-medium text-gray-900 truncate">
+            <div className="flex justify-between items-center border-b border-border/70 pb-2">
+              <span className="text-sm text-muted-foreground">Transaction ID</span>
+              <span className="text-sm font-medium text-foreground truncate">
                 {orderData?.transactionId || "N/A"}
               </span>
             </div>
-            <div className="flex justify-between items-center border-b border-gray-100 pb-2">
-              <span className="text-sm text-gray-500">Payment Method</span>
-              <span className="text-sm font-medium text-gray-900 capitalize">
+            <div className="flex justify-between items-center border-b border-border/70 pb-2">
+              <span className="text-sm text-muted-foreground">Payment Method</span>
+              <span className="text-sm font-medium text-foreground capitalize">
                 {orderData?.method || "N/A"}
               </span>
             </div>
             <div className="flex justify-between items-center pt-2">
-              <span className="text-sm font-medium text-gray-500">Amount</span>
+              <span className="text-sm font-medium text-muted-foreground">Amount</span>
               <span className="text-lg font-bold text-[#117A66]">
                 ${orderData?.amount?.toFixed(2) || "0.00"}
               </span>

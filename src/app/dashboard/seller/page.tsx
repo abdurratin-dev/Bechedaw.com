@@ -35,10 +35,10 @@ export default function SellerDashboardPage() {
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <div key={i} className="h-48 animate-pulse bg-gray-200 rounded-xl" />
+            <div key={i} className="h-48 animate-pulse bg-muted rounded-xl" />
           ))}
         </div>
-        <div className="h-96 animate-pulse bg-gray-200 rounded-xl" />
+        <div className="h-96 animate-pulse bg-muted rounded-xl" />
       </div>
     );
   }
@@ -73,8 +73,8 @@ export default function SellerDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Monthly Orders</h3>
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Monthly Orders</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={monthlyOrders || []} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
@@ -83,8 +83,8 @@ export default function SellerDashboardPage() {
             </ResponsiveContainer>
           </div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Monthly Revenue</h3>
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Monthly Revenue</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={monthlyRevenue || []} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
@@ -93,8 +93,8 @@ export default function SellerDashboardPage() {
             </ResponsiveContainer>
           </div>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">Listing Status Distribution</h3>
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">Listing Status Distribution</h3>
           <div className="h-64">
             <ResponsiveContainer width="100%" height={280}>
               <PieChart>
@@ -109,34 +109,34 @@ export default function SellerDashboardPage() {
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-4">Recent Orders</h3>
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-foreground mb-4">Recent Orders</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-200">
+            <thead className="border-b border-border">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Buyer</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order ID</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Buyer</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Product</th>
+                <th className="px-4 py-3 text-right text-sm font-medium text-foreground">Amount</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Status</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {(data.recentOrders || []).map((order: any) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order.id}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.buyerName}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{order.listingTitle}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
+                <tr key={order.id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">{order.id}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{order.buyerName}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">{order.listingTitle}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(order.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
               {(data.recentOrders || []).length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
                     No recent orders.
                   </td>
                 </tr>
@@ -146,40 +146,40 @@ export default function SellerDashboardPage() {
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-4">Recent Listings</h3>
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-foreground mb-4">Recent Listings</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-200">
+            <thead className="border-b border-border">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Image</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Title</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Condition</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500 text-right">Price</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Views</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Created</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Image</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Title</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Condition</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground text-right">Price</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Status</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Views</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Created</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {(data.recentListings || []).map((listing: any) => (
-                <tr key={listing.id} className="hover:bg-gray-50">
+                <tr key={listing.id} className="hover:bg-muted">
                   <td className="px-4 py-3">
-                    <div className="h-12 w-12 rounded-md bg-gray-100 flex items-center justify-center text-xs font-medium text-gray-500">
+                    <div className="h-12 w-12 rounded-md bg-muted flex items-center justify-center text-xs font-medium text-muted-foreground">
                       IMG
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{listing.title}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{listing.condition}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${listing.price}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-foreground">{listing.title}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{listing.condition}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${listing.price}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={listing.status} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{listing.views}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(listing.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{listing.views}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(listing.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
               {(data.recentListings || []).length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
                     No recent listings.
                   </td>
                 </tr>

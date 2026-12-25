@@ -19,7 +19,7 @@ export function LocationFilter({ value }: { value: string }) {
     <div className="flex flex-col">
       <label
         htmlFor="browse-location"
-        className="text-xs font-medium text-gray-600 mb-1"
+        className="text-xs font-medium text-muted-foreground mb-1"
       >
         Location
       </label>
@@ -30,7 +30,7 @@ export function LocationFilter({ value }: { value: string }) {
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         aria-busy={isPending}
-        className={`h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
+        className={`h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
           isPending ? "opacity-70" : ""
         }`}
       />

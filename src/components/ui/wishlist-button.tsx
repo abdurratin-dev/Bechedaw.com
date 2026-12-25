@@ -89,7 +89,7 @@ export function WishlistButton({ listingId, className }: WishlistButtonProps) {
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors disabled:opacity-50 ${
         saved
           ? "border-red-200 bg-red-50 text-red-600 hover:bg-red-100"
-          : "border-gray-300 bg-white text-gray-700 hover:border-red-300 hover:text-red-600"
+          : "border-input bg-card text-foreground/80 hover:border-red-300 hover:text-red-600"
       } ${className ?? ""}`}
     >
       <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} />

@@ -14,15 +14,15 @@ export function StatCard({
   icon?: React.ReactNode;
 }) {
   return (
-    <Card className="bg-white border border-gray-200 rounded-xl shadow-sm">
+    <Card className="bg-card border border-border rounded-xl shadow-sm">
       <CardHeader className="flex flex-row items-center justify-between space-0 pb-2.5">
-        <CardTitle className="text-sm font-medium text-gray-500">{title}</CardTitle>
-        {icon && <div className="text-gray-400">{icon}</div>}
+        <CardTitle className="text-sm font-medium text-muted-foreground">{title}</CardTitle>
+        {icon && <div className="text-muted-foreground/70">{icon}</div>}
       </CardHeader>
       <CardContent>
         <div className="flex items-baseline gap-1">
-          <span className="text-2xl font-bold text-gray-900">{value}</span>
-          <span className="text-sm font-medium text-gray-500">{subtitle}</span>
+          <span className="text-2xl font-bold text-foreground">{value}</span>
+          <span className="text-sm font-medium text-muted-foreground">{subtitle}</span>
         </div>
         {trend && (
           <div className={`mt-2 text-xs font-medium flex items-center gap-1 ${trend.positive ? "text-green-600" : "text-red-600"}`}>

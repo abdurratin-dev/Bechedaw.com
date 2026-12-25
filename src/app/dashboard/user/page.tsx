@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { getUserData } from "@/lib/actions/api/user/api";
 import { StatCard } from "@/components/ui/stat-card";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { StatusBadge } from "@/components/ui/status-badge";
+import UserDashboardSkeleton from "@/components/skeleton/user-Dashboard/main";
 
 export default function UserDashboardPage() {
   const [data, setData] = useState<any>(null);
@@ -29,14 +29,7 @@ export default function UserDashboardPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <div key={i} className="h-48 animate-pulse bg-gray-200 rounded-xl" />
-          ))}
-        </div>
-        <div className="h-96 animate-pulse bg-gray-200 rounded-xl" />
-      </div>
+      <UserDashboardSkeleton />
     );
   }
 
@@ -69,36 +62,36 @@ export default function UserDashboardPage() {
       </div>
 
       {/* Recent Orders */}
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-semibold text-gray-900">Recent Orders</h3>
+          <h3 className="text-sm font-semibold text-foreground">Recent Orders</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-200">
+            <thead className="border-b border-border">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Status</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Payment</th>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order ID</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Product</th>
+                <th className="px-4 py-3 text-right text-sm font-medium text-foreground">Amount</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Status</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Payment</th>
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {(recentOrders || []).map((order: any) => (
-                <tr key={order.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">{order.id}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate">{order.listing?.title || "Unknown Product"}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
+                <tr key={order.id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">{order.id}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate">{order.listing?.title || "Unknown Product"}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(order.createdAt).toLocaleDateString()}</td>
                 </tr>
               ))}
               {(recentOrders || []).length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-gray-500">
+                  <td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">
                     No recent orders.
                   </td>
                 </tr>
@@ -109,19 +102,19 @@ export default function UserDashboardPage() {
       </div>
 
       {/* Recent Reviews */}
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-sm font-semibold text-gray-900">Recent Reviews</h3>
+          <h3 className="text-sm font-semibold text-foreground">Recent Reviews</h3>
         </div>
         <div className="space-y-3">
           {(recentReviews || []).map((review: any) => (
-            <div key={review.id} className="flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
-              <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center text-sm font-medium text-gray-500">
+            <div key={review.id} className="flex items-center gap-4 p-3 bg-muted rounded-lg">
+              <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center text-sm font-medium text-muted-foreground">
                 IMG
               </div>
               <div className="flex-1">
-                <p className="text-sm font-medium text-gray-900 truncate">{review.listing?.title || "Unknown Product"}</p>
-                <p className="text-xs text-gray-500">{review.seller?.name || "Unknown Seller"}</p>
+                <p className="text-sm font-medium text-foreground truncate">{review.listing?.title || "Unknown Product"}</p>
+                <p className="text-xs text-muted-foreground">{review.seller?.name || "Unknown Seller"}</p>
                 <div className="flex items-center gap-1 mt-1">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <span
@@ -134,12 +127,12 @@ export default function UserDashboardPage() {
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-sm font-medium text-gray-900">{new Date(review.createdAt).toLocaleDateString()}</p>
+                <p className="text-sm font-medium text-foreground">{new Date(review.createdAt).toLocaleDateString()}</p>
               </div>
             </div>
           ))}
           {(recentReviews || []).length === 0 && (
-            <div className="px-4 py-8 text-center text-gray-500">
+            <div className="px-4 py-8 text-center text-muted-foreground">
               No recent reviews.
             </div>
           )}

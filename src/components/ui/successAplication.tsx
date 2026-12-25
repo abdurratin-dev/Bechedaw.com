@@ -6,12 +6,12 @@ import { CheckCircle2, ArrowLeft, Clock, ShieldCheck, Home } from "lucide-react"
 
 export default function ApplicationSuccessPage() {
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-muted flex items-center justify-center p-4">
       <motion.div 
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.4 }}
-        className="bg-white rounded-2xl shadow-xl border border-gray-100 max-w-lg w-full p-8 sm:p-10 text-center"
+        className="bg-card rounded-2xl shadow-xl border border-border/70 max-w-lg w-full p-8 sm:p-10 text-center"
       >
         {/* Success Icon */}
         <motion.div 
@@ -24,20 +24,20 @@ export default function ApplicationSuccessPage() {
         </motion.div>
 
         {/* Heading & Description */}
-        <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
           Application Submitted Successfully!
         </h1>
-        <p className="mt-4 text-gray-600 leading-relaxed">
+        <p className="mt-4 text-muted-foreground leading-relaxed">
           Thank you for applying to become a seller on Bechedaw.com. Your application has been securely stored and is now awaiting admin review.
         </p>
 
         {/* What Happens Next Section */}
-        <div className="mt-8 rounded-xl bg-gray-50 border border-gray-100 p-6 text-left space-y-4">
-          <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+        <div className="mt-8 rounded-xl bg-muted border border-border/70 p-6 text-left space-y-4">
+          <h3 className="font-semibold text-foreground flex items-center gap-2">
             <Clock size={18} className="text-teal-700" />
             What happens next?
           </h3>
-          <ul className="space-y-3 text-sm text-gray-600">
+          <ul className="space-y-3 text-sm text-muted-foreground">
             <li className="flex items-start gap-3">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-100 text-xs font-bold text-teal-700 mt-0.5">1</span>
               Our admin team will review your business details and documents.
@@ -54,7 +54,7 @@ export default function ApplicationSuccessPage() {
         </div>
 
         {/* Trust Badge */}
-        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-gray-500">
+        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-muted-foreground">
           <ShieldCheck size={14} />
           <span>Your information is encrypted and kept confidential.</span>
         </div>
@@ -63,7 +63,7 @@ export default function ApplicationSuccessPage() {
         <div className="mt-8 flex flex-col sm:flex-row gap-3">
           <Link 
             href="/dashboard/user"
-            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gray-300 bg-white text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+            className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-input bg-card text-foreground/80 font-medium hover:bg-muted transition-colors"
           >
             <ArrowLeft size={18} />
             Back to Dashboard

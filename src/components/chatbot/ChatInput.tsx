@@ -19,7 +19,7 @@ export function ChatInput({
   isSending
 }: ChatInputProps) {
   return (
-    <div className="absolute bottom-0 w-full rounded-b-2xl bg-white border-t border-gray-200 p-4">
+    <div className="absolute bottom-0 w-full rounded-b-2xl bg-card border-t border-border p-4">
       <div className="flex items-center gap-2">
         <input
           type="text"
@@ -33,7 +33,7 @@ export function ChatInput({
           }}
           placeholder="Ask me anything..."
           disabled={disabled}
-          className="flex-1 h-10 rounded-full border border-gray-300 px-4 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none disabled:bg-gray-50 placeholder:text-gray-400"
+          className="flex-1 h-10 rounded-full border border-input px-4 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none disabled:bg-muted placeholder:text-muted-foreground/70"
         />
         <button
           onClick={() => onSubmit(value)}

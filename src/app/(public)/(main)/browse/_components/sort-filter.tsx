@@ -24,7 +24,7 @@ export function SortFilter({ value }: { value: string }) {
     <div className="flex flex-col">
       <label
         htmlFor="browse-sort"
-        className="text-xs font-medium text-gray-600 mb-1"
+        className="text-xs font-medium text-muted-foreground mb-1"
       >
         Sort by
       </label>
@@ -37,7 +37,7 @@ export function SortFilter({ value }: { value: string }) {
           })
         }
         aria-busy={isPending}
-        className={`h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
+        className={`h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
           isPending ? "opacity-70" : ""
         }`}
       >

@@ -20,13 +20,13 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section aria-labelledby="how-heading" className="border-t border-gray-100 bg-white px-4 py-14 sm:px-6 lg:px-8">
+    <section aria-labelledby="how-heading" className="border-t border-border/70 bg-card px-4 py-14 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 text-center">
-          <h2 id="how-heading" className="text-2xl font-bold text-gray-900">
+          <h2 id="how-heading" className="text-2xl font-bold text-foreground">
             How it works
           </h2>
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted-foreground">
             From discovery to checkout — three simple steps.
           </p>
         </div>
@@ -50,8 +50,8 @@ const HowItWorks = () => {
                 />
               )}
 
-              <h3 className="mt-4 text-base font-semibold text-gray-900">{step.title}</h3>
-              <p className="mt-2 max-w-xs text-sm leading-relaxed text-gray-500">{step.desc}</p>
+              <h3 className="mt-4 text-base font-semibold text-foreground">{step.title}</h3>
+              <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
             </li>
           ))}
         </ol>

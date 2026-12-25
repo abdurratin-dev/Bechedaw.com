@@ -44,18 +44,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md space-y-6 p-6 bg-white rounded-lg shadow-sm">
+    <div className="min-h-screen flex items-center justify-center bg-muted">
+      <div className="w-full max-w-md space-y-6 p-6 bg-card rounded-lg shadow-sm">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900">Sign in</h1>
-          <p className="text-sm text-gray-600">Welcome back to Bechedaw</p>
+          <h1 className="text-2xl font-bold text-foreground">Sign in</h1>
+          <p className="text-sm text-muted-foreground">Welcome back to Bechedaw</p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
           <div>
             <label
               htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground/80"
             >
               Email address
             </label>
@@ -66,14 +66,14 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
+              className="mt-1 block w-full rounded-md border border-input px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
+              className="block text-sm font-medium text-foreground/80"
             >
               Password
             </label>
@@ -84,7 +84,7 @@ export default function LoginPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
+              className="mt-1 block w-full rounded-md border border-input px-3 py-2 text-foreground placeholder:text-muted-foreground/60 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
@@ -104,7 +104,7 @@ export default function LoginPage() {
         </form>
         <button onClick={handleGoogleSignIn}>Google Sign in</button>
 
-        <p className="text-sm text-center text-gray-600">
+        <p className="text-sm text-center text-muted-foreground">
           Don&apos;t have an account?{" "}
           <Link
             href="/sign-up"

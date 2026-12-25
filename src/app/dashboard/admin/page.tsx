@@ -51,47 +51,47 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Monthly Orders
           </h3>
           <Linecharts monthlyOrders={monthlyOrders}/>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Monthly Revenue
           </h3>
           <Bercharts monthlyRevenue={monthlyRevenue}/>
         </div>
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-          <h3 className="text-sm font-semibold text-gray-900 mb-4">
+        <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+          <h3 className="text-sm font-semibold text-foreground mb-4">
             Listing Status Distribution
           </h3>
          <Piecharts listingStatusDistribution={listingStatusDistribution}/>
         </div>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h3 className="text-sm font-semibold text-gray-900 mb-4">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h3 className="text-sm font-semibold text-foreground mb-4">
           Popular Categories
         </h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-gray-200">
+            <thead className="border-b border-border">
               <tr>
-                <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">
                   Category
                 </th>
-                <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
+                <th className="px-4 py-3 text-right text-sm font-medium text-muted-foreground">
                   Listings
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
               {popularCategories.map((cat: any) => (
-                <tr key={cat.name} className="hover:bg-gray-50">
+                <tr key={cat.name} className="hover:bg-muted">
                   <td className="px-4 py-3">{cat.name}</td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 text-right">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground text-right">
                     {cat.listings}
                   </td>
                 </tr>

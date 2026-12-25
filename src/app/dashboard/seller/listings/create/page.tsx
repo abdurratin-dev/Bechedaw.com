@@ -81,8 +81,8 @@ export default function CreateListingPage({
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -99,14 +99,14 @@ export default function CreateListingPage({
   }
   return (
     <div className="flex flex-col gap-6 max-w-3xl mx-auto">
-      <div className="bg-white border border-gray-200 rounded-xl shadow-sm p-6">
-        <h2 className="text-xl font-bold text-gray-900 mb-6">
+      <div className="bg-card border border-border rounded-xl shadow-sm p-6">
+        <h2 className="text-xl font-bold text-foreground mb-6">
           {listings ? "Edit Listing" : "Create Listing"}
         </h2>
 
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Title</label>
+            <label className="text-sm font-medium text-foreground">Title</label>
             <input
               type="text"
               placeholder="Product title"
@@ -114,32 +114,32 @@ export default function CreateListingPage({
               onChange={(e) => {
                 setTitle(e.target.value);
               }}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Description
             </label>
             <textarea
               placeholder="Describe your product..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-32 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Category
             </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="">Select category</option>
@@ -152,13 +152,13 @@ export default function CreateListingPage({
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Condition
             </label>
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="">Select condition</option>
@@ -171,19 +171,19 @@ export default function CreateListingPage({
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">Price</label>
+            <label className="text-sm font-medium text-foreground">Price</label>
             <input
               type="number"
               placeholder="0.00"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Location
             </label>
             <input
@@ -191,13 +191,13 @@ export default function CreateListingPage({
               placeholder="City, area"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+              className="w-full h-10 rounded-md border border-input px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
 
           <div className="space-y-3">
-            <label className="text-sm font-medium text-gray-900">
+            <label className="text-sm font-medium text-foreground">
               Product Images
             </label>
             <ImageUploader

@@ -83,8 +83,8 @@ export default function OrdersPage() {
   if (loading) {
     return (
       <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
+        <div className="h-8 w-3/4 animate-pulse bg-muted rounded" />
+        <div className="h-96 animate-pulse bg-muted rounded" />
       </div>
     );
   }
@@ -100,41 +100,41 @@ export default function OrdersPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">Manage Orders</h2>
+        <h2 className="text-xl font-bold text-foreground">Manage Orders</h2>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
+          <thead className="border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order ID</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Buyer</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Seller</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Product</th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">Amount</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Order Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Payment Status</th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">Date</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order ID</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Buyer</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Seller</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Product</th>
+              <th className="px-4 py-3 text-right text-sm font-medium text-foreground">Amount</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Order Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Payment Status</th>
+              <th className="px-4 py-3 text-left text-sm font-medium text-muted-foreground">Date</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-gray-500">
+                <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
                   No orders found.
                 </td>
               </tr>
             ) : (
               orders.map((order) => (
-                <tr key={order._id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">ORD-{order._id.toUpperCase()}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.buyerId.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{order.sellerId.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingId?.title || ""}</td>
-                  <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
+                <tr key={order._id} className="hover:bg-muted">
+                  <td className="px-4 py-3 text-sm font-medium text-foreground truncate">ORD-{order._id.toUpperCase()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{order.buyerId.name}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{order.sellerId.name}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground truncate max-w-[150px]">{order.listingId?.title || ""}</td>
+                  <td className="px-4 py-3 text-sm text-right font-medium text-foreground">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>
-                  <td className="px-4 py-3 text-sm text-gray-600">{new Date(order.createdAt).toLocaleDateString()}</td>
+                  <td className="px-4 py-3 text-sm text-muted-foreground">{new Date(order.createdAt).toLocaleDateString()}</td>
                   <td className="px-4 py-3 text-right">{renderOrderActions(order, handleRefund)}</td>
                 </tr>
               ))

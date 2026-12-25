@@ -32,7 +32,7 @@ const TableHead = React.forwardRef<
   <th
     ref={ref}
     className={cn(
-      "text-xs uppercase tracking-wider text-gray-500",
+      "text-xs uppercase tracking-wider text-muted-foreground",
       className
     )}
     {...props}

@@ -67,7 +67,7 @@ export default function OrderSearch({ value }: { value: string }) {
         placeholder="Search order ID or product..."
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        className="w-full h-9 pl-10 pr-4 rounded-full border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
+        className="w-full h-9 pl-10 pr-4 rounded-full border border-border bg-muted text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
       />
     </div>
   );

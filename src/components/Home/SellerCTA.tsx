@@ -37,7 +37,7 @@ const SellerCTA = async () => {
             {user?.role === "user" && (
               <Link
                 href="/become-seller"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-card px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-muted active:scale-[0.97]"
               >
                 Become a Seller
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -46,7 +46,7 @@ const SellerCTA = async () => {
             {user?.role === "seller" && (
               <Link
                 href="/dashboard/seller"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-card px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-muted active:scale-[0.97]"
               >
                 Go To Dashboard
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -55,7 +55,7 @@ const SellerCTA = async () => {
             {!user && (
               <Link
                 href="/sign-up"
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-white/10 active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-card/10 active:scale-[0.97]"
               >
                 Create an account
               </Link>

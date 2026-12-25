@@ -35,37 +35,37 @@ function isSafeUrl(url: string): boolean {
 const markdownComponents: Components = {
   h1: ({ node: _n1, ...props }) => (
     <h1
-      className="mt-4 mb-2 text-lg font-bold leading-snug break-words text-gray-900 dark:text-gray-100"
+      className="mt-4 mb-2 text-lg font-bold leading-snug break-words text-foreground dark:text-gray-100"
       {...props}
     />
   ),
   h2: ({ node: _n2, ...props }) => (
     <h2
-      className="mt-3.5 mb-2 text-base font-bold leading-snug break-words text-gray-900 dark:text-gray-100"
+      className="mt-3.5 mb-2 text-base font-bold leading-snug break-words text-foreground dark:text-gray-100"
       {...props}
     />
   ),
   h3: ({ node: _n3, ...props }) => (
     <h3
-      className="mt-3 mb-1.5 text-[15px] font-semibold leading-snug break-words text-gray-900 dark:text-gray-100"
+      className="mt-3 mb-1.5 text-[15px] font-semibold leading-snug break-words text-foreground dark:text-gray-100"
       {...props}
     />
   ),
   h4: ({ node: _n4, ...props }) => (
     <h4
-      className="mt-2.5 mb-1.5 text-sm font-semibold leading-snug break-words text-gray-900 dark:text-gray-100"
+      className="mt-2.5 mb-1.5 text-sm font-semibold leading-snug break-words text-foreground dark:text-gray-100"
       {...props}
     />
   ),
   h5: ({ node: _n5, ...props }) => (
     <h5
-      className="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide break-words text-gray-700 dark:text-gray-300"
+      className="mt-2 mb-1 text-xs font-semibold uppercase tracking-wide break-words text-foreground/80 dark:text-gray-300"
       {...props}
     />
   ),
   h6: ({ node: _n6, ...props }) => (
     <h6
-      className="mt-2 mb-1 text-xs font-semibold break-words text-gray-600 dark:text-gray-400"
+      className="mt-2 mb-1 text-xs font-semibold break-words text-muted-foreground dark:text-muted-foreground/70"
       {...props}
     />
   ),
@@ -73,21 +73,21 @@ const markdownComponents: Components = {
     <p className="my-2 break-words first:mt-0 last:mb-0" {...props} />
   ),
   strong: ({ node: _ns, ...props }) => (
-    <strong className="font-bold text-gray-900 dark:text-gray-100" {...props} />
+    <strong className="font-bold text-foreground dark:text-gray-100" {...props} />
   ),
   em: ({ node: _ne, ...props }) => <em className="italic" {...props} />,
   del: ({ node: _nd, ...props }) => (
-    <del className="line-through text-gray-500 dark:text-gray-400" {...props} />
+    <del className="line-through text-muted-foreground dark:text-muted-foreground/70" {...props} />
   ),
   ul: ({ node: _nu, ...props }) => (
     <ul
-      className="my-2 list-outside list-disc space-y-1 pl-5 marker:text-gray-400 dark:marker:text-gray-500"
+      className="my-2 list-outside list-disc space-y-1 pl-5 marker:text-muted-foreground/70 dark:marker:text-muted-foreground"
       {...props}
     />
   ),
   ol: ({ node: _no, ...props }) => (
     <ol
-      className="my-2 list-outside list-decimal space-y-1 pl-5 marker:font-medium marker:text-gray-500 dark:marker:text-gray-400"
+      className="my-2 list-outside list-decimal space-y-1 pl-5 marker:font-medium marker:text-muted-foreground dark:marker:text-muted-foreground/70"
       {...props}
     />
   ),
@@ -103,7 +103,7 @@ const markdownComponents: Components = {
     // blocked an unsafe protocol (e.g. `javascript:`) — render as plain text.
     if (!url || !isSafeUrl(url)) {
       return (
-        <span className="break-words text-gray-500 dark:text-gray-400">
+        <span className="break-words text-muted-foreground dark:text-muted-foreground/70">
           {children}
         </span>
       );
@@ -126,7 +126,7 @@ const markdownComponents: Components = {
     // here we only style standalone (inline) code.
     return (
       <code
-        className={`rounded bg-gray-100 px-1.5 py-0.5 font-mono text-[0.85em] break-words text-rose-700 dark:bg-gray-800 dark:text-rose-300 ${
+        className={`rounded bg-muted px-1.5 py-0.5 font-mono text-[0.85em] break-words text-rose-700 dark:bg-gray-800 dark:text-rose-300 ${
           className ?? ""
         }`}
         {...props}
@@ -137,7 +137,7 @@ const markdownComponents: Components = {
   },
   pre: ({ node: _npre, children, ...props }) => (
     <pre
-      className="my-2 overflow-x-auto rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs leading-relaxed text-gray-800 dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit [&_code]:whitespace-pre [&_code]:break-normal"
+      className="my-2 overflow-x-auto rounded-lg border border-border bg-muted p-3 text-xs leading-relaxed text-foreground dark:border-gray-700 dark:bg-gray-950 dark:text-gray-200 [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit [&_code]:whitespace-pre [&_code]:break-normal"
       {...props}
     >
       {children}
@@ -145,17 +145,17 @@ const markdownComponents: Components = {
   ),
   blockquote: ({ node: _nb, children, ...props }) => (
     <blockquote
-      className="my-2 border-l-4 border-[#117A66]/40 py-0.5 pr-2 pl-3 text-gray-600 italic dark:border-[#117A66]/60 dark:text-gray-300 [&_p]:my-1"
+      className="my-2 border-l-4 border-[#117A66]/40 py-0.5 pr-2 pl-3 text-muted-foreground italic dark:border-[#117A66]/60 dark:text-gray-300 [&_p]:my-1"
       {...props}
     >
       {children}
     </blockquote>
   ),
   hr: ({ node: _nhr, ...props }) => (
-    <hr className="my-3 border-gray-200 dark:border-gray-700" {...props} />
+    <hr className="my-3 border-border dark:border-gray-700" {...props} />
   ),
   table: ({ node: _nt, children, ...props }) => (
-    <div className="my-2 overflow-x-auto rounded-lg border border-gray-200 dark:border-gray-700">
+    <div className="my-2 overflow-x-auto rounded-lg border border-border dark:border-gray-700">
       <table
         className="w-full min-w-full border-collapse text-xs"
         {...props}
@@ -165,18 +165,18 @@ const markdownComponents: Components = {
     </div>
   ),
   thead: ({ node: _nth, ...props }) => (
-    <thead className="bg-gray-50 dark:bg-gray-800" {...props} />
+    <thead className="bg-muted dark:bg-gray-800" {...props} />
   ),
   tr: ({ node: _ntr, ...props }) => <tr {...props} />,
   th: ({ node: _nth2, ...props }) => (
     <th
-      className="border-b border-gray-200 px-3 py-2 text-left font-semibold break-words text-gray-900 dark:border-gray-700 dark:text-gray-100"
+      className="border-b border-border px-3 py-2 text-left font-semibold break-words text-foreground dark:border-gray-700 dark:text-gray-100"
       {...props}
     />
   ),
   td: ({ node: _ntd, ...props }) => (
     <td
-      className="border-b border-gray-100 px-3 py-2 align-top break-words text-gray-700 dark:border-gray-700 dark:text-gray-300"
+      className="border-b border-border/70 px-3 py-2 align-top break-words text-foreground/80 dark:border-gray-700 dark:text-gray-300"
       {...props}
     />
   ),
@@ -206,11 +206,11 @@ export function ChatMessage({ message , avatarColor}: ChatMessageProps) {
           className={`max-w-[80%] rounded-2xl p-3 break-words ${
             isUser
               ? "bg-[#117A66] text-white ml-auto"
-              : "bg-gray-100 border border-gray-200 text-gray-900 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100"
+              : "bg-muted border border-border text-foreground dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100"
           }`}
         >
           <div
-            className={`flex items-center gap-1 text-xs ${isUser ? "text-gray-300" : "text-gray-500 dark:text-gray-400"} mb-1"`}
+            className={`flex items-center gap-1 text-xs ${isUser ? "text-gray-300" : "text-muted-foreground dark:text-muted-foreground/70"} mb-1"`}
           >
             {isUser ? "You" : "Assistant"}
             <Clock size={10} />

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { getPublicData } from "@/lib/actions/api/public";
 import { EmptyState } from "@/components/ui/empty-state";
+import { PackageSearch } from "lucide-react";
 import type { Category, Listing } from "@/components/Home/types";
 import BrowseFilters, { type ParsedFilters } from "./_components/browse-filters";
+import { BrowseToolbar } from "./_components/browse-toolbar";
 import { ListingGrid, type BrowseMeta } from "./_components/listing-grid";
 
 export const metadata: Metadata = {
@@ -71,8 +73,8 @@ function parsePositiveInt(
 
 /**
  * Parse and validate every filter parameter from the URL. Invalid or
- * missing values fall back to defaults instead of being forwarded to
- * the backend.
+ * missing values fall back to defaults instead of being forwarded to the
+ * backend.
  */
 function parseFilters(raw: RawSearchParams): ParsedFilters {
   const condition = parseText(raw.condition, 20);
@@ -204,12 +206,15 @@ function extractCategories(payload: unknown): Category[] {
  * pagination all happen on the backend), and renders the results.
  * Interactive controls live in small Client Components that only
  * update the URL.
+ *
+ * Responsive layout:
+ *  - ≥1024px: sticky filter sidebar + results column
+ *  - <1024px: compact search row + "Filters" bottom sheet + chips
  */
 export default async function BrowseListingsPage({
   searchParams,
 }: PageProps<"/browse">) {
   const rawParams = await searchParams;
-  console.log(rawParams);
   const filters = parseFilters(rawParams);
   const apiQuery = buildApiQuery(filters);
 
@@ -226,38 +231,75 @@ export default async function BrowseListingsPage({
   const { listings, meta, error } = extractListings(listingsPayload, filters);
 
   return (
-    <div className="min-h-screen bg-gray-50 font-sans text-gray-900">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 py-6">
-            <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Browse Listings
+    <div className="min-h-screen bg-background">
+      {/* Page header */}
+      <header className="border-b border-border bg-card">
+        <div className="container-page py-6 sm:py-8">
+          <nav aria-label="Breadcrumb" className="mb-2 text-xs text-muted-foreground">
+            <ol className="flex flex-wrap items-center gap-1.5">
+              <li>
+                <a href="/" className="transition-colors hover:text-[#117A66]">
+                  Home
+                </a>
+              </li>
+              <li aria-hidden="true">/</li>
+              <li className="text-foreground" aria-current="page">
+                Browse listings
+              </li>
+            </ol>
+          </nav>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+            <div className="min-w-0">
+              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Browse listings
               </h1>
-              <p className="text-sm text-gray-600 mt-1">
+              <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {error
                   ? "We couldn't load the latest listings."
-                  : `Find great deals on ${meta.total} items from local sellers.`}
+                  : "Search, filter and sort pre-owned finds from verified local sellers."}
               </p>
             </div>
+            {!error && (
+              <p
+                className="shrink-0 text-sm font-medium text-muted-foreground"
+                aria-live="polite"
+              >
+                <span className="font-semibold text-foreground">
+                  {meta.total.toLocaleString()}
+                </span>{" "}
+                {meta.total === 1 ? "result" : "results"}
+              </p>
+            )}
           </div>
         </div>
       </header>
 
       {/* Filters + results */}
-      <div className="flex justify-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <BrowseFilters categories={categories} filters={filters} />
+      <div className="container-page py-6 lg:py-8">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-8 xl:grid-cols-[20rem_minmax(0,1fr)]">
+          {/* Desktop filter rail */}
+          <BrowseFilters categories={categories} filters={filters} />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          {error ? (
-            <EmptyState
-              title="Failed to load listings"
-              description={error}
-            />
-          ) : (
-            <ListingGrid listings={listings} meta={meta} />
-          )}
+          {/* Results column */}
+          <div className="min-w-0">
+            <BrowseToolbar filters={filters} categories={categories} />
+
+            {error ? (
+              <div className="rounded-xl border border-border bg-card p-6 shadow-e1">
+                <EmptyState
+                  icon={
+                    <span className="inline-flex size-16 items-center justify-center rounded-full bg-muted text-muted-foreground/70">
+                      <PackageSearch className="size-7" aria-hidden="true" />
+                    </span>
+                  }
+                  title="Failed to load listings"
+                  description={error}
+                />
+              </div>
+            ) : (
+              <ListingGrid listings={listings} meta={meta} />
+            )}
+          </div>
         </div>
       </div>
     </div>

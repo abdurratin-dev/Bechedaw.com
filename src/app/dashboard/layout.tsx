@@ -18,7 +18,7 @@ export default async function SellerDashboardLayout({
   if(!pathname?.includes(role)) redirect(`/dashboard/${role}`)
   console.log(!pathname?.includes(role));
   return (
-    <div className="flex h-screen bg-gray-50">
+    <div className="flex h-screen bg-muted">
       <DashboardSidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <DashboardHeader />

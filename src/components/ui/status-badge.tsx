@@ -10,7 +10,7 @@ export function StatusBadge({
   const base = "inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium";
 
   const variants: Record<string, string> = {
-    default: "bg-gray-100 text-gray-600",
+    default: "bg-muted text-muted-foreground",
     success: "bg-green-100 text-green-700",
     warning: "bg-yellow-100 text-yellow-700",
     danger: "bg-red-100 text-red-700",
@@ -29,7 +29,7 @@ export function StatusBadge({
     refunded: "bg-purple-100 text-purple-700",
     shipped: "bg-blue-100 text-blue-700",
     delivered: "bg-green-100 text-green-700",
-    cancelled: "bg-gray-100 text-gray-700",
+    cancelled: "bg-muted text-foreground/80",
   };
 
   return (

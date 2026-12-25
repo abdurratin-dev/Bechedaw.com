@@ -1,17 +1,16 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
 import {
   getAdminData,
-  postAdminData,
   patchAdminData,
-  deleteAdminData,
 } from "@/lib/actions/api/admin/api";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
-import { LoadingSkeleton } from "@/components/ui/loading-skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import ListingsSkeleton from "@/components/skeleton/admin-dashboard/listig";
 
 interface ListingRow {
   _id: string;
@@ -27,45 +26,59 @@ interface ListingRow {
   createdAt: string;
 }
 
+type ListingAction = "approve" | "reject" | "feature" | "unfeature";
+
 function renderActions(
   listing: ListingRow,
   handleAction: (
     id: string,
     title: string,
-    act: "approve" | "reject" | "feature" | "unfeature",
-  ) => void,
-): React.ReactNode {
+    act: ListingAction
+  ) => void
+) {
   return (
-    <div className="flex items-center gap-2">
-      {listing.status === "pending" ? (
-        <div>
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      {listing.status === "pending" && (
+        <>
           <Button
             size="sm"
-            onClick={() => handleAction(listing._id, listing.title, "approve")}
+            onClick={() =>
+              handleAction(listing._id, listing.title, "approve")
+            }
           >
             Approve
           </Button>
+
           <Button
             size="sm"
             variant="outline"
-            onClick={() => handleAction(listing._id, listing.title, "reject")}
+            className="border-border"
+            onClick={() =>
+              handleAction(listing._id, listing.title, "reject")
+            }
           >
             Reject
           </Button>
-        </div>
-      ) : null}
+        </>
+      )}
+
       {listing.isFeatured ? (
         <Button
           size="sm"
           variant="outline"
-          onClick={() => handleAction(listing._id, listing.title, "unfeature")}
+          className="border-border"
+          onClick={() =>
+            handleAction(listing._id, listing.title, "unfeature")
+          }
         >
           Unfeature
         </Button>
       ) : (
         <Button
           size="sm"
-          onClick={() => handleAction(listing._id, listing.title, "feature")}
+          onClick={() =>
+            handleAction(listing._id, listing.title, "feature")
+          }
         >
           Feature
         </Button>
@@ -78,14 +91,15 @@ export default function ListingsPage() {
   const [listings, setListings] = useState<ListingRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
   const [confirmOpen, setConfirmOpen] = useState(false);
+
   const [pendingListing, setPendingListing] = useState<{
     id: string;
     title: string;
   } | null>(null);
-  const [action, setAction] = useState<
-    "approve" | "reject" | "feature" | "unfeature" | null
-  >(null);
+
+  const [action, setAction] = useState<ListingAction | null>(null);
 
   useEffect(() => {
     fetchListings();
@@ -93,67 +107,81 @@ export default function ListingsPage() {
 
   async function fetchListings() {
     try {
-      const response: any = await getAdminData("/listings/v1/admin");
-      console.log(response);
-      setListings(response.data);
-    } catch (err: any) {
-      setError(err.message || "Failed to load listings");
+      const response = await getAdminData("/listings/v1/admin");
+      setListings(response.data || []);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Failed to load listings"
+      );
     } finally {
       setLoading(false);
     }
   }
 
-  async function handleAction(
+  function handleAction(
     listingId: string,
     listingTitle: string,
-    act: "approve" | "reject" | "feature" | "unfeature",
+    act: ListingAction
   ) {
-    setPendingListing({ id: listingId, title: listingTitle });
+    setPendingListing({
+      id: listingId,
+      title: listingTitle,
+    });
+
     setAction(act);
     setConfirmOpen(true);
   }
 
   async function executeAction() {
-    if (!pendingListing) return;
+    if (!pendingListing || !action) return;
+
     try {
       if (action === "approve") {
-        await patchAdminData(`/listings/${pendingListing.id}/moderation`, {
-          decision: "approve",
-        });
+        await patchAdminData(
+          `/listings/${pendingListing.id}/moderation`,
+          { decision: "approve" }
+        );
       } else if (action === "reject") {
-        await patchAdminData(`/listings/${pendingListing.id}/moderation`, {
-          decision: "reject",
-        });
+        await patchAdminData(
+          `/listings/${pendingListing.id}/moderation`,
+          { decision: "reject" }
+        );
       } else if (action === "feature") {
-        await patchAdminData(`/listings/${pendingListing.id}/feature`, {
-          isFeatured: true,
-        });
+        await patchAdminData(
+          `/listings/${pendingListing.id}/feature`,
+          { isFeatured: true }
+        );
       } else if (action === "unfeature") {
-        await patchAdminData(`/listings/${pendingListing.id}/feature`, {
-          isFeatured: false,
-        });
-      }
-      if (action !== "feature" && action !== "unfeature") {
-        setListings((listings) =>
-          listings.map((l) =>
-            l._id === pendingListing.id
-              ? { ...l, status: action === "approve" ? "approved" : "rejected" }
-              : l,
-          ),
+        await patchAdminData(
+          `/listings/${pendingListing.id}/feature`,
+          { isFeatured: false }
         );
       }
 
-      if (action === "feature" || action === "unfeature") {
-        setListings((listings) =>
-          listings.map((l) =>
-            l._id === pendingListing.id
-              ? { ...l, isFeatured: action === "feature" ? true : false }
-              : l,
-          ),
-        );
-      }
-    } catch (err: any) {
-      setError(err.message || "Action failed");
+      setListings((prev) =>
+        prev.map((listing) => {
+          if (listing._id !== pendingListing.id) return listing;
+
+          if (action === "approve") {
+            return { ...listing, status: "approved" };
+          }
+
+          if (action === "reject") {
+            return { ...listing, status: "rejected" };
+          }
+
+          if (action === "feature") {
+            return { ...listing, isFeatured: true };
+          }
+
+          return { ...listing, isFeatured: false };
+        })
+      );
+
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Action failed"
+      );
     } finally {
       setConfirmOpen(false);
       setPendingListing(null);
@@ -163,19 +191,16 @@ export default function ListingsPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col gap-4">
-        <div className="h-8 w-3/4 animate-pulse bg-gray-200 rounded" />
-        <div className="h-96 animate-pulse bg-gray-200 rounded" />
-      </div>
+      <ListingsSkeleton />
     );
   }
 
-  if (error) {
+  if (error && listings.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
         <EmptyState
           title="Failed to load listings"
-          description={error || "An error occurred."}
+          description={error}
         />
       </div>
     );
@@ -183,90 +208,178 @@ export default function ListingsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <h2 className="text-xl font-bold text-gray-900">Manage Listings</h2>
+
+      {/* Page Header */}
+      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="text-xl font-bold text-foreground">
+            Manage Listings
+          </h2>
+
+          <p className="mt-1 text-sm text-muted-foreground">
+            Manage, review and feature product listings.
+          </p>
+        </div>
+
+        <div className="rounded-lg border border-border bg-card px-4 py-2">
+          <p className="text-sm text-muted-foreground">
+            Total Listings:{" "}
+            <span className="font-semibold text-foreground">
+              {listings.length}
+            </span>
+          </p>
+        </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
-          <thead className="border-b border-gray-200">
-            <tr>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Image
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Title
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Category
-              </th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-900">
-                Price
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Condition
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Status
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Views
-              </th>
-              <th className="px-4 py-3 text-left text-sm font-medium text-gray-500">
-                Created
-              </th>
-              <th className="px-4 py-3 text-right text-sm font-medium text-gray-500">
-                Actions
-              </th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {listings.length === 0 ? (
+      {/* Error Message */}
+      {error && (
+        <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+          {error}
+        </div>
+      )}
+
+      {/* Listings Table */}
+      <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[1100px] text-sm">
+
+            {/* Table Header */}
+            <thead className="border-b border-border bg-muted/50">
               <tr>
-                <td colSpan={9} className="px-4 py-8 text-center text-gray-500">
-                  No listings found.
-                </td>
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Image
+                </th>
+
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Title
+                </th>
+
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Category
+                </th>
+
+                <th className="px-5 py-4 text-right font-semibold text-muted-foreground">
+                  Price
+                </th>
+
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Condition
+                </th>
+
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Status
+                </th>
+
+                <th className="px-5 py-4 text-right font-semibold text-muted-foreground">
+                  Views
+                </th>
+
+                <th className="px-5 py-4 text-left font-semibold text-muted-foreground">
+                  Created
+                </th>
+
+                <th className="px-5 py-4 text-right font-semibold text-muted-foreground">
+                  Actions
+                </th>
               </tr>
-            ) : (
-              listings.map((listing) => (
-                <tr key={listing._id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3">
-                    <div className="h-12 w-12 rounded-md bg-gray-100 flex items-center justify-center text-xs font-medium text-gray-500">
-                      IMG
-                    </div>
-                  </td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
-                    {listing.title}
-                  </td>
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">
-                    {listing.categoryId}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
-                    {listing.categoryName}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-left font-medium text-gray-900">
-                    ${listing.price}
-                  </td>
-                  <td className="px-4 py-3 text-sm">{listing.condition}</td>
-                  <td className="px-4 py-3 text-sm">
-                    <StatusBadge status={listing.status} />
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
-                    {listing.views}
-                  </td>
-                  <td className="px-4 py-3 text-sm text-gray-600">
-                    {new Date(listing.createdAt).toLocaleDateString()}
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    {renderActions(listing, handleAction)}
+            </thead>
+
+            {/* Table Body */}
+            <tbody className="divide-y divide-border">
+              {listings.length === 0 ? (
+                <tr>
+                  <td
+                    colSpan={9}
+                    className="px-4 py-12 text-center text-muted-foreground"
+                  >
+                    No listings found.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                listings.map((listing) => (
+                  <tr
+                    key={listing._id}
+                    className="transition-colors hover:bg-muted/50"
+                  >
+                    {/* Image */}
+                    <td className="px-5 py-4">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg border border-border bg-muted text-xs font-medium text-muted-foreground">
+                        IMG
+                      </div>
+                    </td>
+
+                    {/* Title */}
+                    <td className="max-w-[220px] px-5 py-4">
+                      <p className="truncate font-medium text-foreground">
+                        {listing.title}
+                      </p>
+
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        ID: {listing._id.slice(-8)}
+                      </p>
+                    </td>
+
+                    {/* Category */}
+                    <td className="px-5 py-4">
+                      <span className="text-sm text-muted-foreground">
+                        {listing.categoryName || listing.categoryId || "-"}
+                      </span>
+                    </td>
+
+                    {/* Price */}
+                    <td className="px-5 py-4 text-right">
+                      <span className="font-semibold text-foreground">
+                        ${Number(listing.price || 0).toLocaleString()}
+                      </span>
+                    </td>
+
+                    {/* Condition */}
+                    <td className="px-5 py-4">
+                      <span className="capitalize text-muted-foreground">
+                        {listing.condition || "-"}
+                      </span>
+                    </td>
+
+                    {/* Status */}
+                    <td className="px-5 py-4">
+                      <div className="flex flex-col items-start gap-1">
+                        <StatusBadge status={listing.status} />
+
+                        {listing.isFeatured && (
+                          <span className="text-xs font-medium text-[#117A66] dark:text-emerald-400">
+                            Featured
+                          </span>
+                        )}
+                      </div>
+                    </td>
+
+                    {/* Views */}
+                    <td className="px-5 py-4 text-right">
+                      <span className="text-muted-foreground">
+                        {(listing.views || 0).toLocaleString()}
+                      </span>
+                    </td>
+
+                    {/* Created */}
+                    <td className="whitespace-nowrap px-5 py-4">
+                      <span className="text-muted-foreground">
+                        {new Date(listing.createdAt).toLocaleDateString()}
+                      </span>
+                    </td>
+
+                    {/* Actions */}
+                    <td className="px-5 py-4">
+                      {renderActions(listing, handleAction)}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
+      {/* Confirmation Dialog */}
       <ConfirmDialog
         open={confirmOpen}
         onClose={() => setConfirmOpen(false)}
@@ -280,24 +393,27 @@ export default function ListingsPage() {
   );
 }
 
-function getConfirmDialogTitle(action: string | null): string {
+function getConfirmDialogTitle(action: ListingAction | null): string {
   if (action === "approve") return "Approve Listing";
   if (action === "reject") return "Reject Listing";
   if (action === "feature") return "Feature Listing";
   return "Unfeature Listing";
 }
 
-function getConfirmDialogDescription(action: string | null): string {
+function getConfirmDialogDescription(action: ListingAction | null): string {
   if (action === "approve")
     return "Are you sure you want to approve this listing?";
+
   if (action === "reject")
     return "Are you sure you want to reject this listing?";
+
   if (action === "feature")
     return "Are you sure you want to feature this listing?";
+
   return "Are you sure you want to unfeature this listing?";
 }
 
-function getConfirmLabel(action: string | null): string {
+function getConfirmLabel(action: ListingAction | null): string {
   if (action === "approve") return "Approve";
   if (action === "reject") return "Reject";
   if (action === "feature") return "Feature";

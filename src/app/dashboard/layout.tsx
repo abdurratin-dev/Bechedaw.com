@@ -3,6 +3,7 @@ import { DashboardHeader } from "@/components/layout/dashboard-header";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { SidebarProvider } from "@/components/ui/sidebar";
 
 export default async function SellerDashboardLayout({
   children,
@@ -12,18 +13,20 @@ export default async function SellerDashboardLayout({
   const session = await auth.api.getSession({
     headers: await headers(), // you need to pass the headers object.
   });
-  const role = session?.user.role || "user"
+  const role = session?.user.role || "user";
   const headersList = await headers();
   const pathname = headersList.get("x-pathname")?.split("/");
-  if(!pathname?.includes(role)) redirect(`/dashboard/${role}`)
+  if (!pathname?.includes(role)) redirect(`/dashboard/${role}`);
   console.log(!pathname?.includes(role));
   return (
     <div className="flex h-screen bg-muted">
-      <DashboardSidebar />
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <DashboardHeader />
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">{children}</main>
-      </div>
+      <SidebarProvider>
+        <DashboardSidebar />
+        <div className="flex-1 flex flex-col overflow-hidden">
+          <DashboardHeader />
+          <main className="flex-1 overflow-y-auto p-6 lg:p-8">{children}</main>
+        </div>
+      </SidebarProvider>
     </div>
   );
 }

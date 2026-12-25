@@ -6,6 +6,7 @@ export default function PublicLayout({ children } : LayoutProps< "/">) {
     return (
         <main>
             <Navbar />
+            <div className="h-16" />
             {children}
             <Footer />
         </main>

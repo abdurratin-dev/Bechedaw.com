@@ -212,24 +212,8 @@ const Navbar = () => {
               className="h-10 w-full rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-700 outline-none focus:border-[#1A7A6D] focus:ring-2 focus:ring-[#1A7A6D]/20"
             />
             <div className="flex gap-3">
-              {isAuthenticated ? (
+              
                 <MainNavbarPopover />
-              ) : (
-                <>
-                  <Link
-                    href="/sign-in"
-                    className="flex-1 rounded-full border border-gray-200 py-2.5 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
-                  >
-                    Sign in
-                  </Link>
-                  <Link
-                    href="/sign-up"
-                    className="flex-1 rounded-full bg-[#1A7A6D] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#146B5F]"
-                  >
-                    Sign up
-                  </Link>
-                </>
-              )}
             </div>
           </div>
         </div>

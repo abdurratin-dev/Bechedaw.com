@@ -34,7 +34,7 @@ const SellerCTA = async () => {
           </div>
 
           <div className="mt-6 flex flex-wrap justify-center gap-3 lg:mt-0 lg:shrink-0">
-            {user?.role === "user" ? (
+            {user?.role === "user" && (
               <Link
                 href="/become-seller"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A7A6D] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
@@ -42,7 +42,8 @@ const SellerCTA = async () => {
                 Become a Seller
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-            ) : (
+            )}
+            {user?.role === "seller" && (
               <Link
                 href="/dashboard/seller"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A7A6D] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"

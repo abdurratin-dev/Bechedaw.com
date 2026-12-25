@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -185,9 +184,20 @@ export function MainNavbarPopover() {
 
   if (!user) {
     return (
-      <Link href="/sign-in">
-        <Button variant="outline">Sign In</Button>
-      </Link>
+      <>
+        <Link
+          href="/sign-in"
+          className="flex-1 rounded-full border border-gray-500 py-2.5 text-center text-sm font-medium text-gray-700 hover:bg-gray-50"
+        >
+          Sign in
+        </Link>
+        <Link
+          href="/sign-up"
+          className="flex-1 rounded-full bg-[#1A7A6D] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#146B5F]"
+        >
+          Sign up
+        </Link>
+      </>
     );
   }
 
@@ -202,10 +212,7 @@ export function MainNavbarPopover() {
             aria-label="Open account menu"
           >
             <Avatar className="h-9 w-9">
-              <AvatarImage
-                src={user.image || ""}
-                alt={user.name || "User"}
-              />
+              <AvatarImage src={user.image || ""} alt={user.name || "User"} />
               <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                 {user.name?.charAt(0)?.toUpperCase() || "U"}
               </AvatarFallback>
@@ -223,10 +230,7 @@ export function MainNavbarPopover() {
         <PopoverHeader className="border-b border-border bg-muted/40 p-4">
           <div className="flex items-center gap-3">
             <Avatar className="h-12 w-12">
-              <AvatarImage
-                src={user.image || ""}
-                alt={user.name || "User"}
-              />
+              <AvatarImage src={user.image || ""} alt={user.name || "User"} />
               <AvatarFallback className="bg-primary/10 text-primary font-semibold">
                 {user.name?.charAt(0)?.toUpperCase() || "U"}
               </AvatarFallback>

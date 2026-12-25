@@ -1,7 +1,16 @@
 
-function Skeleton({ className = "" }: { className?: string }) {
+import type { CSSProperties } from "react";
+
+function Skeleton({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
     <div
+      style={style}
       className={`animate-pulse rounded-lg bg-muted-foreground/15 ${className}`}
     />
   );
@@ -52,7 +61,6 @@ export default function SellerDashboardSkeleton() {
 
       {/* Analytics Charts */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-
         {/* Monthly Orders - Line Chart */}
         <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-card p-5 shadow-sm sm:p-6">
           <div className="mb-5 space-y-2">
@@ -98,7 +106,7 @@ export default function SellerDashboardSkeleton() {
               (height, index) => (
                 <Skeleton
                   key={index}
-                  className="h-full w-full max-w-7 rounded-t-md"
+                  className="w-full max-w-7 rounded-t-md"
                   style={{ height: `${height}%` }}
                 />
               )
@@ -114,7 +122,6 @@ export default function SellerDashboardSkeleton() {
           </div>
 
           <div className="flex h-[280px] flex-col items-center justify-center gap-5">
-
             {/* Donut Placeholder */}
             <div className="relative flex h-44 w-44 items-center justify-center">
               <Skeleton className="absolute inset-0 rounded-full" />
@@ -137,7 +144,6 @@ export default function SellerDashboardSkeleton() {
 
       {/* Recent Orders Table */}
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-
         {/* Section Header */}
         <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
@@ -224,7 +230,6 @@ export default function SellerDashboardSkeleton() {
 
       {/* Recent Listings Table */}
       <div className="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
-
         {/* Section Header */}
         <div className="flex flex-col gap-3 border-b border-border px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">

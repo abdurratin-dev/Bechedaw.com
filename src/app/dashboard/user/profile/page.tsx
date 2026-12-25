@@ -1,11 +1,13 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
-import type { StripEmptyObjects } from "better-auth";
+import type { CSSProperties } from "react";
 import { authClient } from "@/lib/auth-client";
 
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
+import ProfileSkeleton from "@/components/skeleton/profile";
 
 import {
   UserRound,
@@ -21,7 +23,6 @@ import {
   Loader2,
   BadgeCheck,
 } from "lucide-react";
-import ProfileSkeleton from "@/components/skeleton/profile";
 
 interface IProfile {
   id: string;
@@ -39,42 +40,59 @@ interface IProfile {
 }
 
 export default function ProfilePage() {
-  const [profile, setProfile] = useState<IProfile | undefined | null >()
+  const [profile, setProfile] = useState<IProfile | null>(null);
 
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [loading,setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
+
   const [images, setImages] = useState("");
   const [files, setFiles] = useState("");
 
-  const { data: session } = authClient.useSession();
+  const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 
+  // Load Profile Data
   useEffect(() => {
+    if (isPending) return;
+
     if (user) {
-      setProfile(user);
+      setProfile({
+        id: user.id,
+        createdAt: new Date(user.createdAt),
+        updatedAt: new Date(user.updatedAt),
+        email: user.email,
+        emailVerified: user.emailVerified,
+        name: user.name,
+        image: user.image,
+        role: user.role ?? null,
+        sellerStatus: user.sellerStatus ?? null,
+        isBanned: user.isBanned ?? null,
+        address: user.address ?? null,
+        phone: user.phone ?? null,
+      });
+
       setFiles(user.image || "");
       setImages(user.image || "");
-      setLoading(false)
+    } else {
+      setProfile(null);
     }
-  }, [user]);
 
-  if(!user){
-    return(
-      <ProfileSkeleton />
-    )
-  }
+    setLoading(false);
+  }, [user, isPending]);
 
   // Update Profile Fields
   function updateField(field: keyof IProfile, value: string) {
-    if (!profile) return;
-
-    setProfile((prev) => (prev ? { ...prev, [field]: value } : prev));
+    setProfile((prev) =>
+      prev ? { ...prev, [field]: value } : prev
+    );
   }
 
   // Upload Profile Image
-  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handleFileChange(
+    e: React.ChangeEvent<HTMLInputElement>
+  ) {
     const file = e.target.files?.[0];
 
     if (!file) return;
@@ -112,7 +130,11 @@ export default function ProfilePage() {
       setFiles(uploadImg.data.display_url);
       setImages(uploadImg.data.display_url);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to upload image");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to upload image"
+      );
     } finally {
       setUploading(false);
       e.target.value = "";
@@ -126,7 +148,7 @@ export default function ProfilePage() {
   }
 
   // Save Profile
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!profile) return;
@@ -135,27 +157,55 @@ export default function ProfilePage() {
     setError(null);
 
     try {
-      await authClient.updateUser({
+      const response = await authClient.updateUser({
         name: profile.name,
         phone: profile.phone || "",
         address: profile.address || "",
         image: images,
       });
+
+      if (response.error) {
+        throw new Error(response.error.message || "Failed to update profile");
+      }
+
+      setProfile((prev) =>
+        prev
+          ? {
+              ...prev,
+              image: images,
+              updatedAt: new Date(),
+            }
+          : prev
+      );
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to update profile");
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Failed to update profile"
+      );
     } finally {
       setSaving(false);
     }
   }
 
+  // Loading State
+  if (loading || isPending) {
+    return <ProfileSkeleton />;
+  }
+
+  // Error State
   if (error && !profile) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState title="Failed to load profile" description={error} />
+        <EmptyState
+          title="Failed to load profile"
+          description={error}
+        />
       </div>
     );
   }
 
+  // Empty State
   if (!profile) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -391,7 +441,7 @@ export default function ProfilePage() {
 
             {/* Error Message */}
             {error && (
-              <div className="rounded-lg border border-red-300 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400">
+              <div className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -491,7 +541,7 @@ export default function ProfilePage() {
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-semibold ${
                     profile.isBanned
-                      ? "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-400"
+                      ? "bg-destructive/10 text-destructive"
                       : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400"
                   }`}
                 >
@@ -537,7 +587,7 @@ export default function ProfilePage() {
   );
 }
 
-function getStatusClass(status: string | undefined): string {
+function getStatusClass(status: string): string {
   if (status === "approved") {
     return "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400";
   }

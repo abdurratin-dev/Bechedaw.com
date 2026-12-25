@@ -5,20 +5,43 @@ import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import {
   LayoutDashboard,
+  Users,
+  UserPlus,
   ShoppingBag,
-  Plus,
+  List,
+  Layout,
   CreditCard,
-  ShoppingCart,
-  Home,
+  MessageCircle,
+  ShieldAlert,
   LogOut,
   Menu,
   ChevronLeft,
-  MessageCircle,
+  Plus,
+  ShoppingCart,
   User,
+  Heart,
+  Store,
 } from "lucide-react";
 import Link from "next/link";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
-const navItems = [
+const AdminNavItems = [
+  { name: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+  { name: "Users", href: "/dashboard/admin/users", icon: Users },
+  { name: "Sellers", href: "/dashboard/admin/sellers", icon: UserPlus },
+  { name: "Listings", href: "/dashboard/admin/listings", icon: ShoppingBag },
+  { name: "Categories", href: "/dashboard/admin/categories", icon: Layout },
+  { name: "Orders", href: "/dashboard/admin/orders", icon: List },
+  {
+    name: "Transactions",
+    href: "/dashboard/admin/transactions",
+    icon: CreditCard,
+  },
+  { name: "Reviews", href: "/dashboard/admin/reviews", icon: MessageCircle },
+  { name: "Chat", href: "/dashboard/admin/chat", icon: MessageCircle },
+];
+
+const SellerNavItems = [
   { name: "Overview", href: "/dashboard/seller", icon: LayoutDashboard },
   {
     name: "My Listings",
@@ -41,25 +64,29 @@ const navItems = [
   { name: "Chat", href: "/dashboard/seller/chat", icon: MessageCircle },
 ];
 
-export function SellerSidebar({
-  isChatbotOpen,
-  setIsChatbotOpen,
-}: {
-  isChatbotOpen: boolean;
-  setIsChatbotOpen: Dispatch<SetStateAction<boolean>>;
-}) {
+const UserNavItems = [
+  { name: "Overview", href: "/dashboard/user", icon: LayoutDashboard },
+  { name: "My Orders", href: "/dashboard/user/orders", icon: ShoppingCart },
+  { name: "Wishlist", href: "/dashboard/user/wishlist", icon: Heart },
+  { name: "My Reviews", href: "/dashboard/user/reviews", icon: MessageCircle },
+  { name: "Become seller", href: "/dashboard/user/become-seller", icon: Store },
+  { name: "Profile Settings", href: "/dashboard/user/profile", icon: User },
+  { name: "Chat", href: "/dashboard/user/chat", icon: MessageCircle },
+];
+
+export function DashboardSidebar(){
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const { data: session } = authClient.useSession();
+  const user = session?.user;
+
+  const navItems = user?.role === "admin" ? AdminNavItems : user?.role === "seller" ? SellerNavItems : UserNavItems
 
   const handleLogout = async () => {
     await authClient.signOut();
     router.push("/");
     router.refresh();
-  };
-
-  const handleChatbotClick = () => {
-    setIsChatbotOpen((prev) => !prev);
   };
 
   return (
@@ -101,34 +128,33 @@ export function SellerSidebar({
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
-              <button
+              <Link
                 key={item.name}
-                onClick={() => {
-                  if (item.name === "AI Chatbot") {
-                    handleChatbotClick();
-                  } else {
-                    router.push(item.href);
-                  }
-                }}
+                href={item.href}
                 className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#1A7A6D]/10 text-[#1A7A6D] border-r-2 border-[#1A7A6D]" : "text-gray-600 hover:bg-gray-100 hover:text-[#1A7A6D]"}`}
               >
                 <item.icon className="h-5 w-5" />
                 <span className="hidden lg:inline">{item.name}</span>
-              </button>
+              </Link>
             );
           })}
         </nav>
 
         <div className="p-4 border-t border-gray-200 bg-white">
           <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 rounded-lg">
-            <div className="h-8 w-8 rounded-full bg-gray-200 flex items-center justify-center text-sm font-medium text-gray-600">
-              S
-            </div>
+            <Avatar>
+              <AvatarImage
+                src={user?.image || ""}
+                alt={user?.name}
+                className="grayscale"
+              />
+              <AvatarFallback>{user?.name[0]}</AvatarFallback>
+            </Avatar>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-gray-900 truncate">
-                Seller
+                {user?.name}
               </p>
-              <p className="text-xs text-gray-500 truncate">Seller Account</p>
+              <p className="text-xs text-gray-500 truncate">{user?.role}</p>
             </div>
           </div>
           <button
@@ -136,7 +162,7 @@ export function SellerSidebar({
             className="mt-3 w-full flex items-center gap-3 px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg"
           >
             <LogOut className="h-4 w-4" />
-            <span>Logout</span>
+            <span>Log out</span>
           </button>
         </div>
       </aside>

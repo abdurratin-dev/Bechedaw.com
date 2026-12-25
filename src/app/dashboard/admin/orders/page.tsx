@@ -101,13 +101,6 @@ export default function OrdersPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-900">Manage Orders</h2>
-        <div className="relative w-full md:w-64">
-          <input
-            type="text"
-            placeholder="Search order ID, buyer, or seller..."
-            className="w-full h-9 pl-10 pr-4 rounded-full border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-          />
-        </div>
       </div>
 
       <div className="overflow-x-auto">
@@ -137,7 +130,7 @@ export default function OrdersPage() {
                   <td className="px-4 py-3 text-sm font-medium text-gray-900 truncate">ORD-{order._id.toUpperCase()}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{order.buyerId.name}</td>
                   <td className="px-4 py-3 text-sm text-gray-600">{order.sellerId.name}</td>
-                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingId.title}</td>
+                  <td className="px-4 py-3 text-sm text-gray-600 truncate max-w-[150px]">{order.listingId?.title || ""}</td>
                   <td className="px-4 py-3 text-sm text-right font-medium text-gray-900">${order.amount}</td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.status} /></td>
                   <td className="px-4 py-3 text-sm"><StatusBadge status={order.paymentStatus} /></td>

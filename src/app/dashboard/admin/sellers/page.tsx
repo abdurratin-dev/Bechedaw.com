@@ -130,13 +130,6 @@ export default function SellersPage() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-xl font-bold text-gray-900">Manage Sellers</h2>
-        <div className="relative w-full md:w-64">
-          <input
-            type="text"
-            placeholder="Search name, email, or business..."
-            className="w-full h-9 pl-10 pr-4 rounded-full border border-gray-200 bg-gray-50 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
-          />
-        </div>
       </div>
 
       <div className="overflow-x-auto">

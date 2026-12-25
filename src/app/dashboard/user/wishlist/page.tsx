@@ -205,7 +205,7 @@ export default function WishlistPage() {
               />
             </div>
             <div className="p-4 flex flex-col flex-1">
-              <h3 className="text-base font-bold text-gray-900 group-hover:text-[#1A7A6D] truncate">
+              <h3 className="text-base font-bold text-gray-900 group-hover:text-[#117A66] truncate">
                 {listing.title}
               </h3>
               <p className="text-sm text-gray-600 line-clamp-2 mb-3">
@@ -230,7 +230,7 @@ export default function WishlistPage() {
               <div className="mt-auto flex items-center justify-between pt-2">
                 <Link
                   href={`/browse/${listing._id}`}
-                  className="text-sm font-medium text-[#1A7A6D] hover:text-[#1A7A6D]/80 hover:underline"
+                  className="text-sm font-medium text-[#117A66] hover:text-[#117A66]/80 hover:underline"
                 >
                   View Details
                 </Link>

@@ -23,7 +23,7 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
           </div>
           <Link
             href="/browse"
-            className="flex shrink-0 items-center gap-1 text-sm font-semibold text-[#1A7A6D] hover:underline"
+            className="flex shrink-0 items-center gap-1 text-sm font-semibold text-[#117A66] hover:underline"
           >
             See All <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -32,7 +32,7 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
         {error ? (
           <div role="alert" className="rounded-xl border border-red-100 bg-red-50 p-6 text-center">
             <p className="text-sm font-medium text-red-700">Couldn&apos;t load categories right now.</p>
-            <Link href="/browse" className="mt-2 inline-block text-sm font-semibold text-[#1A7A6D] hover:underline">
+            <Link href="/browse" className="mt-2 inline-block text-sm font-semibold text-[#117A66] hover:underline">
               Browse all listings instead
             </Link>
           </div>
@@ -65,11 +65,11 @@ const PopularCategories = ({ categories, error = false }: PopularCategoriesProps
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-1 px-3 py-3">
-                  <span className="truncate text-sm font-semibold text-gray-900 transition-colors group-hover:text-[#1A7A6D]">
+                  <span className="truncate text-sm font-semibold text-gray-900 transition-colors group-hover:text-[#117A66]">
                     {cat.name}
                   </span>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#1A7A6D]"
+                    className="h-4 w-4 shrink-0 text-gray-300 transition-all group-hover:translate-x-0.5 group-hover:text-[#117A66]"
                     aria-hidden="true"
                   />
                 </div>

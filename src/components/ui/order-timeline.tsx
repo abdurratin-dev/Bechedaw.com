@@ -20,7 +20,7 @@ export function OrderTimeline({ steps }: OrderTimelineProps) {
           {index < steps.length - 1 && (
             <div className="absolute top-8 bottom-8 left-3 w-0.5">
               {step.completed ? (
-                <div className="h-full bg-[#1A7A6D]" />
+                <div className="h-full bg-[#117A66]" />
               ) : (
                 <div className="h-full bg-gray-200" />
               )}
@@ -30,7 +30,7 @@ export function OrderTimeline({ steps }: OrderTimelineProps) {
           {/* Timeline marker */}
           <div className={`z-10 flex items-center justify-center ${
             step.completed
-              ? "w-8 h-8 rounded-full bg-[#1A7A6D] text-white shadow-sm"
+              ? "w-8 h-8 rounded-full bg-[#117A66] text-white shadow-sm"
               : "w-8 h-8 rounded-full border-2 border-gray-200 bg-white text-gray-400"
           }`}>
             {step.completed ? "✓" : String.fromCharCode(65 + index)}

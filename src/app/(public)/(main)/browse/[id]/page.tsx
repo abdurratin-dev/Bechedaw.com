@@ -247,7 +247,7 @@ export default function ListingDetailPage({
                   <WishlistButton listingId={listing._id} />
                   <Link
                     href={`/order/create/${listing._id}`}
-                    className="bg-[#1A7A6D] text-white hover:bg-[#146B5F] px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                    className="bg-[#117A66] text-white hover:bg-[#0E5B4C] px-4 py-2 rounded-full text-sm font-medium transition-colors"
                   >
                     Order now
                   </Link>
@@ -256,7 +256,7 @@ export default function ListingDetailPage({
                 <>
                   <Link
                     href="/sign-in"
-                    className="bg-[#1A7A6D] text-white hover:bg-[#146B5F] px-4 py-2 rounded-full text-sm font-medium transition-colors"
+                    className="bg-[#117A66] text-white hover:bg-[#0E5B4C] px-4 py-2 rounded-full text-sm font-medium transition-colors"
                   >Sign In</Link>
                   <p>Please Sign In then before order product</p>
                 </>

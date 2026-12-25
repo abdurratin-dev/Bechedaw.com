@@ -78,7 +78,7 @@ export default function SellerDashboardPage() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={monthlyOrders || []} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <Line type="monotone" dataKey="count" stroke="#1A7A6D" strokeWidth={2} />
+                <Line type="monotone" dataKey="count" stroke="#117A66" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -88,7 +88,7 @@ export default function SellerDashboardPage() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={monthlyRevenue || []} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                <Bar dataKey="amount" fill="#1A7A6D" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="amount" fill="#117A66" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -100,7 +100,7 @@ export default function SellerDashboardPage() {
               <PieChart>
                 <Pie data={listingStatusDistribution || []} dataKey="count" nameKey="status" cx="50%" cy="50%" outerRadius={80} fill="#8884d8" label>
                   {(listingStatusDistribution || []).map((entry: any, index: number) => (
-                    <Cell key={`cell-${index}`} fill={["#1A7A6D", "#0E5B4C", "#0D4C41", "#146B5F"][index % 4]} />
+                    <Cell key={`cell-${index}`} fill={["#117A66", "#0E5B4C", "#0D4C41", "#0E5B4C"][index % 4]} />
                   ))}
                 </Pie>
               </PieChart>

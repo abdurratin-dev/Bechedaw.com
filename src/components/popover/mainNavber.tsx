@@ -194,7 +194,7 @@ export function MainNavbarPopover() {
         </Link>
         <Link
           href="/sign-up"
-          className="flex-1 rounded-full bg-[#1A7A6D] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#146B5F]"
+          className="flex-1 rounded-full bg-[#117A66] py-2.5 text-center text-sm font-semibold text-white hover:bg-[#0E5B4C]"
         >
           Sign up
         </Link>

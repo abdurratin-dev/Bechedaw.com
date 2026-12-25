@@ -96,7 +96,7 @@ export function DashboardSidebar(){
       >
         <div className="flex h-16 items-center justify-between px-4 bg-white border-b border-gray-200">
           <Link href="/" className="flex shrink-0 items-center gap-2">
-            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A7A6D] text-white">
+            <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#117A66] text-white">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -112,8 +112,8 @@ export function DashboardSidebar(){
                 />
               </svg>
             </span>
-            <span className="text-xl font-bold tracking-tight text-[#1A7A6D]">
-              bechedaw<span className="text-[#1A7A6D]">.</span>com
+            <span className="text-xl font-bold tracking-tight text-[#117A66]">
+              bechedaw<span className="text-[#117A66]">.</span>com
             </span>
           </Link>
           <button
@@ -131,7 +131,7 @@ export function DashboardSidebar(){
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#1A7A6D]/10 text-[#1A7A6D] border-r-2 border-[#1A7A6D]" : "text-gray-600 hover:bg-gray-100 hover:text-[#1A7A6D]"}`}
+                className={`flex w-full items-center gap-3 px-4 py-3 text-sm font-medium transition-colors ${isActive ? "bg-[#117A66]/10 text-[#117A66] border-r-2 border-[#117A66]" : "text-gray-600 hover:bg-gray-100 hover:text-[#117A66]"}`}
               >
                 <item.icon className="h-5 w-5" />
                 <span className="hidden lg:inline">{item.name}</span>

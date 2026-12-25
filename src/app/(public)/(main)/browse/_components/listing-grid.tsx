@@ -90,7 +90,7 @@ export function ListingGrid({ listings, meta }: ListingGridProps) {
               </div>
               <div className="p-4">
                 <div className="flex justify-between items-start mb-2">
-                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#1A7A6D] truncate">
+                  <h3 className="text-base font-bold text-gray-900 group-hover:text-[#117A66] truncate">
                     {listing.title}
                   </h3>
                 </div>
@@ -115,7 +115,7 @@ export function ListingGrid({ listings, meta }: ListingGridProps) {
                   </span>
                   <Link
                     href={`/browse/${listing._id}`}
-                    className="text-sm font-medium text-[#1A7A6D] hover:text-[#1A7A6D]/80 hover:underline"
+                    className="text-sm font-medium text-[#117A66] hover:text-[#117A66]/80 hover:underline"
                   >
                     View Details
                   </Link>

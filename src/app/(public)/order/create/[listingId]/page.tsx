@@ -304,7 +304,7 @@ export default function OrderCreationPage({
                       onChange={(e) =>
                         handleInputChange("fullName", e.target.value)
                       }
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
@@ -316,7 +316,7 @@ export default function OrderCreationPage({
                       type="email"
                       value={user.email}
                       readOnly
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm bg-gray-50 focus:ring-2 focus:ring-[#117A66] outline-none"
                     />
                   </div>
                   <div className="space-y-3">
@@ -330,7 +330,7 @@ export default function OrderCreationPage({
                         handleInputChange("phone", e.target.value)
                       }
                       placeholder="+880 1xxx xxxxxx"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
@@ -345,7 +345,7 @@ export default function OrderCreationPage({
                         handleInputChange("street", e.target.value)
                       }
                       placeholder="House, Road, Area"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
@@ -360,7 +360,7 @@ export default function OrderCreationPage({
                         handleInputChange("city", e.target.value)
                       }
                       placeholder="Dhaka"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                       required
                     />
                   </div>
@@ -375,7 +375,7 @@ export default function OrderCreationPage({
                         handleInputChange("postalCode", e.target.value)
                       }
                       placeholder="1212"
-                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                      className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                     />
                   </div>
                 </div>
@@ -394,7 +394,7 @@ export default function OrderCreationPage({
                     }
                     placeholder="Any special delivery instructions..."
                     rows={3}
-                    className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+                    className="w-full h-24 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
                   />
                 </div>
 
@@ -423,7 +423,7 @@ export default function OrderCreationPage({
                       <span className="text-sm font-bold text-gray-900">
                         Total
                       </span>
-                      <span className="text-lg font-bold text-[#1A7A6D]">
+                      <span className="text-lg font-bold text-[#117A66]">
                         ${total?.toFixed(2)}
                       </span>
                     </div>
@@ -434,7 +434,7 @@ export default function OrderCreationPage({
                   <Button
                     type="submit"
                     disabled={submitting}
-                    className="w-full h-12 bg-[#1A7A6D] text-white hover:bg-[#146B5F] disabled:opacity-50"
+                    className="w-full h-12 bg-[#117A66] text-white hover:bg-[#0E5B4C] disabled:opacity-50"
                   >
                     {submitting
                       ? "Placing Order..."

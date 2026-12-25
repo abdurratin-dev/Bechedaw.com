@@ -53,7 +53,7 @@ const Navbar = () => {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
         {/* ── Logo ── */}
         <Link href="/" className="flex shrink-0 items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A7A6D] text-white">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#117A66] text-white">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -74,8 +74,8 @@ const Navbar = () => {
               />
             </svg>
           </span>
-          <span className="text-xl font-bold tracking-tight text-[#1A7A6D]">
-            bechedaw<span className="text-[#1A7A6D]">.</span>com
+          <span className="text-xl font-bold tracking-tight text-[#117A66]">
+            bechedaw<span className="text-[#117A66]">.</span>com
           </span>
         </Link>
 
@@ -85,7 +85,7 @@ const Navbar = () => {
             <li key={link.label}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-gray-700 transition-colors hover:text-[#1A7A6D]"
+                className="text-sm font-medium text-gray-700 transition-colors hover:text-[#117A66]"
               >
                 {link.label}
               </Link>
@@ -137,7 +137,7 @@ const Navbar = () => {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="block text-sm font-medium text-gray-700 hover:text-[#1A7A6D]"
+                  className="block text-sm font-medium text-gray-700 hover:text-[#117A66]"
                 >
                   {link.label}
                 </Link>

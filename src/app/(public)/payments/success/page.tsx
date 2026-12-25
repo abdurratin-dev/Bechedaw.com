@@ -83,7 +83,7 @@ export default function PaymentSuccessPage() {
             </div>
             <div className="flex justify-between items-center pt-2">
               <span className="text-sm font-medium text-gray-500">Amount</span>
-              <span className="text-lg font-bold text-[#1A7A6D]">
+              <span className="text-lg font-bold text-[#117A66]">
                 ${orderData?.amount?.toFixed(2) || "0.00"}
               </span>
             </div>
@@ -97,7 +97,7 @@ export default function PaymentSuccessPage() {
         <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
           <Button
             onClick={handleViewOrders}
-            className="flex-1 bg-[#1A7A6D] text-white hover:bg-[#146B5F]"
+            className="flex-1 bg-[#117A66] text-white hover:bg-[#0E5B4C]"
           >
             View My Orders
           </Button>

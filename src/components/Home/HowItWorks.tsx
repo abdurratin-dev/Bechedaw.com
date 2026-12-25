@@ -35,10 +35,10 @@ const HowItWorks = () => {
           {steps.map((step, i) => (
             <li key={step.title} className="relative flex flex-col items-center text-center">
               <div className="relative">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#1A7A6D]/10 text-[#1A7A6D]">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#117A66]/10 text-[#117A66]">
                   <step.icon className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#1A7A6D] text-xs font-bold text-white">
+                <span className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#117A66] text-xs font-bold text-white">
                   {i + 1}
                 </span>
               </div>

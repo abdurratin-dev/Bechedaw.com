@@ -114,7 +114,7 @@ export default function CreateListingPage({
               onChange={(e) => {
                 setTitle(e.target.value);
               }}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -127,7 +127,7 @@ export default function CreateListingPage({
               placeholder="Describe your product..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -139,7 +139,7 @@ export default function CreateListingPage({
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="">Select category</option>
@@ -158,7 +158,7 @@ export default function CreateListingPage({
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="">Select condition</option>
@@ -177,7 +177,7 @@ export default function CreateListingPage({
               placeholder="0.00"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -191,7 +191,7 @@ export default function CreateListingPage({
               placeholder="City, area"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>

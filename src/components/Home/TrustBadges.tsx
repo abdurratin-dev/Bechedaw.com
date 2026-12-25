@@ -42,7 +42,7 @@ const TrustBadges = () => {
               key={reason.title}
               className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="mb-4 inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+              <div className="mb-4 inline-flex rounded-full bg-[#117A66]/10 p-3 text-[#117A66]">
                 <reason.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="text-base font-semibold text-gray-900">{reason.title}</h3>

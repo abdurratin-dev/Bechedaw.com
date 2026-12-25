@@ -153,7 +153,7 @@ export default function EditListingPage({ params }:{params : Promise<{
               type="text"
               value={listing.title}
               onChange={(e) => updateField("title", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -165,7 +165,7 @@ export default function EditListingPage({ params }:{params : Promise<{
             <textarea
               value={listing.description}
               onChange={(e) => updateField("description", e.target.value)}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -177,7 +177,7 @@ export default function EditListingPage({ params }:{params : Promise<{
             <select
               value={listing.categoryId}
               onChange={(e) => updateField("categoryId", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               {
@@ -195,7 +195,7 @@ export default function EditListingPage({ params }:{params : Promise<{
             <select
               value={listing.condition}
               onChange={(e) => updateField("condition", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             >
               <option value="new">New</option>
@@ -213,7 +213,7 @@ export default function EditListingPage({ params }:{params : Promise<{
               onChange={(e) =>
                 updateField("price", parseFloat(e.target.value) || 0)
               }
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -226,7 +226,7 @@ export default function EditListingPage({ params }:{params : Promise<{
               type="text"
               value={listing.location}
               onChange={(e) => updateField("location", e.target.value)}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>

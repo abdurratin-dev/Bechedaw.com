@@ -18,7 +18,7 @@ export function Bercharts({ monthlyRevenue } : {monthlyRevenue : {_id:string ,am
           data={monthlyRevenue || []}
           margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
         >
-          <Bar dataKey="amount" fill="#1A7A6D" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="amount" fill="#117A66" radius={[4, 4, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </div>
@@ -40,7 +40,7 @@ export function Linecharts({
           <Line
             type="monotone"
             dataKey="count"
-            stroke="#1A7A6D"
+            stroke="#117A66"
             strokeWidth={2}
           />
         </LineChart>
@@ -72,7 +72,7 @@ export function Piecharts({
               (entry: any, index: number) => (
                 <Cell
                   key={`cell-${index}`}
-                  fill={["#1A7A6D", "#0E5B4C", "#0D4C41", "#146B5F"][index % 4]}
+                  fill={["#117A66", "#0E5B4C", "#0D4C41", "#0E5B4C"][index % 4]}
                 />
               ),
             )}

@@ -102,13 +102,13 @@ export function MarketplaceSearch() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="e.g. laptop, sofa, bicycle"
-                className="h-12 w-full rounded-full border border-gray-200 bg-white pl-11 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-[#1A7A6D] focus:ring-2 focus:ring-[#1A7A6D]/20"
+                className="h-12 w-full rounded-full border border-gray-200 bg-white pl-11 pr-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-[#117A66] focus:ring-2 focus:ring-[#117A66]/20"
               />
             </div>
             <button
               type="submit"
               disabled={status === "loading"}
-              className="h-12 rounded-full bg-[#1A7A6D] px-8 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-12 rounded-full bg-[#117A66] px-8 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0E5B4C] hover:shadow-md active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {status === "loading" ? "Searching…" : "Search"}
             </button>
@@ -141,7 +141,7 @@ export function MarketplaceSearch() {
               <button
                 type="button"
                 onClick={clearSearch}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:border-[#1A7A6D] hover:text-[#1A7A6D]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 transition-colors hover:border-[#117A66] hover:text-[#117A66]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
                 Clear search
@@ -163,7 +163,7 @@ export function MarketplaceSearch() {
                 <div className="mt-8 text-center">
                   <Link
                     href="/browse"
-                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#1A7A6D] hover:text-[#1A7A6D]"
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#117A66] hover:text-[#117A66]"
                   >
                     Browse all listings
                     <Search className="h-4 w-4" aria-hidden="true" />

@@ -14,7 +14,7 @@ export function ChatbotHeader({
   avatarColor,
 }: ChatbotHeaderProps) {
   return (
-    <div className="flex items-center justify-between p-4 bg-[#1A7A6D] text-white rounded-t-2xl">
+    <div className="flex items-center justify-between p-4 bg-[#117A66] text-white rounded-t-2xl">
       <div className="flex items-center gap-3">
         <div className={`w-10 h-10 rounded-full ${avatarColor} flex items-center justify-center`}>
           <Bot size={20} />

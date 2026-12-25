@@ -18,7 +18,7 @@ export function ChatbotTrigger({
     <button
       onClick={onOpen}
       className={
-        "fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#1A7A6D] text-white flex items-center justify-center shadow-lg hover:bg-[#146B5F] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#1A7A6D] offset-[0,0]"
+        "fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#117A66] text-white flex items-center justify-center shadow-lg hover:bg-[#0E5B4C] transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-[#117A66] offset-[0,0]"
       }
       aria-label="Open chatbot"
     >

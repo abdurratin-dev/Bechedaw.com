@@ -96,7 +96,7 @@ export default function CreateCategoryPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={NAME_MAX}
-              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
               required
             />
           </div>
@@ -116,7 +116,7 @@ export default function CreateCategoryPage() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               maxLength={DESCRIPTION_MAX}
-              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none"
+              className="w-full h-32 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none"
             />
           </div>
 
@@ -138,7 +138,7 @@ export default function CreateCategoryPage() {
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 rounded border-gray-300 text-[#1A7A6D] focus:ring-[#1A7A6D]"
+                className="h-4 w-4 rounded border-gray-300 text-[#117A66] focus:ring-[#117A66]"
               />
               Active — visible to sellers and buyers
             </label>

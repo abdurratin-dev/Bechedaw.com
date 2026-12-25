@@ -25,7 +25,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
         {/* Left content */}
         <div className="space-y-6">
-          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#117A66]">
             Buy • Sell • Save
           </span>
 
@@ -44,7 +44,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
           <div className="flex flex-wrap gap-4">
             <Link
               href="/browse"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] hover:shadow-md active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#117A66] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0E5B4C] hover:shadow-md active:scale-[0.97]"
             >
               Explore Listings
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -54,7 +54,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
           <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-sm text-gray-500">
             {trustPoints.map((point) => (
               <li key={point.label} className="flex items-center gap-1.5">
-                <point.icon className="h-4 w-4 text-[#1A7A6D]" aria-hidden="true" />
+                <point.icon className="h-4 w-4 text-[#117A66]" aria-hidden="true" />
                 {point.label}
               </li>
             ))}
@@ -63,8 +63,8 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
 
         {/* Right visual — collage of real listing photos */}
         <div className="relative mx-auto aspect-[4/3] w-full max-w-md lg:max-w-none" aria-hidden="true">
-          <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full bg-[#1A7A6D]/10" />
-          <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#1A7A6D]/5" />
+          <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full bg-[#117A66]/10" />
+          <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#117A66]/5" />
 
           {items.length > 0 ? (
             items.slice(0, 3).map((item, i) => (
@@ -83,7 +83,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
                 </div>
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5">
                   <span className="truncate text-xs font-medium text-gray-600">{item.title}</span>
-                  <span className="shrink-0 rounded-full bg-[#1A7A6D]/10 px-2 py-0.5 text-xs font-bold text-[#1A7A6D]">
+                  <span className="shrink-0 rounded-full bg-[#117A66]/10 px-2 py-0.5 text-xs font-bold text-[#117A66]">
                     ${item.price}
                   </span>
                 </div>
@@ -91,7 +91,7 @@ const HeroSection = ({ items }: { items: HeroItem[] }) => {
             ))
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="rounded-2xl border border-gray-100 bg-white p-10 text-[#1A7A6D] shadow-xl">
+              <div className="rounded-2xl border border-gray-100 bg-white p-10 text-[#117A66] shadow-xl">
                 <Store className="h-12 w-12" />
               </div>
             </div>

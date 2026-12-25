@@ -24,7 +24,7 @@ const FeaturedListings = ({ listings, error = false }: FeaturedListingsProps) =>
           </div>
           <Link
             href="/browse"
-            className="flex shrink-0 items-center gap-1 text-sm font-semibold text-[#1A7A6D] hover:underline"
+            className="flex shrink-0 items-center gap-1 text-sm font-semibold text-[#117A66] hover:underline"
           >
             View All Listings <ArrowRight size={16} aria-hidden="true" />
           </Link>
@@ -33,7 +33,7 @@ const FeaturedListings = ({ listings, error = false }: FeaturedListingsProps) =>
         {error ? (
           <div role="alert" className="rounded-xl border border-red-100 bg-red-50 p-8 text-center">
             <p className="text-sm font-medium text-red-700">Couldn&apos;t load listings right now.</p>
-            <Link href="/browse" className="mt-2 inline-block text-sm font-semibold text-[#1A7A6D] hover:underline">
+            <Link href="/browse" className="mt-2 inline-block text-sm font-semibold text-[#117A66] hover:underline">
               Browse all listings instead
             </Link>
           </div>

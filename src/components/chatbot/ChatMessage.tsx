@@ -114,7 +114,7 @@ const markdownComponents: Components = {
         href={url}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="font-medium break-words text-[#1A7A6D] underline underline-offset-2 hover:no-underline dark:text-[#4ecdc4]"
+        className="font-medium break-words text-[#117A66] underline underline-offset-2 hover:no-underline dark:text-[#4ecdc4]"
         {...props}
       >
         {children}
@@ -145,7 +145,7 @@ const markdownComponents: Components = {
   ),
   blockquote: ({ node: _nb, children, ...props }) => (
     <blockquote
-      className="my-2 border-l-4 border-[#1A7A6D]/40 py-0.5 pr-2 pl-3 text-gray-600 italic dark:border-[#1A7A6D]/60 dark:text-gray-300 [&_p]:my-1"
+      className="my-2 border-l-4 border-[#117A66]/40 py-0.5 pr-2 pl-3 text-gray-600 italic dark:border-[#117A66]/60 dark:text-gray-300 [&_p]:my-1"
       {...props}
     >
       {children}
@@ -181,7 +181,7 @@ const markdownComponents: Components = {
     />
   ),
   input: ({ node: _ni, ...props }) => (
-    <input className="mr-1.5 align-middle accent-[#1A7A6D]" {...props} />
+    <input className="mr-1.5 align-middle accent-[#117A66]" {...props} />
   ),
 };
 
@@ -205,7 +205,7 @@ export function ChatMessage({ message , avatarColor}: ChatMessageProps) {
         <div
           className={`max-w-[80%] rounded-2xl p-3 break-words ${
             isUser
-              ? "bg-[#1A7A6D] text-white ml-auto"
+              ? "bg-[#117A66] text-white ml-auto"
               : "bg-gray-100 border border-gray-200 text-gray-900 dark:bg-gray-900 dark:border-gray-700 dark:text-gray-100"
           }`}
         >
@@ -242,7 +242,7 @@ export function ChatMessage({ message , avatarColor}: ChatMessageProps) {
         </div>
         {/* Avatar */}
         {isUser && (
-          <div className="w-8 h-8 rounded-full bg-[#1A7A6D] flex items-center justify-center text-white flex-shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[#117A66] flex items-center justify-center text-white flex-shrink-0">
             <User size={16} />
           </div>
         )}

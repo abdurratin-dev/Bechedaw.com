@@ -45,11 +45,11 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <Link href="/" className="flex items-center gap-2">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#1A7A6D] text-white">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#117A66] text-white">
                 <ShoppingBag className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="text-lg font-bold tracking-tight text-[#1A7A6D]">
-                bechedaw<span className="text-[#1A7A6D]">.</span>com
+              <span className="text-lg font-bold tracking-tight text-[#117A66]">
+                bechedaw<span className="text-[#117A66]">.</span>com
               </span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-gray-500">
@@ -66,7 +66,7 @@ const Footer = () => {
             <ul className="mt-4 space-y-2.5">
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-gray-500 transition-colors hover:text-[#1A7A6D]">
+                  <Link href={link.href} className="text-sm text-gray-500 transition-colors hover:text-[#117A66]">
                     {link.label}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ const Footer = () => {
             <ul className="mt-4 space-y-2.5">
               {marketplaceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm text-gray-500 transition-colors hover:text-[#1A7A6D]">
+                  <Link href={link.href} className="text-sm text-gray-500 transition-colors hover:text-[#117A66]">
                     {link.label}
                   </Link>
                 </li>
@@ -113,11 +113,11 @@ const Footer = () => {
                     }
                   }}
                   placeholder="you@example.com"
-                  className="h-10 w-full min-w-0 flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-[#1A7A6D] focus:bg-white focus:ring-2 focus:ring-[#1A7A6D]/20"
+                  className="h-10 w-full min-w-0 flex-1 rounded-full border border-gray-200 bg-gray-50 px-4 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all focus:border-[#117A66] focus:bg-white focus:ring-2 focus:ring-[#117A66]/20"
                 />
                 <button
                   type="submit"
-                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#1A7A6D] px-4 text-sm font-semibold text-white transition-all hover:bg-[#146B5F] active:scale-[0.97]"
+                  className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-[#117A66] px-4 text-sm font-semibold text-white transition-all hover:bg-[#0E5B4C] active:scale-[0.97]"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   Join
@@ -126,7 +126,7 @@ const Footer = () => {
               <p
                 role="status"
                 aria-live="polite"
-                className={`mt-2 text-xs ${status === "error" ? "text-red-600" : status === "done" ? "text-[#1A7A6D]" : "sr-only"}`}
+                className={`mt-2 text-xs ${status === "error" ? "text-red-600" : status === "done" ? "text-[#117A66]" : "sr-only"}`}
               >
                 {message || (status === "idle" ? "" : "\u00A0")}
               </p>

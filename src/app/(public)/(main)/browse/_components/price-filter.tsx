@@ -37,7 +37,7 @@ export function PriceFilter({ min, max }: PriceFilterProps) {
     applyFilters({ maxPrice: toPriceParam(committed) })
   );
 
-  const fieldClasses = `h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#1A7A6D] outline-none ${
+  const fieldClasses = `h-10 rounded-md border border-gray-300 px-3 py-2 text-sm focus:ring-2 focus:ring-[#117A66] outline-none ${
     isPending ? "opacity-70" : ""
   }`;
 

@@ -46,7 +46,7 @@ export default function ContactPage() {
       {/* A. Contact hero */}
       <section aria-labelledby="contact-heading" className="border-b border-gray-100 bg-gray-50/60 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+          <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#117A66]">
             We&apos;re here to help
           </span>
           <h1 id="contact-heading" className="mt-5 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -57,13 +57,13 @@ export default function ContactPage() {
             quick answer below.
           </p>
           <div className="mt-6 flex justify-center gap-3" aria-hidden="true">
-            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#1A7A6D] shadow-sm">
+            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#117A66] shadow-sm">
               <Mail className="h-6 w-6" />
             </span>
-            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#1A7A6D] shadow-sm">
+            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#117A66] shadow-sm">
               <MessageSquare className="h-6 w-6" />
             </span>
-            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#1A7A6D] shadow-sm">
+            <span className="rounded-2xl border border-gray-100 bg-white p-4 text-[#117A66] shadow-sm">
               <Store className="h-6 w-6" />
             </span>
           </div>
@@ -114,7 +114,7 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm">
-              <span className="inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+              <span className="inline-flex rounded-full bg-[#117A66]/10 p-3 text-[#117A66]">
                 <MessageSquare className="h-5 w-5" aria-hidden="true" />
               </span>
               <h3 className="mt-4 text-base font-semibold text-gray-900">Message form</h3>
@@ -156,7 +156,7 @@ export default function ContactPage() {
                   key={faq.question}
                   className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-gray-900 transition-colors hover:text-[#1A7A6D] [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-gray-900 transition-colors hover:text-[#117A66] [&::-webkit-details-marker]:hidden">
                     {faq.question}
                     <ChevronDown
                       className="h-4 w-4 shrink-0 text-gray-400 transition-transform group-open:rotate-180"
@@ -173,7 +173,7 @@ export default function ContactPage() {
             <p className="mt-6 flex items-start gap-2 rounded-lg border border-gray-100 bg-white px-4 py-3 text-xs leading-relaxed text-gray-500">
               <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-400" aria-hidden="true" />
               Looking for the marketplace itself?{" "}
-              <Link href="/browse" className="font-semibold text-[#1A7A6D] hover:underline">
+              <Link href="/browse" className="font-semibold text-[#117A66] hover:underline">
                 Browse all listings
               </Link>
             </p>

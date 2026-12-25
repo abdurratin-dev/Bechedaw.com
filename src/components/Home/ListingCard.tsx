@@ -32,7 +32,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
         </div>
 
         <div className="flex flex-1 flex-col p-4">
-          <h3 className="truncate text-base font-semibold text-gray-900 transition-colors group-hover:text-[#1A7A6D]">
+          <h3 className="truncate text-base font-semibold text-gray-900 transition-colors group-hover:text-[#117A66]">
             {listing.title}
           </h3>
           {listing.description && (
@@ -49,7 +49,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
             <span className="text-xs text-gray-500">
               {listing.views} view{listing.views === 1 ? "" : "s"}
             </span>
-            <span className="font-medium text-[#1A7A6D] group-hover:underline">View Details</span>
+            <span className="font-medium text-[#117A66] group-hover:underline">View Details</span>
           </div>
         </div>
       </Link>

@@ -82,7 +82,7 @@ export default function RegisterPage() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
           </div>
 
@@ -119,7 +119,7 @@ export default function RegisterPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] outline-none"
+              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] outline-none"
             />
             <p className="mt-1 text-xs text-gray-500">
               Minimum 6 characters, with at least one uppercase and one
@@ -137,8 +137,8 @@ export default function RegisterPage() {
                 onClick={() => setAccountType("buy")}
                 className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
                   accountType === "buy"
-                    ? "border-[#1A7A6D] bg-[#1A7A6D]/10 text-[#1A7A6D]"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-[#1A7A6D]/50"
+                    ? "border-[#117A66] bg-[#117A66]/10 text-[#117A66]"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#117A66]/50"
                 }`}
               >
                 Buy
@@ -148,8 +148,8 @@ export default function RegisterPage() {
                 onClick={() => setAccountType("sell")}
                 className={`rounded-lg border px-4 py-3 text-sm font-medium transition-all ${
                   accountType === "sell"
-                    ? "border-[#1A7A6D] bg-[#1A7A6D]/10 text-[#1A7A6D]"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-[#1A7A6D]/50"
+                    ? "border-[#117A66] bg-[#117A66]/10 text-[#117A66]"
+                    : "border-gray-200 bg-white text-gray-700 hover:border-[#117A66]/50"
                 }`}
               >
                 Sell
@@ -172,7 +172,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#1A7A6D] hover:bg-[#146B5F] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-[#117A66] hover:bg-[#0E5B4C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {loading ? "Creating account..." : "Create account"}
           </button>
@@ -185,7 +185,7 @@ export default function RegisterPage() {
           Already have an account?{" "}
           <Link
             href="/sign-in"
-            className="font-medium text-[#1A7A6D] hover:underline"
+            className="font-medium text-[#117A66] hover:underline"
           >
             Sign in
           </Link>

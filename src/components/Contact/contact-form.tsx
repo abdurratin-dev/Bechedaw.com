@@ -76,7 +76,7 @@ export function ContactForm() {
   };
 
   const fieldClasses = (field: keyof FormValues) =>
-    `mt-1 block w-full rounded-md border px-3 py-2 text-gray-900 placeholder-gray-400 outline-none transition-colors focus:ring-2 focus:ring-[#1A7A6D] focus:border-[#1A7A6D] ${
+    `mt-1 block w-full rounded-md border px-3 py-2 text-gray-900 placeholder-gray-400 outline-none transition-colors focus:ring-2 focus:ring-[#117A66] focus:border-[#117A66] ${
       errors[field] ? "border-red-400 bg-red-50/40" : "border-gray-300"
     }`;
 
@@ -174,7 +174,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#1A7A6D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#117A66] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0E5B4C] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
       >
         {status === "loading" ? "Preparing message…" : "Send message"}
       </button>

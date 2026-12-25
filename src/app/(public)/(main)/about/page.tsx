@@ -76,7 +76,7 @@ export default function AboutPage() {
       <section aria-labelledby="about-heading" className="relative overflow-hidden border-b border-gray-100 bg-gray-50/60 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div className="max-w-xl">
-            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+            <span className="inline-flex items-center rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-sm font-semibold text-[#117A66]">
               About us
             </span>
             <h1 id="about-heading" className="mt-5 text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl">
@@ -89,14 +89,14 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/browse"
-                className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#146B5F] active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#117A66] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#0E5B4C] active:scale-[0.97]"
               >
                 Explore Listings
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/become-seller"
-                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#1A7A6D] hover:text-[#1A7A6D] active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-all hover:border-[#117A66] hover:text-[#117A66] active:scale-[0.97]"
               >
                 Start Selling
               </Link>
@@ -105,15 +105,15 @@ export default function AboutPage() {
 
           {/* Decorative visual */}
           <div className="relative mx-auto aspect-[4/3] w-full max-w-md lg:max-w-none" aria-hidden="true">
-            <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full bg-[#1A7A6D]/10" />
-            <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#1A7A6D]/5" />
-            <div className="absolute left-[8%] top-[12%] rounded-2xl border border-gray-100 bg-white p-6 text-[#1A7A6D] shadow-xl -rotate-3">
+            <div className="absolute -right-6 -top-6 h-36 w-36 rounded-full bg-[#117A66]/10" />
+            <div className="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-[#117A66]/5" />
+            <div className="absolute left-[8%] top-[12%] rounded-2xl border border-gray-100 bg-white p-6 text-[#117A66] shadow-xl -rotate-3">
               <ShoppingBag className="h-10 w-10" />
             </div>
-            <div className="absolute right-[10%] top-[4%] rounded-2xl border border-gray-100 bg-white p-6 text-[#1A7A6D] shadow-xl rotate-3">
+            <div className="absolute right-[10%] top-[4%] rounded-2xl border border-gray-100 bg-white p-6 text-[#117A66] shadow-xl rotate-3">
               <Handshake className="h-10 w-10" />
             </div>
-            <div className="absolute bottom-[10%] left-[28%] rounded-2xl border border-gray-100 bg-white p-6 text-[#1A7A6D] shadow-xl -rotate-1">
+            <div className="absolute bottom-[10%] left-[28%] rounded-2xl border border-gray-100 bg-white p-6 text-[#117A66] shadow-xl -rotate-1">
               <ShieldCheck className="h-10 w-10" />
             </div>
           </div>
@@ -143,7 +143,7 @@ export default function AboutPage() {
 
           {/* C. Our mission */}
           <div className="rounded-2xl border border-gray-100 bg-gray-50/60 p-6 sm:p-8">
-            <div className="inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+            <div className="inline-flex rounded-full bg-[#117A66]/10 p-3 text-[#117A66]">
               <Target className="h-5 w-5" aria-hidden="true" />
             </div>
             <h2 id="mission-heading" className="mt-4 text-2xl font-bold text-gray-900">
@@ -160,7 +160,7 @@ export default function AboutPage() {
       {/* D. Our vision */}
       <section aria-labelledby="vision-heading" className="border-y border-gray-100 bg-gray-50/60 px-4 py-14 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+          <div className="inline-flex rounded-full bg-[#117A66]/10 p-3 text-[#117A66]">
             <Eye className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2 id="vision-heading" className="mt-4 text-2xl font-bold text-gray-900">
@@ -192,7 +192,7 @@ export default function AboutPage() {
                 key={value.title}
                 className="rounded-xl border border-gray-100 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md"
               >
-                <div className="inline-flex rounded-full bg-[#1A7A6D]/10 p-3 text-[#1A7A6D]">
+                <div className="inline-flex rounded-full bg-[#117A66]/10 p-3 text-[#117A66]">
                   <value.icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-gray-900">{value.title}</h3>
@@ -217,7 +217,7 @@ export default function AboutPage() {
 
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D]/10 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#117A66]/10 px-4 py-1.5 text-sm font-semibold text-[#117A66]">
                 <Search className="h-4 w-4" aria-hidden="true" />
                 For buyers
               </span>
@@ -234,7 +234,7 @@ export default function AboutPage() {
             </div>
 
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#1A7A6D]/10 px-4 py-1.5 text-sm font-semibold text-[#1A7A6D]">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#117A66]/10 px-4 py-1.5 text-sm font-semibold text-[#117A66]">
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
                 For sellers
               </span>
@@ -255,7 +255,7 @@ export default function AboutPage() {
 
       {/* G. Final CTA */}
       <section aria-labelledby="about-cta-heading" className="px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#1A7A6D] px-6 py-12 text-center text-white shadow-lg sm:px-12">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#117A66] px-6 py-12 text-center text-white shadow-lg sm:px-12">
           <h2 id="about-cta-heading" className="text-2xl font-bold sm:text-3xl">
             Ready to join the marketplace?
           </h2>
@@ -266,7 +266,7 @@ export default function AboutPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               href="/browse"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A7A6D] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
             >
               Explore Listings
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

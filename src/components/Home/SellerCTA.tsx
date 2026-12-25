@@ -14,7 +14,7 @@ const SellerCTA = async () => {
         aria-labelledby="seller-cta-heading"
         className="px-4 py-14 sm:px-6 lg:px-8"
       >
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#1A7A6D] px-6 py-12 text-center text-white shadow-lg sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:text-left">
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-[#117A66] px-6 py-12 text-center text-white shadow-lg sm:px-12 lg:flex lg:items-center lg:justify-between lg:gap-10 lg:text-left">
           <div className="mx-auto max-w-2xl lg:mx-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-black/20 px-4 py-1.5 text-sm font-semibold text-white">
               <Store className="h-4 w-4" aria-hidden="true" />
@@ -37,7 +37,7 @@ const SellerCTA = async () => {
             {user?.role === "user" && (
               <Link
                 href="/become-seller"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A7A6D] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
               >
                 Become a Seller
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -46,7 +46,7 @@ const SellerCTA = async () => {
             {user?.role === "seller" && (
               <Link
                 href="/dashboard/seller"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#1A7A6D] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#117A66] shadow-sm transition-all hover:bg-gray-50 active:scale-[0.97]"
               >
                 Go To Dashboard
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

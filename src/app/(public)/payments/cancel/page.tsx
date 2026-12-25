@@ -53,7 +53,7 @@ export default function PaymentCancelPage() {
         <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md mt-8">
           <Button
             onClick={handleRetry}
-            className="flex-1 bg-[#1A7A6D] text-white hover:bg-[#146B5F]"
+            className="flex-1 bg-[#117A66] text-white hover:bg-[#0E5B4C]"
           >
             Browse Listings
           </Button>

@@ -40,8 +40,10 @@ export default function PaymentSuccessPage() {
     router.push("/");
   };
 
+  const role = user?.sellerStatus  === "pending"? "user" : "seller"
+
   const handleViewOrders = () => {
-    router.push(`/dashboard/${user?.role}/orders`);
+    router.push(`/dashboard/${role}/orders`);
   };
 
   const isAuthenticated = typeof window !== "undefined" && localStorage.getItem("better-auth.session_token");

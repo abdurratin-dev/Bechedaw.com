@@ -16,6 +16,10 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL("/sign-in", request.url));
   }
 
+  if (session?.user.isBanned) {
+    return NextResponse.redirect(new URL("/banuser", request.url));
+  }
+
   return NextResponse.next({
     request: {
       headers: requestHeaders,

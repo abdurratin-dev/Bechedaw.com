@@ -30,6 +30,7 @@ import {
   UserRound,
 } from "lucide-react";
 import OrderDetailsSkeleton from "@/components/skeleton/user-Dashboard/orderdetails";
+import { toast } from "@/components/ui/toast";
 
 interface ReviewRow {
   orderId: {
@@ -230,6 +231,11 @@ export default function OrderDetailsPage({
           ? err.message
           : "Failed to submit review"
       );
+    } finally {
+      toast.add({
+        type : "success",
+        description : "Review submited"
+      })
     }
   }
 

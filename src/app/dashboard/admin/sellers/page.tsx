@@ -13,6 +13,7 @@ import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import SellersSkeleton from "@/components/skeleton/admin-dashboard/seller";
+import { toast } from "@/components/ui/toast";
 
 interface SellerRow {
   _id: string;
@@ -136,7 +137,7 @@ export default function SellersPage() {
 
     try {
       if (action === "approve") {
-        await patchAdminData(
+        const approve = await patchAdminData(
           `/sellers/seller-applications/${pendingSellerId}/approve`,
           {}
         );
@@ -148,6 +149,17 @@ export default function SellersPage() {
               : seller
           )
         );
+        if (approve.status){
+          toast.add({
+            type : "seccess",
+            description : "seller approved"
+          })
+        } else {
+          toast.add({
+            type : "error",
+            description : approve.message
+          })
+        }
       }
 
       else if (action === "reject") {

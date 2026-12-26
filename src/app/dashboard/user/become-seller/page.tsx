@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -9,6 +9,8 @@ import { Store, FileText, Info, UploadCloud, CheckCircle2, AlertCircle, Loader2 
 import { createSellerData, updateSellerData } from "@/lib/actions/api/seller/api";
 import { authClient } from "@/lib/auth-client";
 import ApplicationSuccessPage from "@/components/ui/successAplication";
+import { getUserData } from "@/lib/actions/api/user/api";
+import AlreadyApplied from "@/components/ui/aplicationSubmited";
 // Assuming you are using sonner for toasts
 
 // 1. Zod Schema matching your Mongoose Schema validation
@@ -29,6 +31,7 @@ type SellerFormData = z.infer<typeof sellerFormSchema>;
 export default function BecomeSellerPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success,setSuccess] = useState(false)
+  const [submited , setSubmited] = useState(false)
 
   const {
     register,
@@ -38,6 +41,15 @@ export default function BecomeSellerPage() {
     resolver: zodResolver(sellerFormSchema),
   });
 
+  useEffect(()=>{
+    async function getData(){
+      const response = await getUserData("/sellers/seller-applications/me")
+      if(response.data){
+        setSubmited(true)
+      }
+    }
+    getData()
+  },[])
   // 2. Handle Form Submission
   const {data : session , error} = authClient.useSession()
   const user = session?.user
@@ -60,6 +72,10 @@ export default function BecomeSellerPage() {
 
   if(success){
     return <ApplicationSuccessPage />
+  }
+
+  if(submited){
+    return <AlreadyApplied />
   }
 
   return (

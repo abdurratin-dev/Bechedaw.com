@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -6,11 +5,9 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
-import {
-  getAdminData,
-  patchAdminData,
-} from "@/lib/actions/api/admin/api";
+import { getAdminData, patchAdminData } from "@/lib/actions/api/admin/api";
 import UsersSkeleton from "@/components/skeleton/admin-dashboard/user";
+import { toast } from "@/components/ui/toast";
 
 interface UserRow {
   _id: string;
@@ -33,9 +30,9 @@ export default function UsersPage() {
     name: string;
   } | null>(null);
 
-  const [action, setAction] = useState<
-    "ban" | "unban" | "promote" | null
-  >(null);
+  const [action, setAction] = useState<"ban" | "unban" | "promote" | null>(
+    null,
+  );
 
   useEffect(() => {
     fetchUsers();
@@ -46,9 +43,7 @@ export default function UsersPage() {
       const response = await getAdminData("/users");
       setUsers(response.data || []);
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to load users"
-      );
+      setError(err instanceof Error ? err.message : "Failed to load users");
     } finally {
       setLoading(false);
     }
@@ -66,15 +61,11 @@ export default function UsersPage() {
 
       setUsers((prev) =>
         prev.map((user) =>
-          user._id === userId
-            ? { ...user, isBanned: false }
-            : user
-        )
+          user._id === userId ? { ...user, isBanned: false } : user,
+        ),
       );
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Failed to unban user"
-      );
+      setError(err instanceof Error ? err.message : "Failed to unban user");
     }
   }
 
@@ -89,40 +80,57 @@ export default function UsersPage() {
 
     try {
       if (action === "ban") {
-        await patchAdminData(
-          `/users/${pendingUser.id}/ban`,
-          {}
-        );
-
-        setUsers((prev) =>
-          prev.map((user) =>
-            user._id === pendingUser.id
-              ? { ...user, isBanned: true }
-              : user
-          )
-        );
+        try {
+          await patchAdminData(`/users/${pendingUser.id}/ban`, {});
+        } catch (err) {
+          if (err instanceof Error) {
+            toast.add({
+              type: "error",
+              description: `${err.message}`,
+            });
+          }
+        } finally {
+          setUsers((prev) =>
+            prev.map((user) =>
+              user._id === pendingUser.id ? { ...user, isBanned: true } : user,
+            ),
+          );
+          toast.add({
+            type: "success",
+            description: `${pendingUser.name} successfully ben`,
+          });
+        }
       } else if (action === "promote") {
-        await patchAdminData(
-          `/users/${pendingUser.id}/promote-seller`,
-          {}
-        );
-
-        setUsers((prev) =>
-          prev.map((user) =>
-            user._id === pendingUser.id
-              ? {
-                  ...user,
-                  role: "seller",
-                  sellerStatus: "approved",
-                }
-              : user
-          )
-        );
+        try {
+          await patchAdminData(`/users/${pendingUser.id}/promote-seller`, {});
+        } catch (err){
+          if(err instanceof Error){
+            toast.add({
+              type: "error",
+              description : err.message
+            })
+          }
+          
+        } finally {
+          setUsers((prev) =>
+            prev.map((user) =>
+              user._id === pendingUser.id
+                ? {
+                    ...user,
+                    role: "seller",
+                    sellerStatus: "approved",
+                  }
+                : user,
+            ),
+          );
+          toast.add({
+            type : "success",
+            description : "Seller promoted"
+          })
+        }
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Action failed"
-      );
+      setError(err instanceof Error ? err.message : "Action failed");
     } finally {
       setConfirmOpen(false);
       setPendingUser(null);
@@ -131,18 +139,13 @@ export default function UsersPage() {
   }
 
   if (loading) {
-    return (
-      <UsersSkeleton />
-    );
+    return <UsersSkeleton />;
   }
 
   if (error && users.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-20 text-center">
-        <EmptyState
-          title="Failed to load users"
-          description={error}
-        />
+        <EmptyState title="Failed to load users" description={error} />
       </div>
     );
   }
@@ -152,9 +155,7 @@ export default function UsersPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-xl font-bold text-foreground">
-            Manage Users
-          </h2>
+          <h2 className="text-xl font-bold text-foreground">Manage Users</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Manage user accounts, roles and account status.
           </p>
@@ -294,9 +295,7 @@ export default function UsersPage() {
                             size="sm"
                             variant="outline"
                             className="border-border"
-                            onClick={() =>
-                              handleBan(user._id, user.name)
-                            }
+                            onClick={() => handleBan(user._id, user.name)}
                           >
                             Ban
                           </Button>
@@ -306,23 +305,9 @@ export default function UsersPage() {
                           user.sellerStatus !== "approved" && (
                             <Button
                               size="sm"
-                              onClick={() =>
-                                handlePromote(user._id, user.name)
-                              }
+                              onClick={() => handlePromote(user._id, user.name)}
                             >
                               Promote to Seller
-                            </Button>
-                          )}
-
-                        {user.role !== "admin" &&
-                          user.sellerStatus === "approved" && (
-                            <Button
-                              size="sm"
-                              onClick={() =>
-                                handlePromote(user._id, user.name)
-                              }
-                            >
-                              Promote to Admin
                             </Button>
                           )}
                       </div>
